@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Mechanics Smart MCQ Set 2 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">02</div>
+    <h1>Engineering Mechanics<br>Smart MCQ Set 2</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">अभियांत्रिकी यांत्रिकी – स्मार्ट MCQ सेट 2 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Lami's Theorem",
+  "e": "Lami's theorem is applicable to:",
+  "h": "लामी प्रमेय किस पर लागू होता है?",
+  "o": [
+   [
+    "2 collinear forces",
+    "2 संरेख बल"
+   ],
+   [
+    "4 or more coplanar forces",
+    "4 या अधिक समतलीय बल"
+   ],
+   [
+    "Parallel forces",
+    "समांतर बल"
+   ],
+   [
+    "3 concurrent forces",
+    "3 संगामी बल"
+   ]
+  ],
+  "a": 3,
+  "xe": "Lami's theorem: if three coplanar concurrent forces keep a body in equilibrium, each force is proportional to the sine of the angle between the other two (UPSSSC Dec'21, asked in four papers). It does not apply to more than three forces or to parallel forces.",
+  "xh": "लामी प्रमेय: तीन समतलीय संगामी बल साम्य में हों, तो हर बल अन्य दो के बीच के कोण की ज्या (sine) के समानुपाती। तीन से अधिक या समांतर बलों पर लागू नहीं।",
+  "up": 1
+ },
+ {
+  "t": "Lami's Theorem",
+  "e": "According to Lami's theorem, each of three forces in equilibrium is proportional to the:",
+  "h": "लामी प्रमेय के अनुसार साम्य में तीन बलों में से हर बल समानुपाती है:",
+  "o": [
+   [
+    "Sine of angle between other two",
+    "अन्य दो के बीच कोण की ज्या"
+   ],
+   [
+    "Cosine of angle between other two",
+    "अन्य दो के बीच कोण की कोज्या"
+   ],
+   [
+    "Sine of angle with resultant",
+    "परिणामी से कोण की ज्या"
+   ],
+   [
+    "Tangent of angle between other two",
+    "अन्य दो के बीच कोण की स्पर्शज्या"
+   ]
+  ],
+  "a": 0,
+  "xe": "P/sin α = Q/sin β = R/sin γ, where α is the angle between Q and R, and so on (UPSSSC Dec'21). The examiner swaps sine with cosine – remember \"Lami = sine\".",
+  "xh": "P/sin α = Q/sin β = R/sin γ, जहाँ α, Q और R के बीच का कोण है। परीक्षक sine को cosine से बदलते हैं – याद रखें \"लामी = sine\"।",
+  "up": 1
+ },
+ {
+  "t": "Equilibrium",
+  "e": "For a coplanar non-concurrent force system in equilibrium, the conditions are:",
+  "h": "साम्य में समतलीय असंगामी बल तंत्र के लिए शर्तें हैं:",
+  "o": [
+   [
+    "ΣH = 0, ΣV = 0 only",
+    "केवल ΣH = 0, ΣV = 0"
+   ],
+   [
+    "ΣH = 0, ΣV = 0, ΣM = 0",
+    "ΣH = 0, ΣV = 0, ΣM = 0"
+   ],
+   [
+    "ΣM = 0 and ΣH = 0 only",
+    "केवल ΣM = 0 और ΣH = 0"
+   ],
+   [
+    "ΣH = ΣV ≠ 0, ΣM = 0",
+    "ΣH = ΣV ≠ 0, ΣM = 0"
+   ]
+  ],
+  "a": 1,
+  "xe": "Non-concurrent forces can cause rotation, so the moment condition is also needed: ΣH = ΣV = ΣM = 0 (UPSSSC Dec'21). For concurrent forces, ΣH = ΣV = 0 is enough because they all pass through one point.",
+  "xh": "असंगामी बल घूर्णन कर सकते हैं, इसलिए आघूर्ण शर्त भी चाहिए: ΣH = ΣV = ΣM = 0। संगामी बलों के लिए ΣH = ΣV = 0 पर्याप्त, क्योंकि सभी एक बिंदु से गुज़रते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Equilibrium",
+  "e": "A particle acted upon by two forces is in equilibrium. The angle between the forces is:",
+  "h": "दो बलों के अधीन एक कण साम्य में है। बलों के बीच कोण है:",
+  "o": [
+   [
+    "0°",
+    "0°"
+   ],
+   [
+    "180°",
+    "180°"
+   ],
+   [
+    "90°",
+    "90°"
+   ],
+   [
+    "120°",
+    "120°"
+   ]
+  ],
+  "a": 1,
+  "xe": "Two forces balance only if they are equal, opposite and collinear – i.e. 180° apart (UPSSSC Dec'15, asked in three papers). At 0° they add up; three equal forces balance at 120° each.",
+  "xh": "दो बल तभी संतुलित होते हैं जब बराबर, विपरीत और संरेख हों – यानी 180°। 0° पर जुड़ जाते हैं; तीन बराबर बल 120° पर संतुलित होते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Trusses",
+  "e": "For a perfect frame (truss) with j joints, the number of members m is:",
+  "h": "j जोड़ों वाले पूर्ण फ्रेम (ट्रस) में सदस्यों की संख्या m है:",
+  "o": [
+   [
+    "2j − 3",
+    "2j − 3"
+   ],
+   [
+    "2j + 3",
+    "2j + 3"
+   ],
+   [
+    "j − 2",
+    "j − 2"
+   ],
+   [
+    "3j − 2",
+    "3j − 2"
+   ]
+  ],
+  "a": 0,
+  "xe": "Perfect frame: m = 2j − 3 (UPSSSC Jul'16). If m < 2j − 3 → deficient (collapses); m > 2j − 3 → redundant (statically indeterminate). A simple triangle: j = 3, m = 3 ✓.",
+  "xh": "पूर्ण फ्रेम: m = 2j − 3। m < 2j − 3 → अपूर्ण (गिर जाता है); m > 2j − 3 → अतिरिक्त (अनिर्धार्य)। त्रिभुज: j = 3, m = 3 ✓।",
+  "up": 1
+ },
+ {
+  "t": "Lami · Numerical",
+  "e": "A 100 N lamp hangs from two strings, each making 30° with the vertical. The tension in each string is about:",
+  "h": "100 N का लैंप दो डोरियों से लटका है, प्रत्येक ऊर्ध्वाधर से 30° बनाती है। प्रत्येक डोरी में तनाव लगभग है:",
+  "o": [
+   [
+    "50.0 N",
+    "50.0 N"
+   ],
+   [
+    "57.7 N",
+    "57.7 N"
+   ],
+   [
+    "86.6 N",
+    "86.6 N"
+   ],
+   [
+    "100 N",
+    "100 N"
+   ]
+  ],
+  "a": 1,
+  "xe": "Vertical balance: 2T cos 30° = 100 → T = 100/(2 × 0.866) = 57.7 N. 50 N simply halves the weight, ignoring the angle. The flatter the strings, the larger the tension.",
+  "xh": "ऊर्ध्वाधर संतुलन: 2T cos 30° = 100 → T = 57.7 N। 50 N केवल भार आधा करना, कोण भूलना। डोरियाँ जितनी सपाट, तनाव उतना अधिक।",
+  "adv": 1
+ },
+ {
+  "t": "Equilibrium",
+  "e": "Three equal forces acting at a point are in equilibrium. The angle between any two of them is:",
+  "h": "एक बिंदु पर लगे तीन बराबर बल साम्य में हैं। किन्हीं दो के बीच कोण है:",
+  "o": [
+   [
+    "120°",
+    "120°"
+   ],
+   [
+    "60°",
+    "60°"
+   ],
+   [
+    "90°",
+    "90°"
+   ],
+   [
+    "180°",
+    "180°"
+   ]
+  ],
+  "a": 0,
+  "xe": "By Lami, equal forces need equal sines of the opposite angles; the three angles add up to 360°, so each is 120°. Their force triangle is equilateral.",
+  "xh": "लामी से, बराबर बलों के लिए विपरीत कोणों की ज्या बराबर; तीनों कोणों का योग 360°, अतः हर कोण 120°। बल त्रिभुज समबाहु।",
+  "adv": 1
+ },
+ {
+  "t": "Equilibrium",
+  "e": "A single force that brings a system of forces into equilibrium is called the:",
+  "h": "वह एकल बल जो बल तंत्र को साम्य में लाता है, कहलाता है:",
+  "o": [
+   [
+    "Equilibrant",
+    "साम्यकारी बल"
+   ],
+   [
+    "Resultant",
+    "परिणामी"
+   ],
+   [
+    "Couple",
+    "बल-युग्म"
+   ],
+   [
+    "Component force",
+    "घटक बल"
+   ]
+  ],
+  "a": 0,
+  "xe": "Equilibrant = equal in magnitude, opposite in direction and collinear with the resultant. An unbalanced system can be brought to equilibrium by adding its equilibrant.",
+  "xh": "साम्यकारी बल = परिणामी के बराबर, विपरीत दिशा और संरेख। असंतुलित तंत्र में साम्यकारी बल जोड़कर साम्य लाया जाता है।"
+ },
+ {
+  "t": "Equilibrium",
+  "e": "If three non-parallel forces keep a rigid body in equilibrium, their lines of action must be:",
+  "h": "यदि तीन असमांतर बल दृढ़ पिंड को साम्य में रखते हैं, तो उनकी क्रिया रेखाएँ होनी चाहिए:",
+  "o": [
+   [
+    "Parallel",
+    "समांतर"
+   ],
+   [
+    "Concurrent",
+    "संगामी"
+   ],
+   [
+    "Perpendicular",
+    "लंबवत"
+   ],
+   [
+    "Non-coplanar",
+    "असमतलीय"
+   ]
+  ],
+  "a": 1,
+  "xe": "Three-force principle: two of the forces meet at a point; the third must also pass through it, otherwise it would create a moment about that point and rotate the body. This is why Lami's theorem works.",
+  "xh": "त्रि-बल सिद्धांत: दो बल एक बिंदु पर मिलते हैं; तीसरे को भी वहीं से गुज़रना होगा, वरना उस बिंदु के परितः आघूर्ण बनेगा और पिंड घूमेगा।",
+  "adv": 1
+ },
+ {
+  "t": "Free-Body Diagram",
+  "e": "In a free-body diagram, the body is:",
+  "h": "मुक्त-पिंड आरेख (free-body diagram) में पिंड को:",
+  "o": [
+   [
+    "Shown with its supports",
+    "आधारों सहित दिखाया"
+   ],
+   [
+    "Isolated, all forces shown",
+    "अलग करके, सभी बल दिखाए"
+   ],
+   [
+    "Shown with internal forces",
+    "आंतरिक बलों सहित दिखाया"
+   ],
+   [
+    "Shown with applied loads only",
+    "केवल लगे भारों सहित"
+   ]
+  ],
+  "a": 1,
+  "xe": "The body is isolated from its surroundings, and every external force – loads, weight, support reactions, friction – is drawn on it (UPSSSC Apr'22). Supports are replaced by their reactions. Always draw the FBD first.",
+  "xh": "पिंड को परिवेश से अलग कर सभी बाह्य बल – भार, वज़न, आधार प्रतिक्रियाएँ, घर्षण – दिखाए जाते हैं। आधारों की जगह उनकी प्रतिक्रियाएँ। सदैव पहले FBD बनाएँ।",
+  "up": 1
+ },
+ {
+  "t": "Equilibrium",
+  "e": "A body moving with constant velocity in a straight line is in:",
+  "h": "सीधी रेखा में स्थिर वेग से चलता पिंड है:",
+  "o": [
+   [
+    "Static equilibrium",
+    "स्थैतिक साम्य"
+   ],
+   [
+    "Unstable equilibrium",
+    "अस्थायी साम्य"
+   ],
+   [
+    "Dynamic equilibrium",
+    "गतिक साम्य"
+   ],
+   [
+    "No equilibrium",
+    "साम्य में नहीं"
+   ]
+  ],
+  "a": 2,
+  "xe": "Constant velocity → zero acceleration → net force zero → equilibrium while moving = dynamic (kinetic) equilibrium (SSC'18). Static equilibrium is the special case of rest. On a rough surface, applied force then equals friction.",
+  "xh": "स्थिर वेग → त्वरण शून्य → शुद्ध बल शून्य → चलते हुए साम्य = गतिक साम्य। स्थैतिक साम्य विराम की विशेष स्थिति है। खुरदरी सतह पर तब लगा बल = घर्षण।"
+ },
+ {
+  "t": "Trusses",
+  "e": "In the analysis of a simple truss, each member is assumed to carry:",
+  "h": "सरल ट्रस के विश्लेषण में प्रत्येक सदस्य पर माना जाता है:",
+  "o": [
+   [
+    "Bending moment",
+    "बंकन आघूर्ण"
+   ],
+   [
+    "Shear force only",
+    "केवल अपरूपण बल"
+   ],
+   [
+    "Torsion",
+    "मरोड़"
+   ],
+   [
+    "Axial force only",
+    "केवल अक्षीय बल"
+   ]
+  ],
+  "a": 3,
+  "xe": "Members are pin-jointed and loads act only at the joints, so every member is a two-force member carrying pure axial tension or compression – no bending, shear or torsion. Methods: joints and sections.",
+  "xh": "सदस्य पिन-जोड़ से जुड़े, भार केवल जोड़ों पर, इसलिए हर सदस्य द्वि-बल सदस्य – केवल अक्षीय तनाव या संपीडन। विधियाँ: जोड़ विधि व खंड विधि।",
+  "adv": 1
+ },
+ {
+  "t": "Friction Basics",
+  "e": "The force of friction always acts:",
+  "h": "घर्षण बल सदैव लगता है:",
+  "o": [
+   [
+    "Along the direction of motion",
+    "गति की दिशा में"
+   ],
+   [
+    "Normal to the contact surface",
+    "संपर्क सतह के लंबवत"
+   ],
+   [
+    "Along the weight",
+    "भार की दिशा में"
+   ],
+   [
+    "Opposite to relative motion",
+    "सापेक्ष गति के विपरीत"
+   ]
+  ],
+  "a": 3,
+  "xe": "Friction opposes the relative motion (or its tendency) between surfaces and acts tangentially to them (UPSSSC Dec'15, asked in five papers). It is a contact force; normal reaction is the one perpendicular to the surface.",
+  "xh": "घर्षण सतहों के बीच सापेक्ष गति (या उसकी प्रवृत्ति) का विरोध करता है और सतह के स्पर्शरेखीय लगता है। यह संपर्क बल है; सतह के लंबवत अभिलंब प्रतिक्रिया।",
+  "up": 1
+ },
+ {
+  "t": "Friction Types",
+  "e": "Friction between two surfaces that are at rest relative to each other is:",
+  "h": "एक-दूसरे के सापेक्ष विरामावस्था में दो सतहों के बीच घर्षण है:",
+  "o": [
+   [
+    "Static friction",
+    "स्थैतिक घर्षण"
+   ],
+   [
+    "Kinetic friction",
+    "गतिक घर्षण"
+   ],
+   [
+    "Rolling friction",
+    "लोटनिक घर्षण"
+   ],
+   [
+    "Fluid friction",
+    "तरल घर्षण"
+   ]
+  ],
+  "a": 0,
+  "xe": "Static friction acts between bodies at rest relative to each other (UPSSSC Dec'15, asked in four papers). Kinetic (dynamic) friction acts once sliding starts; rolling friction acts on rolling bodies.",
+  "xh": "स्थैतिक घर्षण एक-दूसरे के सापेक्ष विराम वाले पिंडों के बीच। फिसलन शुरू होने पर गतिक घर्षण; लुढ़कते पिंडों पर लोटनिक घर्षण।",
+  "up": 1
+ },
+ {
+  "t": "Friction · Trap",
+  "e": "A horizontal pull of 10 N fails to move a block whose limiting friction is 25 N. The friction force acting on the block is:",
+  "h": "10 N का क्षैतिज खिंचाव एक ब्लॉक को नहीं हिला पाता, जिसका सीमांत घर्षण 25 N है। ब्लॉक पर लगने वाला घर्षण बल है:",
+  "o": [
+   [
+    "25 N",
+    "25 N"
+   ],
+   [
+    "15 N",
+    "15 N"
+   ],
+   [
+    "10 N",
+    "10 N"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ]
+  ],
+  "a": 2,
+  "xe": "Static friction is self-adjusting: below the limit it equals the applied force (UPSSSC Dec'15). So friction = 10 N, not 25 N. 25 N acts only at the point of impending motion (limiting equilibrium).",
+  "xh": "स्थैतिक घर्षण स्व-समायोजी है: सीमा से नीचे यह लगाए बल के बराबर। अतः घर्षण = 10 N, 25 N नहीं। 25 N केवल गति की कगार पर (सीमांत साम्य)।",
+  "up": 1,
+  "adv": 1
+ },
+ {
+  "t": "Friction Types",
+  "e": "A box placed on the floor of an accelerating train moves along with the train because of:",
+  "h": "त्वरित होती ट्रेन के फ़र्श पर रखा बक्सा ट्रेन के साथ चलता है, किसके कारण?",
+  "o": [
+   [
+    "Kinetic friction",
+    "गतिक घर्षण"
+   ],
+   [
+    "Static friction",
+    "स्थैतिक घर्षण"
+   ],
+   [
+    "Rolling friction",
+    "लोटनिक घर्षण"
+   ],
+   [
+    "Inertia alone",
+    "केवल जड़त्व"
+   ]
+  ],
+  "a": 1,
+  "xe": "There is no relative motion between the box and the floor, so static friction supplies the force ma that accelerates the box (UPSSSC Apr'22). Inertia alone would make the box slide backward relative to the train.",
+  "xh": "बक्से और फ़र्श के बीच सापेक्ष गति नहीं, इसलिए स्थैतिक घर्षण बक्से को त्वरित करने वाला बल ma देता है। केवल जड़त्व से बक्सा पीछे फिसलता।",
+  "up": 1
+ },
+ {
+  "t": "Friction Types",
+  "e": "Coulomb friction is the friction between:",
+  "h": "कूलॉम घर्षण किनके बीच का घर्षण है?",
+  "o": [
+   [
+    "Lubricated surfaces",
+    "स्नेहित सतहें"
+   ],
+   [
+    "Fluid layers",
+    "तरल परतें"
+   ],
+   [
+    "Dry surfaces",
+    "शुष्क सतहें"
+   ],
+   [
+    "Rolling bodies",
+    "लुढ़कते पिंड"
+   ]
+  ],
+  "a": 2,
+  "xe": "Coulomb (dry) friction acts between dry, unlubricated surfaces (UPSSSC Dec'21, RRB CBT-2'19, SSC'25). Surfaces separated by a lubricant film have film (fluid) friction, which is much lower.",
+  "xh": "कूलॉम (शुष्क) घर्षण शुष्क, बिना स्नेहन वाली सतहों के बीच। स्नेहक फिल्म से अलग सतहों में फिल्म (तरल) घर्षण, जो बहुत कम है।",
+  "up": 1
+ },
+ {
+  "t": "Laws of Friction",
+  "e": "Which of the following is NOT a law of dry friction?",
+  "h": "निम्न में से कौन शुष्क घर्षण का नियम नहीं है?",
+  "o": [
+   [
+    "Proportional to normal reaction",
+    "अभिलंब प्रतिक्रिया के समानुपाती"
+   ],
+   [
+    "Depends on surface nature",
+    "सतह की प्रकृति पर निर्भर"
+   ],
+   [
+    "Depends on contact area",
+    "संपर्क क्षेत्रफल पर निर्भर"
+   ],
+   [
+    "Opposes relative motion",
+    "सापेक्ष गति का विरोध"
+   ]
+  ],
+  "a": 2,
+  "xe": "Laws of dry friction: F ∝ N; independent of the area of contact (RRB CBT-2'19); depends on the nature/roughness of surfaces; kinetic friction nearly independent of speed. \"Friction depends on the area of contact\" is the false law.",
+  "xh": "शुष्क घर्षण के नियम: F ∝ N; संपर्क क्षेत्रफल से स्वतंत्र; सतहों की प्रकृति/खुरदरापन पर निर्भर; गतिक घर्षण वेग से लगभग स्वतंत्र। \"संपर्क क्षेत्रफल पर निर्भर\" गलत नियम है।",
+  "adv": 1
+ },
+ {
+  "t": "Friction Angle",
+  "e": "If φ is the angle of friction, the coefficient of friction μ is equal to:",
+  "h": "यदि φ घर्षण कोण है, तो घर्षण गुणांक μ बराबर है:",
+  "o": [
+   [
+    "sin φ",
+    "sin φ"
+   ],
+   [
+    "cos φ",
+    "cos φ"
+   ],
+   [
+    "cot φ",
+    "cot φ"
+   ],
+   [
+    "tan φ",
+    "tan φ"
+   ]
+  ],
+  "a": 3,
+  "xe": "φ is the angle between the normal reaction N and the resultant reaction; tan φ = F/N = μ (asked in four papers). Hook: μ = tan φ, and angle of repose = φ.",
+  "xh": "φ, अभिलंब प्रतिक्रिया N और परिणामी प्रतिक्रिया के बीच का कोण; tan φ = F/N = μ। याद रखें: μ = tan φ, और विश्राम कोण = φ।"
+ },
+ {
+  "t": "Friction Angle",
+  "e": "The angle of repose, compared with the angle of friction, is:",
+  "h": "विश्राम कोण (angle of repose), घर्षण कोण की तुलना में:",
+  "o": [
+   [
+    "Greater",
+    "अधिक"
+   ],
+   [
+    "Smaller",
+    "कम"
+   ],
+   [
+    "Equal",
+    "बराबर"
+   ],
+   [
+    "Unrelated",
+    "असंबंधित"
+   ]
+  ],
+  "a": 2,
+  "xe": "Angle of repose = maximum inclination of a plane at which a body stays at rest by friction alone. At that angle tan α = μ = tan φ, so α = φ (asked in four papers). If the plane angle exceeds φ, the body slides.",
+  "xh": "विश्राम कोण = तल का अधिकतम झुकाव जिस पर पिंड केवल घर्षण से टिका रहे। उस कोण पर tan α = μ = tan φ, अतः α = φ। तल का कोण φ से अधिक हो तो पिंड फिसलता है।"
+ },
+ {
+  "t": "Friction · Numerical",
+  "e": "The angle of friction between two surfaces is 30°. The coefficient of friction is about:",
+  "h": "दो सतहों के बीच घर्षण कोण 30° है। घर्षण गुणांक लगभग है:",
+  "o": [
+   [
+    "0.500",
+    "0.500"
+   ],
+   [
+    "0.866",
+    "0.866"
+   ],
+   [
+    "1.732",
+    "1.732"
+   ],
+   [
+    "0.577",
+    "0.577"
+   ]
+  ],
+  "a": 3,
+  "xe": "μ = tan 30° = 0.577 (Metro'18). 0.5 is sin 30°, 0.866 is cos 30°, 1.732 is tan 60° – each a trig-swap trap.",
+  "xh": "μ = tan 30° = 0.577। 0.5 = sin 30°, 0.866 = cos 30°, 1.732 = tan 60° – हर एक त्रिकोणमितीय जाल।"
+ },
+ {
+  "t": "Friction Types",
+  "e": "Compared with limiting static friction, kinetic friction is generally:",
+  "h": "सीमांत स्थैतिक घर्षण की तुलना में गतिक घर्षण सामान्यतः:",
+  "o": [
+   [
+    "Less",
+    "कम"
+   ],
+   [
+    "Greater",
+    "अधिक"
+   ],
+   [
+    "Equal",
+    "बराबर"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ]
+  ],
+  "a": 0,
+  "xe": "Once sliding starts, surface interlocking reduces, so μ<sub>k</sub> < μ<sub>s</sub> – it takes more force to start motion than to keep it going (SSC'18, SSC'25). Order: static (limiting) > kinetic > rolling.",
+  "xh": "फिसलन शुरू होने पर सतहों का फँसाव घटता है, इसलिए μ<sub>k</sub> < μ<sub>s</sub> – गति शुरू करने में अधिक बल। क्रम: स्थैतिक (सीमांत) > गतिक > लोटनिक।"
+ },
+ {
+  "t": "Limiting Friction",
+  "e": "When the applied force just equals the maximum (limiting) friction, the body is in:",
+  "h": "जब लगाया बल ठीक अधिकतम (सीमांत) घर्षण के बराबर हो, तो पिंड होता है:",
+  "o": [
+   [
+    "Dynamic motion",
+    "गतिशील अवस्था"
+   ],
+   [
+    "Unstable equilibrium",
+    "अस्थायी साम्य"
+   ],
+   [
+    "Limiting equilibrium",
+    "सीमांत साम्य"
+   ],
+   [
+    "Free fall",
+    "मुक्त पतन"
+   ]
+  ],
+  "a": 2,
+  "xe": "F < F<sub>max</sub> → static equilibrium; F = F<sub>max</sub> → limiting equilibrium, motion is impending (UPSSSC Apr'22). F > F<sub>max</sub> → the body moves and kinetic friction takes over.",
+  "xh": "F < F<sub>max</sub> → स्थैतिक साम्य; F = F<sub>max</sub> → सीमांत साम्य, गति होने ही वाली। F > F<sub>max</sub> → पिंड चलता है, गतिक घर्षण।",
+  "up": 1
+ },
+ {
+  "t": "Friction · Numerical",
+  "e": "A body of weight 200 N rests on a horizontal floor (μ = 0.3). The horizontal force needed just to move it is:",
+  "h": "200 N भार का पिंड क्षैतिज फ़र्श पर रखा है (μ = 0.3)। इसे ठीक हिलाने के लिए आवश्यक क्षैतिज बल है:",
+  "o": [
+   [
+    "60 N",
+    "60 N"
+   ],
+   [
+    "66.7 N",
+    "66.7 N"
+   ],
+   [
+    "600 N",
+    "600 N"
+   ],
+   [
+    "200 N",
+    "200 N"
+   ]
+  ],
+  "a": 0,
+  "xe": "On a level floor N = W = 200 N, so F = μN = 0.3 × 200 = 60 N. 66.7 N divides instead of multiplying; 600 N treats 0.3 as 3.",
+  "xh": "समतल फ़र्श पर N = W = 200 N, अतः F = μN = 60 N। 66.7 N भाग देने से; 600 N में 0.3 को 3 माना।"
+ },
+ {
+  "t": "Friction Types",
+  "e": "The correct order of friction magnitude for the same pair of bodies is:",
+  "h": "एक ही पिंड-युग्म के लिए घर्षण परिमाण का सही क्रम है:",
+  "o": [
+   [
+    "Rolling > Kinetic > Static",
+    "लोटनिक > गतिक > स्थैतिक"
+   ],
+   [
+    "Kinetic > Static > Rolling",
+    "गतिक > स्थैतिक > लोटनिक"
+   ],
+   [
+    "Static > Rolling > Kinetic",
+    "स्थैतिक > लोटनिक > गतिक"
+   ],
+   [
+    "Static > Kinetic > Rolling",
+    "स्थैतिक > गतिक > लोटनिक"
+   ]
+  ],
+  "a": 3,
+  "xe": "Limiting static friction is the largest, kinetic is a little less, and rolling friction is much smaller than sliding (Rly'09, Rly'12) – that is why wheels and ball bearings are used and rolling a heavy cylinder is easier.",
+  "xh": "सीमांत स्थैतिक घर्षण सबसे अधिक, गतिक थोड़ा कम, और लोटनिक फिसलन से बहुत कम – इसीलिए पहिए व बॉल बेयरिंग प्रयोग होते हैं।",
+  "adv": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – equilibrium and friction are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the EM notes (Lami, equilibrium and friction laws first), then retry. / पहले नोट्स (लामी, साम्य और घर्षण नियम) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
