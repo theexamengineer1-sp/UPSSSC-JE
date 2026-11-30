@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Mechanics Smart MCQ Set 3 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">03</div>
+    <h1>Engineering Mechanics<br>Smart MCQ Set 3</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">अभियांत्रिकी यांत्रिकी – स्मार्ट MCQ सेट 3 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Inclined Plane",
+  "e": "A block rests on a rough plane inclined at α. It will start sliding down on its own when:",
+  "h": "एक ब्लॉक α कोण वाले खुरदरे झुके तल पर रखा है। यह अपने-आप कब फिसलने लगेगा?",
+  "o": [
+   [
+    "μ < tan α",
+    "μ < tan α"
+   ],
+   [
+    "μ > tan α",
+    "μ > tan α"
+   ],
+   [
+    "μ = sin α",
+    "μ = sin α"
+   ],
+   [
+    "μ = cos α",
+    "μ = cos α"
+   ]
+  ],
+  "a": 0,
+  "xe": "Down-slope pull W sin α beats the maximum friction μW cos α when tan α > μ, i.e. μ < tan α (RRB CBT-2 Jul'26). If α < φ (μ > tan α) the body stays at rest; α = φ is the angle of repose.",
+  "xh": "ढलान पर खिंचाव W sin α, अधिकतम घर्षण μW cos α से अधिक जब tan α > μ, यानी μ < tan α। यदि α < φ तो पिंड टिका रहता है; α = φ विश्राम कोण।",
+  "adv": 1
+ },
+ {
+  "t": "Inclined Plane · Numerical",
+  "e": "A body slides down a rough 30° incline with μ = 0.2. Its acceleration is about:",
+  "h": "एक पिंड 30° के खुरदरे झुके तल पर μ = 0.2 के साथ नीचे फिसलता है। इसका त्वरण लगभग है:",
+  "o": [
+   [
+    "0.326 g",
+    "0.326 g"
+   ],
+   [
+    "0.500 g",
+    "0.500 g"
+   ],
+   [
+    "0.673 g",
+    "0.673 g"
+   ],
+   [
+    "0.173 g",
+    "0.173 g"
+   ]
+  ],
+  "a": 0,
+  "xe": "a = g(sin α − μ cos α) = g(0.5 − 0.2 × 0.866) = 0.327g ≈ 0.326g (RRB CBT-2 Jul'26). 0.5g is the smooth-plane value; 0.673g wrongly adds friction.",
+  "xh": "a = g(sin α − μ cos α) = g(0.5 − 0.173) ≈ 0.326g। 0.5g चिकने तल का मान; 0.673g में घर्षण गलत जोड़ा।",
+  "adv": 1
+ },
+ {
+  "t": "Inclined Plane",
+  "e": "The acceleration of a body sliding down a smooth plane inclined at θ is:",
+  "h": "θ कोण वाले चिकने झुके तल पर नीचे फिसलते पिंड का त्वरण है:",
+  "o": [
+   [
+    "g cos θ",
+    "g cos θ"
+   ],
+   [
+    "g tan θ",
+    "g tan θ"
+   ],
+   [
+    "g",
+    "g"
+   ],
+   [
+    "g sin θ",
+    "g sin θ"
+   ]
+  ],
+  "a": 3,
+  "xe": "Only the component of weight along the plane, mg sin θ, accelerates the body: a = g sin θ (Rly'12, SSC'17). mg cos θ is balanced by the normal reaction. Mass does not matter.",
+  "xh": "केवल तल के साथ भार का घटक mg sin θ पिंड को त्वरित करता है: a = g sin θ। mg cos θ अभिलंब प्रतिक्रिया से संतुलित। द्रव्यमान मायने नहीं रखता।"
+ },
+ {
+  "t": "Inclined Plane",
+  "e": "An inclined plane reduces the effort needed to raise a load by:",
+  "h": "झुका तल भार उठाने के लिए आवश्यक प्रयास को किसके द्वारा कम करता है?",
+  "o": [
+   [
+    "Reducing the work done",
+    "किया गया कार्य घटाकर"
+   ],
+   [
+    "Reducing the load",
+    "भार घटाकर"
+   ],
+   [
+    "Increasing the friction force",
+    "घर्षण बल बढ़ाकर"
+   ],
+   [
+    "Increasing the distance",
+    "दूरी बढ़ाकर"
+   ]
+  ],
+  "a": 3,
+  "xe": "Work = force × distance. Lifting through the same height along a longer slope needs less force, but the work done is the same (or more, with friction) – UPSSSC Apr'22. No machine reduces the work.",
+  "xh": "कार्य = बल × दूरी। लंबी ढलान से उतनी ही ऊँचाई उठाने में कम बल लगता है, पर कार्य समान (घर्षण हो तो अधिक)। कोई मशीन कार्य नहीं घटाती।",
+  "up": 1
+ },
+ {
+  "t": "Inclined Plane · Numerical",
+  "e": "The force parallel to a smooth 30° plane needed to hold a 1000 N body at rest on it is:",
+  "h": "चिकने 30° झुके तल पर 1000 N के पिंड को रोके रखने हेतु तल के समांतर आवश्यक बल है:",
+  "o": [
+   [
+    "500 N",
+    "500 N"
+   ],
+   [
+    "866 N",
+    "866 N"
+   ],
+   [
+    "1000 N",
+    "1000 N"
+   ],
+   [
+    "577 N",
+    "577 N"
+   ]
+  ],
+  "a": 0,
+  "xe": "Along a smooth plane, P = W sin 30° = 1000 × 0.5 = 500 N (gravity component along a 30° plane = W/2, RRB CBT-2'19). 866 N is W cos 30°, the normal component.",
+  "xh": "चिकने तल पर P = W sin 30° = 500 N (30° तल पर गुरुत्व घटक = W/2)। 866 N, W cos 30° अभिलंब घटक है।"
+ },
+ {
+  "t": "Ladder Friction",
+  "e": "A ladder rests on smooth ground and leans against a rough vertical wall. Friction at the wall acts:",
+  "h": "एक सीढ़ी चिकनी ज़मीन पर रखी है और खुरदरी ऊर्ध्वाधर दीवार से टिकी है। दीवार पर घर्षण लगता है:",
+  "o": [
+   [
+    "Downward",
+    "नीचे की ओर"
+   ],
+   [
+    "Upward",
+    "ऊपर की ओर"
+   ],
+   [
+    "Horizontally",
+    "क्षैतिज"
+   ],
+   [
+    "Not at all",
+    "बिल्कुल नहीं"
+   ]
+  ],
+  "a": 1,
+  "xe": "The top of the ladder tends to slide down the wall, so friction opposes it by acting upward along the wall (Rly'08). At a rough floor, friction acts towards the wall because the foot tends to slip away.",
+  "xh": "सीढ़ी का ऊपरी सिरा दीवार पर नीचे फिसलना चाहता है, इसलिए घर्षण दीवार के साथ ऊपर लगता है। खुरदरे फ़र्श पर घर्षण दीवार की ओर, क्योंकि तला दूर खिसकना चाहता है।",
+  "adv": 1
+ },
+ {
+  "t": "Belt Friction",
+  "e": "For a belt over a pulley (lap angle θ, coefficient μ), the ratio of tight-side to slack-side tension is:",
+  "h": "पुली पर बेल्ट (लपेट कोण θ, गुणांक μ) के लिए तंग व ढीली ओर के तनावों का अनुपात है:",
+  "o": [
+   [
+    "μθ",
+    "μθ"
+   ],
+   [
+    "e<sup>θ/μ</sup>",
+    "e<sup>θ/μ</sup>"
+   ],
+   [
+    "e<sup>μθ</sup>",
+    "e<sup>μθ</sup>"
+   ],
+   [
+    "1 + μθ",
+    "1 + μθ"
+   ]
+  ],
+  "a": 2,
+  "xe": "T₁/T₂ = e<sup>μθ</sup>, with θ in radians. Wrapping a rope twice more around a post multiplies the holding force exponentially – that is why sailors coil ropes around bollards.",
+  "xh": "T₁/T₂ = e<sup>μθ</sup>, θ रेडियन में। रस्सी को खूँटे पर और लपेटने से पकड़ बल घातीय रूप से बढ़ता है – इसीलिए नाविक रस्सी लपेटते हैं।",
+  "adv": 1
+ },
+ {
+  "t": "Laws of Motion",
+  "e": "Newton's first law of motion defines:",
+  "h": "न्यूटन का गति का प्रथम नियम परिभाषित करता है:",
+  "o": [
+   [
+    "Momentum",
+    "संवेग"
+   ],
+   [
+    "Energy",
+    "ऊर्जा"
+   ],
+   [
+    "Impulse",
+    "आवेग"
+   ],
+   [
+    "Inertia",
+    "जड़त्व"
+   ]
+  ],
+  "a": 3,
+  "xe": "First law: a body stays at rest or in uniform motion unless an external force acts – the law of inertia (Rly'09, Rly'08). Second law gives F = ma; third law gives action–reaction.",
+  "xh": "प्रथम नियम: बाह्य बल न लगे तो पिंड विराम या समान गति में रहता है – जड़त्व का नियम। द्वितीय नियम F = ma; तृतीय नियम क्रिया-प्रतिक्रिया।"
+ },
+ {
+  "t": "Laws of Motion",
+  "e": "According to Newton's second law, the rate of change of momentum is proportional to the:",
+  "h": "न्यूटन के द्वितीय नियम के अनुसार संवेग परिवर्तन की दर समानुपाती है:",
+  "o": [
+   [
+    "Applied force",
+    "लगाए गए बल के"
+   ],
+   [
+    "Mass of body",
+    "पिंड के द्रव्यमान के"
+   ],
+   [
+    "Velocity of body",
+    "पिंड के वेग के"
+   ],
+   [
+    "Displacement",
+    "विस्थापन के"
+   ]
+  ],
+  "a": 0,
+  "xe": "dp/dt ∝ F, and in the direction of the force; with constant mass this gives F = ma (asked in four papers). The rate of change of angular momentum likewise equals torque.",
+  "xh": "dp/dt ∝ F, बल की दिशा में; स्थिर द्रव्यमान पर F = ma। इसी प्रकार कोणीय संवेग परिवर्तन की दर = बल-आघूर्ण।"
+ },
+ {
+  "t": "Kinetics · Numerical",
+  "e": "A 16 kg body on a rough floor (μ = 0.25) is to be given an acceleration of 5 m/s<sup>2</sup>. The horizontal force needed is (g = 10 m/s<sup>2</sup>):",
+  "h": "खुरदरे फ़र्श (μ = 0.25) पर 16 kg पिंड को 5 m/s<sup>2</sup> त्वरण देना है। आवश्यक क्षैतिज बल है (g = 10 m/s<sup>2</sup>):",
+  "o": [
+   [
+    "80 N",
+    "80 N"
+   ],
+   [
+    "120 N",
+    "120 N"
+   ],
+   [
+    "40 N",
+    "40 N"
+   ],
+   [
+    "160 N",
+    "160 N"
+   ]
+  ],
+  "a": 1,
+  "xe": "F − μmg = ma → F = 16 × 5 + 0.25 × 16 × 10 = 80 + 40 = 120 N (UPSSSC Dec'21). 80 N ignores friction; 40 N is friction alone.",
+  "xh": "F − μmg = ma → F = 80 + 40 = 120 N। 80 N में घर्षण भूले; 40 N केवल घर्षण।",
+  "up": 1
+ },
+ {
+  "t": "Kinetics · Numerical",
+  "e": "A 100 N horizontal force pushes a 25 kg block on a floor with μ = 0.2. The acceleration is (g = 10 m/s<sup>2</sup>):",
+  "h": "100 N का क्षैतिज बल μ = 0.2 वाले फ़र्श पर 25 kg ब्लॉक को धकेलता है। त्वरण है (g = 10 m/s<sup>2</sup>):",
+  "o": [
+   [
+    "4 m/s<sup>2</sup>",
+    "4 m/s<sup>2</sup>"
+   ],
+   [
+    "6 m/s<sup>2</sup>",
+    "6 m/s<sup>2</sup>"
+   ],
+   [
+    "1 m/s<sup>2</sup>",
+    "1 m/s<sup>2</sup>"
+   ],
+   [
+    "2 m/s<sup>2</sup>",
+    "2 m/s<sup>2</sup>"
+   ]
+  ],
+  "a": 3,
+  "xe": "a = (F − μmg)/m = (100 − 0.2 × 25 × 10)/25 = 50/25 = 2 m/s<sup>2</sup> (UPSSSC Dec'21). 4 m/s<sup>2</sup> ignores friction (100/25).",
+  "xh": "a = (100 − 50)/25 = 2 m/s<sup>2</sup>। 4 m/s<sup>2</sup> में घर्षण भूले (100/25)।",
+  "up": 1
+ },
+ {
+  "t": "Lift Problems · Numerical",
+  "e": "A 60 kg man stands in a lift accelerating upward at 2 m/s<sup>2</sup>. The reaction of the floor on him is (g = 10 m/s<sup>2</sup>):",
+  "h": "60 kg का आदमी 2 m/s<sup>2</sup> से ऊपर त्वरित होती लिफ़्ट में खड़ा है। फ़र्श की प्रतिक्रिया है (g = 10 m/s<sup>2</sup>):",
+  "o": [
+   [
+    "720 N",
+    "720 N"
+   ],
+   [
+    "600 N",
+    "600 N"
+   ],
+   [
+    "480 N",
+    "480 N"
+   ],
+   [
+    "120 N",
+    "120 N"
+   ]
+  ],
+  "a": 0,
+  "xe": "Going up with acceleration: R = m(g + a) = 60 × 12 = 720 N – he feels heavier. Accelerating down: m(g − a) = 480 N (trap). Cable tension is also highest while accelerating upward (Rly'10).",
+  "xh": "ऊपर त्वरण: R = m(g + a) = 720 N – भारी महसूस। नीचे त्वरण: m(g − a) = 480 N (जाल)। ऊपर त्वरण में केबल तनाव भी अधिकतम।",
+  "adv": 1
+ },
+ {
+  "t": "Lift Problems",
+  "e": "The apparent weight of a body in a lift falling freely is:",
+  "h": "मुक्त रूप से गिरती लिफ़्ट में पिंड का आभासी भार है:",
+  "o": [
+   [
+    "mg",
+    "mg"
+   ],
+   [
+    "2mg",
+    "2mg"
+   ],
+   [
+    "mg/2",
+    "mg/2"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ]
+  ],
+  "a": 3,
+  "xe": "Free fall: a = g, so R = m(g − g) = 0 – weightlessness (Metro'13, SSC'17). Mass stays the same; only the felt weight vanishes. Astronauts in orbit are weightless for the same reason.",
+  "xh": "मुक्त पतन: a = g, अतः R = 0 – भारहीनता। द्रव्यमान वही, केवल अनुभूत भार शून्य। कक्षा में अंतरिक्ष यात्री भी इसी कारण भारहीन।"
+ },
+ {
+  "t": "D'Alembert's Principle",
+  "e": "D'Alembert's principle turns a dynamics problem into a statics problem by adding a fictitious force equal to:",
+  "h": "डी'एलेम्बर्ट सिद्धांत एक काल्पनिक बल जोड़कर गतिकी समस्या को स्थैतिकी में बदलता है, जो बराबर है:",
+  "o": [
+   [
+    "+ma (applied force)",
+    "+ma (लगाया बल)"
+   ],
+   [
+    "μmg (friction force)",
+    "μmg (घर्षण बल)"
+   ],
+   [
+    "−ma (inertia force)",
+    "−ma (जड़त्व बल)"
+   ],
+   [
+    "mg (weight of body)",
+    "mg (पिंड का भार)"
+   ]
+  ],
+  "a": 2,
+  "xe": "F − ma = 0: the inertia force −ma, opposite to acceleration, is added and the body is treated as in dynamic equilibrium (RRB CBT-2'19, Jul'26). Friction and weight are real forces, not fictitious.",
+  "xh": "F − ma = 0: त्वरण के विपरीत जड़त्व बल −ma जोड़कर पिंड को गतिक साम्य में माना जाता है। घर्षण और भार वास्तविक बल हैं।"
+ },
+ {
+  "t": "Laws of Motion",
+  "e": "The action and reaction forces of Newton's third law:",
+  "h": "न्यूटन के तृतीय नियम के क्रिया और प्रतिक्रिया बल:",
+  "o": [
+   [
+    "Act on the same single body",
+    "एक ही पिंड पर लगते हैं"
+   ],
+   [
+    "Act on different bodies",
+    "अलग पिंडों पर लगते हैं"
+   ],
+   [
+    "Cancel each other out",
+    "एक-दूसरे को निरस्त करते हैं"
+   ],
+   [
+    "Are unequal in size",
+    "परिमाण में असमान होते हैं"
+   ]
+  ],
+  "a": 1,
+  "xe": "Action and reaction are equal and opposite but act on two different bodies, so they never cancel each other. A book on a table: the book pushes the table, the table pushes the book (Rly'12).",
+  "xh": "क्रिया-प्रतिक्रिया बराबर व विपरीत, पर दो अलग पिंडों पर लगते हैं, इसलिए कभी निरस्त नहीं होते। मेज़ पर किताब: किताब मेज़ को, मेज़ किताब को धकेलती है।",
+  "adv": 1
+ },
+ {
+  "t": "Circular Motion",
+  "e": "The centripetal force needed to keep a mass m moving in a circle of radius r at speed v is:",
+  "h": "m द्रव्यमान को r त्रिज्या के वृत्त में v वेग से घुमाए रखने हेतु आवश्यक अभिकेंद्र बल है:",
+  "o": [
+   [
+    "mv<sup>2</sup>/r",
+    "mv<sup>2</sup>/r"
+   ],
+   [
+    "mv/r",
+    "mv/r"
+   ],
+   [
+    "mv<sup>2</sup>r",
+    "mv<sup>2</sup>r"
+   ],
+   [
+    "m<sup>2</sup>v/r",
+    "m<sup>2</sup>v/r"
+   ]
+  ],
+  "a": 0,
+  "xe": "F<sub>c</sub> = mv<sup>2</sup>/r = mω<sup>2</sup>r, directed towards the centre. Gravity supplies it for a satellite in orbit (Rly'09). Centrifugal force is the equal and opposite inertia (fictitious) force.",
+  "xh": "F<sub>c</sub> = mv<sup>2</sup>/r = mω<sup>2</sup>r, केंद्र की ओर। उपग्रह के लिए यह गुरुत्व देता है। अपकेंद्री बल बराबर व विपरीत जड़त्व (काल्पनिक) बल है।"
+ },
+ {
+  "t": "Circular Motion",
+  "e": "A stone tied to a string is whirled in a vertical circle. The tension in the string is maximum at the:",
+  "h": "डोरी से बंधे पत्थर को ऊर्ध्वाधर वृत्त में घुमाया जाता है। डोरी में तनाव अधिकतम होता है:",
+  "o": [
+   [
+    "Top",
+    "सबसे ऊपर"
+   ],
+   [
+    "Horizontal position",
+    "क्षैतिज स्थिति में"
+   ],
+   [
+    "Bottom",
+    "सबसे नीचे"
+   ],
+   [
+    "Same everywhere",
+    "हर जगह समान"
+   ]
+  ],
+  "a": 2,
+  "xe": "At the bottom T − mg = mv<sup>2</sup>/r → T = mg + mv<sup>2</sup>/r (weight and speed are both largest in effect); at the top T = mv<sup>2</sup>/r − mg (minimum) – SSC'20. That is why a string usually breaks at the bottom.",
+  "xh": "नीचे T = mg + mv<sup>2</sup>/r (भार व वेग दोनों का प्रभाव अधिकतम); ऊपर T = mv<sup>2</sup>/r − mg (न्यूनतम)। इसीलिए डोरी प्रायः नीचे टूटती है।",
+  "adv": 1
+ },
+ {
+  "t": "Circular Motion",
+  "e": "A vehicle rounds a level curve. The normal reaction on its outer wheels is:",
+  "h": "एक वाहन समतल मोड़ पर मुड़ता है। उसके बाहरी पहियों पर अभिलंब प्रतिक्रिया:",
+  "o": [
+   [
+    "Less than inner",
+    "भीतरी से कम"
+   ],
+   [
+    "Equal to inner",
+    "भीतरी के बराबर"
+   ],
+   [
+    "More than inner",
+    "भीतरी से अधिक"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ]
+  ],
+  "a": 2,
+  "xe": "The centrifugal (inertia) effect acting at the CG above the road tends to overturn the vehicle outward, loading the outer wheels more (SSC'17). If the speed is too high, the inner wheels lift and the vehicle overturns – hence roads are banked.",
+  "xh": "CG पर लगने वाला अपकेंद्री प्रभाव वाहन को बाहर पलटाना चाहता है, इसलिए बाहरी पहियों पर अधिक भार। गति अधिक हो तो भीतरी पहिए उठते हैं – इसलिए सड़कें बैंक की जाती हैं।",
+  "adv": 1
+ },
+ {
+  "t": "Centroid",
+  "e": "The centroid of a triangle lies at the point of intersection of its:",
+  "h": "त्रिभुज का केंद्रक उसकी किन रेखाओं के प्रतिच्छेद बिंदु पर होता है?",
+  "o": [
+   [
+    "Altitudes",
+    "शीर्षलंब"
+   ],
+   [
+    "Medians",
+    "माध्यिकाएँ"
+   ],
+   [
+    "Angle bisectors",
+    "कोण समद्विभाजक"
+   ],
+   [
+    "Side bisectors",
+    "भुजा समद्विभाजक"
+   ]
+  ],
+  "a": 1,
+  "xe": "Centroid = intersection of the medians (KRCL'17, Rly'08). Altitudes meet at the orthocentre, angle bisectors at the incentre, perpendicular bisectors of sides at the circumcentre.",
+  "xh": "केंद्रक = माध्यिकाओं का प्रतिच्छेद। शीर्षलंब लंबकेंद्र पर, कोण समद्विभाजक अंतःकेंद्र पर, भुजाओं के लंब समद्विभाजक परिकेंद्र पर मिलते हैं।"
+ },
+ {
+  "t": "Centroid",
+  "e": "The centroid of a triangle of height h lies above its base at a distance of:",
+  "h": "h ऊँचाई वाले त्रिभुज का केंद्रक उसके आधार से कितनी ऊँचाई पर होता है?",
+  "o": [
+   [
+    "h/2",
+    "h/2"
+   ],
+   [
+    "2h/3",
+    "2h/3"
+   ],
+   [
+    "h/3",
+    "h/3"
+   ],
+   [
+    "h/4",
+    "h/4"
+   ]
+  ],
+  "a": 2,
+  "xe": "Centroid is h/3 from the base, i.e. 2h/3 from the apex – it divides each median in the ratio 2 : 1 from the vertex. A cone's centroid is h/4 from the base; a hemisphere's 3r/8 from its flat face.",
+  "xh": "केंद्रक आधार से h/3, यानी शीर्ष से 2h/3 – हर माध्यिका को शीर्ष से 2 : 1 में बाँटता है। शंकु का केंद्रक आधार से h/4; अर्धगोले का 3r/8।"
+ },
+ {
+  "t": "Centroid",
+  "e": "The centroid of a semicircular area of radius r lies from its diameter at a distance of:",
+  "h": "r त्रिज्या वाले अर्धवृत्ताकार क्षेत्र का केंद्रक उसके व्यास से कितनी दूरी पर है?",
+  "o": [
+   [
+    "3r/8",
+    "3r/8"
+   ],
+   [
+    "4r/3π",
+    "4r/3π"
+   ],
+   [
+    "4r/π",
+    "4r/π"
+   ],
+   [
+    "3r/2π",
+    "3r/2π"
+   ]
+  ],
+  "a": 1,
+  "xe": "Semicircular area: ȳ = 4r/3π ≈ 0.424r. 3r/8 is for a solid hemisphere (volume), and a quarter circle has x̄ = ȳ = 4r/3π (about 0.6r along the central radius). Don't mix area and solid results.",
+  "xh": "अर्धवृत्ताकार क्षेत्र: ȳ = 4r/3π ≈ 0.424r। 3r/8 ठोस अर्धगोले (आयतन) का। चतुर्थांश में x̄ = ȳ = 4r/3π। क्षेत्र और ठोस के परिणाम न मिलाएँ।",
+  "adv": 1
+ },
+ {
+  "t": "Moment of Inertia",
+  "e": "The SI unit of area moment of inertia is:",
+  "h": "क्षेत्र जड़त्व आघूर्ण (area moment of inertia) का SI मात्रक है:",
+  "o": [
+   [
+    "m<sup>2</sup>",
+    "m<sup>2</sup>"
+   ],
+   [
+    "m<sup>3</sup>",
+    "m<sup>3</sup>"
+   ],
+   [
+    "kg·m<sup>2</sup>",
+    "kg·m<sup>2</sup>"
+   ],
+   [
+    "m<sup>4</sup>",
+    "m<sup>4</sup>"
+   ]
+  ],
+  "a": 3,
+  "xe": "Area MOI = ∫y<sup>2</sup> dA → m<sup>4</sup> (Metro'13, Rly'01). Mass MOI = ∫r<sup>2</sup> dm → kg·m<sup>2</sup> (Rly'10). Section modulus Z = I/y → m<sup>3</sup>.",
+  "xh": "क्षेत्र MOI = ∫y<sup>2</sup> dA → m<sup>4</sup>। द्रव्यमान MOI = ∫r<sup>2</sup> dm → kg·m<sup>2</sup>। खंड मापांक Z = I/y → m<sup>3</sup>।"
+ },
+ {
+  "t": "Moment of Inertia",
+  "e": "The moment of inertia of a rectangle (width b, depth d) about its base is:",
+  "h": "आयत (चौड़ाई b, गहराई d) का उसके आधार के परितः जड़त्व आघूर्ण है:",
+  "o": [
+   [
+    "bd<sup>3</sup>/3",
+    "bd<sup>3</sup>/3"
+   ],
+   [
+    "bd<sup>3</sup>/12",
+    "bd<sup>3</sup>/12"
+   ],
+   [
+    "bd<sup>3</sup>/36",
+    "bd<sup>3</sup>/36"
+   ],
+   [
+    "db<sup>3</sup>/12",
+    "db<sup>3</sup>/12"
+   ]
+  ],
+  "a": 0,
+  "xe": "About the centroidal axis I<sub>G</sub> = bd<sup>3</sup>/12. By the parallel-axis theorem, about the base: bd<sup>3</sup>/12 + bd × (d/2)<sup>2</sup> = bd<sup>3</sup>/3. bd<sup>3</sup>/36 is a triangle about its centroidal axis.",
+  "xh": "केंद्रकीय अक्ष पर I<sub>G</sub> = bd<sup>3</sup>/12। समांतर अक्ष प्रमेय से आधार पर: bd<sup>3</sup>/12 + bd(d/2)<sup>2</sup> = bd<sup>3</sup>/3। bd<sup>3</sup>/36 त्रिभुज का केंद्रकीय मान।",
+  "adv": 1
+ },
+ {
+  "t": "Moment of Inertia",
+  "e": "The parallel-axis theorem is written as:",
+  "h": "समांतर अक्ष प्रमेय लिखा जाता है:",
+  "o": [
+   [
+    "I = I<sub>G</sub> − Ah<sup>2</sup>",
+    "I = I<sub>G</sub> − Ah<sup>2</sup>"
+   ],
+   [
+    "I = I<sub>G</sub> + Ah<sup>2</sup>",
+    "I = I<sub>G</sub> + Ah<sup>2</sup>"
+   ],
+   [
+    "I = Ah<sup>2</sup>",
+    "I = Ah<sup>2</sup>"
+   ],
+   [
+    "I = I<sub>G</sub> × Ah",
+    "I = I<sub>G</sub> × Ah"
+   ]
+  ],
+  "a": 1,
+  "xe": "MOI about any axis = MOI about the parallel centroidal axis + area × (distance between axes)<sup>2</sup>. So the centroidal MOI is the minimum. The perpendicular-axis theorem (I<sub>zz</sub> = I<sub>xx</sub> + I<sub>yy</sub>) applies only to plane laminas.",
+  "xh": "किसी अक्ष पर MOI = समांतर केंद्रकीय अक्ष पर MOI + क्षेत्रफल × (दूरी)<sup>2</sup>। अतः केंद्रकीय MOI न्यूनतम। लंब अक्ष प्रमेय केवल समतल पटलों पर।"
+ },
+ {
+  "t": "Moment of Inertia",
+  "e": "The polar moment of inertia of a circular area of diameter d about its centre is:",
+  "h": "d व्यास वाले वृत्ताकार क्षेत्र का केंद्र के परितः ध्रुवीय जड़त्व आघूर्ण है:",
+  "o": [
+   [
+    "πd<sup>4</sup>/64",
+    "πd<sup>4</sup>/64"
+   ],
+   [
+    "πd<sup>4</sup>/16",
+    "πd<sup>4</sup>/16"
+   ],
+   [
+    "πd<sup>4</sup>/32",
+    "πd<sup>4</sup>/32"
+   ],
+   [
+    "πd<sup>3</sup>/32",
+    "πd<sup>3</sup>/32"
+   ]
+  ],
+  "a": 2,
+  "xe": "I<sub>xx</sub> = I<sub>yy</sub> = πd<sup>4</sup>/64 about a diameter; by the perpendicular-axis theorem J = I<sub>xx</sub> + I<sub>yy</sub> = πd<sup>4</sup>/32. πd<sup>3</sup>/32 is the section modulus (Z) of a circle.",
+  "xh": "व्यास पर I<sub>xx</sub> = I<sub>yy</sub> = πd<sup>4</sup>/64; लंब अक्ष प्रमेय से J = πd<sup>4</sup>/32। πd<sup>3</sup>/32 वृत्त का खंड मापांक (Z) है।",
+  "adv": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – friction, motion and centroid are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the EM notes (inclined plane, laws of motion and centroid first), then retry. / पहले नोट्स (झुका तल, गति के नियम और केंद्रक) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
