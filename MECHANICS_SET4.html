@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Mechanics Smart MCQ Set 4 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">04</div>
+    <h1>Engineering Mechanics<br>Smart MCQ Set 4</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">अभियांत्रिकी यांत्रिकी – स्मार्ट MCQ सेट 4 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Kinematics",
+  "e": "The velocity of a body that falls freely from rest through a height h is:",
+  "h": "विराम से h ऊँचाई तक मुक्त रूप से गिरने वाले पिंड का वेग है:",
+  "o": [
+   [
+    "√(gh/2)",
+    "√(gh/2)"
+   ],
+   [
+    "√(gh)",
+    "√(gh)"
+   ],
+   [
+    "gh/2",
+    "gh/2"
+   ],
+   [
+    "√(2gh)",
+    "√(2gh)"
+   ]
+  ],
+  "a": 3,
+  "xe": "v<sup>2</sup> = u<sup>2</sup> + 2gh with u = 0 → v = √(2gh) (UPSSSC Dec'15, asked in three papers). Time of fall t = √(2h/g). The same √(2gh) gives jet velocity from a tank (Torricelli).",
+  "xh": "v<sup>2</sup> = u<sup>2</sup> + 2gh, u = 0 → v = √(2gh)। गिरने का समय t = √(2h/g)। यही √(2gh) टैंक से जेट वेग (टॉरिसेली) देता है।",
+  "up": 1
+ },
+ {
+  "t": "Kinematics",
+  "e": "For a point at radius r on a body rotating with angular velocity ω, the linear velocity is:",
+  "h": "ω कोणीय वेग से घूमते पिंड पर r त्रिज्या वाले बिंदु का रैखिक वेग है:",
+  "o": [
+   [
+    "ω/r",
+    "ω/r"
+   ],
+   [
+    "ωr",
+    "ωr"
+   ],
+   [
+    "ωr<sup>2</sup>",
+    "ωr<sup>2</sup>"
+   ],
+   [
+    "r/ω",
+    "r/ω"
+   ]
+  ],
+  "a": 1,
+  "xe": "v = ωr (UPSSSC Dec'15, Rly'12), with ω in rad/s. Similarly tangential acceleration a<sub>t</sub> = αr and centripetal acceleration a<sub>n</sub> = ω<sup>2</sup>r = v<sup>2</sup>/r.",
+  "xh": "v = ωr, ω रेडियन/सेकंड में। इसी प्रकार स्पर्शरेखीय त्वरण a<sub>t</sub> = αr और अभिकेंद्र त्वरण ω<sup>2</sup>r = v<sup>2</sup>/r।",
+  "up": 1
+ },
+ {
+  "t": "Kinematics",
+  "e": "Which of the following is NOT an expression for acceleration?",
+  "h": "निम्न में से कौन त्वरण का व्यंजक नहीं है?",
+  "o": [
+   [
+    "dv/dt",
+    "dv/dt"
+   ],
+   [
+    "ds/dt",
+    "ds/dt"
+   ],
+   [
+    "v·dv/ds",
+    "v·dv/ds"
+   ],
+   [
+    "d<sup>2</sup>s/dt<sup>2</sup>",
+    "d<sup>2</sup>s/dt<sup>2</sup>"
+   ]
+  ],
+  "a": 1,
+  "xe": "a = dv/dt = d<sup>2</sup>s/dt<sup>2</sup> = v·dv/ds – all three are equivalent (UPSSSC Dec'15). ds/dt is velocity. Use v·dv/ds when acceleration is given as a function of distance.",
+  "xh": "a = dv/dt = d<sup>2</sup>s/dt<sup>2</sup> = v·dv/ds – तीनों समतुल्य। ds/dt वेग है। जब त्वरण दूरी के फलन में हो, तब v·dv/ds लें।",
+  "up": 1
+ },
+ {
+  "t": "Projectiles",
+  "e": "On level ground, a projectile achieves its maximum horizontal range when launched at:",
+  "h": "समतल ज़मीन पर प्रक्षेप्य अधिकतम क्षैतिज परास किस कोण पर प्राप्त करता है?",
+  "o": [
+   [
+    "30°",
+    "30°"
+   ],
+   [
+    "60°",
+    "60°"
+   ],
+   [
+    "45°",
+    "45°"
+   ],
+   [
+    "90°",
+    "90°"
+   ]
+  ],
+  "a": 2,
+  "xe": "R = u<sup>2</sup> sin 2θ/g is maximum when sin 2θ = 1, i.e. θ = 45°, giving R<sub>max</sub> = u<sup>2</sup>/g. At 90° the range is zero but the height is maximum.",
+  "xh": "R = u<sup>2</sup> sin 2θ/g, sin 2θ = 1 पर अधिकतम, यानी θ = 45°, R<sub>max</sub> = u<sup>2</sup>/g। 90° पर परास शून्य पर ऊँचाई अधिकतम।"
+ },
+ {
+  "t": "Projectiles · Numerical",
+  "e": "A ball is projected at 20 m/s at 45° to level ground. Its horizontal range is (g = 10 m/s<sup>2</sup>):",
+  "h": "एक गेंद 20 m/s वेग से समतल ज़मीन से 45° पर फेंकी जाती है। इसका क्षैतिज परास है (g = 10 m/s<sup>2</sup>):",
+  "o": [
+   [
+    "20 m",
+    "20 m"
+   ],
+   [
+    "80 m",
+    "80 m"
+   ],
+   [
+    "40 m",
+    "40 m"
+   ],
+   [
+    "10 m",
+    "10 m"
+   ]
+  ],
+  "a": 2,
+  "xe": "R = u<sup>2</sup> sin 2θ/g = 400 × sin 90°/10 = 40 m. 20 m halves it (the u<sup>2</sup>/2g slip) and 80 m doubles it (2u<sup>2</sup>/g). At 45° this is also the maximum possible range for 20 m/s.",
+  "xh": "R = u<sup>2</sup> sin 2θ/g = 400 × 1/10 = 40 m। 20 m आधा करने (u<sup>2</sup>/2g) और 80 m दोगुना करने (2u<sup>2</sup>/g) की गलती है। 45° पर यही 20 m/s का अधिकतम परास है।"
+ },
+ {
+  "t": "Projectiles · Numerical",
+  "e": "A body is projected at 20 m/s at 30° to the horizontal. The maximum height reached is (g = 10 m/s<sup>2</sup>):",
+  "h": "एक पिंड 20 m/s से क्षैतिज से 30° पर फेंका जाता है। अधिकतम ऊँचाई है (g = 10 m/s<sup>2</sup>):",
+  "o": [
+   [
+    "5 m",
+    "5 m"
+   ],
+   [
+    "10 m",
+    "10 m"
+   ],
+   [
+    "20 m",
+    "20 m"
+   ],
+   [
+    "15 m",
+    "15 m"
+   ]
+  ],
+  "a": 0,
+  "xe": "H = u<sup>2</sup> sin<sup>2</sup>θ/2g = 400 × 0.25/20 = 5 m. 10 m forgets to square sin 30°; 20 m is the height for a vertical throw (u<sup>2</sup>/2g). Time of flight T = 2u sin θ/g = 2 s.",
+  "xh": "H = u<sup>2</sup> sin<sup>2</sup>θ/2g = 400 × 0.25/20 = 5 m। 10 m में sin 30° का वर्ग भूले; 20 m ऊर्ध्वाधर फेंक का (u<sup>2</sup>/2g)। उड्डयन काल T = 2 s।",
+  "adv": 1
+ },
+ {
+  "t": "Projectiles",
+  "e": "Two bodies are projected with the same speed at 30° and 60° to the horizontal. They will have the same:",
+  "h": "दो पिंड समान वेग से क्षैतिज से 30° और 60° पर फेंके जाते हैं। उनका समान होगा:",
+  "o": [
+   [
+    "Maximum height reached",
+    "प्राप्त अधिकतम ऊँचाई"
+   ],
+   [
+    "Time of flight",
+    "उड्डयन काल"
+   ],
+   [
+    "Horizontal range",
+    "क्षैतिज परास"
+   ],
+   [
+    "Height and range",
+    "ऊँचाई और परास"
+   ]
+  ],
+  "a": 2,
+  "xe": "sin 2θ is the same for complementary angles (sin 60° = sin 120°), so the ranges are equal. The 60° projectile goes higher and stays longer in the air.",
+  "xh": "पूरक कोणों के लिए sin 2θ समान, इसलिए परास बराबर। 60° वाला प्रक्षेप्य अधिक ऊँचा जाता है और अधिक समय हवा में रहता है।",
+  "adv": 1
+ },
+ {
+  "t": "Projectiles",
+  "e": "At the highest point of a projectile's path (no air resistance), its acceleration is:",
+  "h": "प्रक्षेप्य पथ के उच्चतम बिंदु पर (वायु प्रतिरोध नहीं) उसका त्वरण है:",
+  "o": [
+   [
+    "Zero (it stops)",
+    "शून्य (रुक जाता है)"
+   ],
+   [
+    "g cos θ",
+    "g cos θ"
+   ],
+   [
+    "g, downward",
+    "g, नीचे की ओर"
+   ],
+   [
+    "Horizontal",
+    "क्षैतिज"
+   ]
+  ],
+  "a": 2,
+  "xe": "Gravity acts throughout, so acceleration is always g downward. At the top only the vertical velocity is zero; the horizontal velocity u cos θ remains. Velocity zero ≠ acceleration zero.",
+  "xh": "गुरुत्व पूरे समय लगता है, इसलिए त्वरण सदैव g नीचे। शीर्ष पर केवल ऊर्ध्वाधर वेग शून्य; क्षैतिज वेग u cos θ बना रहता है। वेग शून्य ≠ त्वरण शून्य।",
+  "adv": 1
+ },
+ {
+  "t": "Motion Graphs",
+  "e": "The area under a velocity–time graph represents:",
+  "h": "वेग–समय ग्राफ़ के नीचे का क्षेत्रफल दर्शाता है:",
+  "o": [
+   [
+    "Displacement",
+    "विस्थापन"
+   ],
+   [
+    "Acceleration",
+    "त्वरण"
+   ],
+   [
+    "Velocity",
+    "वेग"
+   ],
+   [
+    "Force",
+    "बल"
+   ]
+  ],
+  "a": 0,
+  "xe": "Area under v–t = displacement; slope of v–t = acceleration; slope of s–t = velocity. Uniform velocity is a horizontal line on the v–t graph (RRB CBT-2 Jul'26).",
+  "xh": "v–t के नीचे क्षेत्रफल = विस्थापन; v–t का ढाल = त्वरण; s–t का ढाल = वेग। समान वेग v–t ग्राफ़ पर क्षैतिज रेखा।"
+ },
+ {
+  "t": "Work & Energy",
+  "e": "The total energy of a system remains constant only for:",
+  "h": "किसी निकाय की कुल ऊर्जा केवल किसके लिए स्थिर रहती है?",
+  "o": [
+   [
+    "An isolated system",
+    "विलगित निकाय"
+   ],
+   [
+    "An open system",
+    "खुला निकाय"
+   ],
+   [
+    "A closed rigid system",
+    "बंद दृढ़ निकाय"
+   ],
+   [
+    "Any system at all",
+    "कोई भी निकाय"
+   ]
+  ],
+  "a": 0,
+  "xe": "An isolated system exchanges neither mass nor energy with its surroundings, so its total energy is constant (UPSSSC Apr'22). A closed system can still exchange heat and work; an open system exchanges mass too.",
+  "xh": "विलगित निकाय न द्रव्यमान न ऊर्जा का आदान-प्रदान करता है, इसलिए कुल ऊर्जा स्थिर। बंद निकाय ऊष्मा व कार्य का आदान-प्रदान कर सकता है; खुला निकाय द्रव्यमान का भी।",
+  "up": 1
+ },
+ {
+  "t": "Work & Energy",
+  "e": "In steady-flow energy calculations, kinetic energy can be neglected when velocities are:",
+  "h": "स्थिर-प्रवाह ऊर्जा गणनाओं में गतिज ऊर्जा कब नगण्य मानी जा सकती है?",
+  "o": [
+   [
+    "Very low",
+    "बहुत कम"
+   ],
+   [
+    "Very high",
+    "बहुत अधिक"
+   ],
+   [
+    "Supersonic",
+    "पराध्वनिक"
+   ],
+   [
+    "Sonic",
+    "ध्वनिक"
+   ]
+  ],
+  "a": 0,
+  "xe": "KE = V<sup>2</sup>/2 is tiny at low speeds: even 30 m/s gives only 0.45 kJ/kg, negligible against enthalpy changes of hundreds of kJ/kg (UPSSSC Apr'22). In nozzles and diffusers, where velocity is high, KE must be kept.",
+  "xh": "KE = V<sup>2</sup>/2 कम वेग पर बहुत छोटा: 30 m/s पर भी केवल 0.45 kJ/kg, सैकड़ों kJ/kg की एन्थैल्पी के सामने नगण्य। नोज़ल व डिफ्यूज़र में, जहाँ वेग अधिक, KE रखनी होती है।",
+  "up": 1
+ },
+ {
+  "t": "Work & Energy · Numerical",
+  "e": "A body moving at 5 m/s has a kinetic energy of 1.5 J. Its mass is:",
+  "h": "5 m/s से चलते पिंड की गतिज ऊर्जा 1.5 J है। इसका द्रव्यमान है:",
+  "o": [
+   [
+    "0.12 kg",
+    "0.12 kg"
+   ],
+   [
+    "0.06 kg",
+    "0.06 kg"
+   ],
+   [
+    "0.30 kg",
+    "0.30 kg"
+   ],
+   [
+    "0.60 kg",
+    "0.60 kg"
+   ]
+  ],
+  "a": 0,
+  "xe": "KE = ½mv<sup>2</sup> → m = 2 × 1.5/5<sup>2</sup> = 3/25 = 0.12 kg. 0.06 kg forgets the factor 2; 0.30 kg uses v instead of v<sup>2</sup>.",
+  "xh": "KE = ½mv<sup>2</sup> → m = 2 × 1.5/25 = 0.12 kg। 0.06 kg में 2 भूले; 0.30 kg में v<sup>2</sup> की जगह v।"
+ },
+ {
+  "t": "Power · Numerical",
+  "e": "A crane lifts 100 kg through 10 m in 20 s. The power required is (g = 10 m/s<sup>2</sup>):",
+  "h": "एक क्रेन 100 kg को 20 s में 10 m ऊपर उठाती है। आवश्यक शक्ति है (g = 10 m/s<sup>2</sup>):",
+  "o": [
+   [
+    "50 W",
+    "50 W"
+   ],
+   [
+    "5000 W",
+    "5000 W"
+   ],
+   [
+    "200 W",
+    "200 W"
+   ],
+   [
+    "500 W",
+    "500 W"
+   ]
+  ],
+  "a": 3,
+  "xe": "Work = mgh = 100 × 10 × 10 = 10 000 J; power = work/time = 10 000/20 = 500 W. 5000 W divides by 2 instead of 20; 50 W drops g.",
+  "xh": "कार्य = mgh = 10 000 J; शक्ति = कार्य/समय = 10 000/20 = 500 W। 5000 W में 20 की जगह 2 से भाग; 50 W में g भूले।"
+ },
+ {
+  "t": "Work & Energy",
+  "e": "A body moves down a smooth incline, and an identical body drops vertically from the same height. The work done by gravity is:",
+  "h": "एक पिंड चिकने झुके तल से नीचे आता है और वैसा ही पिंड उतनी ही ऊँचाई से सीधा गिरता है। गुरुत्व द्वारा किया गया कार्य:",
+  "o": [
+   [
+    "More on incline",
+    "झुके तल पर अधिक"
+   ],
+   [
+    "More when dropped",
+    "सीधा गिरने पर अधिक"
+   ],
+   [
+    "Zero on incline",
+    "झुके तल पर शून्य"
+   ],
+   [
+    "Equal in both",
+    "दोनों में बराबर"
+   ]
+  ],
+  "a": 3,
+  "xe": "Gravity is a conservative force: its work depends only on the vertical height (mgh), not on the path (SSC'17). Both bodies also reach the bottom with the same speed √(2gh), though the incline takes longer.",
+  "xh": "गुरुत्व संरक्षी बल है: कार्य केवल ऊर्ध्वाधर ऊँचाई (mgh) पर निर्भर, पथ पर नहीं। दोनों नीचे समान वेग √(2gh) से पहुँचते हैं, झुके तल में समय अधिक।"
+ },
+ {
+  "t": "Work & Energy",
+  "e": "Mechanical energy (KE + PE) is NOT conserved for a body:",
+  "h": "यांत्रिक ऊर्जा (KE + PE) किस पिंड के लिए संरक्षित नहीं रहती?",
+  "o": [
+   [
+    "Falling in vacuum",
+    "निर्वात में गिरता"
+   ],
+   [
+    "On a rough incline",
+    "खुरदरे झुके तल पर"
+   ],
+   [
+    "Swinging in vacuum",
+    "निर्वात में दोलन करता"
+   ],
+   [
+    "Projected in vacuum",
+    "निर्वात में प्रक्षेपित"
+   ]
+  ],
+  "a": 1,
+  "xe": "On a rough plane, friction (a non-conservative force) converts part of the mechanical energy into heat, so KE + PE falls (Rly'09). Total energy is still conserved. In vacuum, only gravity acts and KE + PE stays constant.",
+  "xh": "खुरदरे तल पर घर्षण (असंरक्षी बल) यांत्रिक ऊर्जा का कुछ भाग ऊष्मा में बदलता है, इसलिए KE + PE घटता है। कुल ऊर्जा फिर भी संरक्षित। निर्वात में केवल गुरुत्व, KE + PE स्थिर।"
+ },
+ {
+  "t": "Work & Energy",
+  "e": "A wound-up watch spring possesses:",
+  "h": "चाबी भरी घड़ी की स्प्रिंग में होती है:",
+  "o": [
+   [
+    "Kinetic energy",
+    "गतिज ऊर्जा"
+   ],
+   [
+    "Heat energy",
+    "ऊष्मा ऊर्जा"
+   ],
+   [
+    "Strain energy (PE)",
+    "विकृति ऊर्जा (स्थितिज)"
+   ],
+   [
+    "Chemical bond energy",
+    "रासायनिक बंध ऊर्जा"
+   ]
+  ],
+  "a": 2,
+  "xe": "Energy stored by deformation (position/configuration) is potential – here elastic strain energy, ½kx<sup>2</sup> (Metro'18, Rly'08). It turns into kinetic energy of the gears as the spring unwinds.",
+  "xh": "विकृति (स्थिति/विन्यास) से संचित ऊर्जा स्थितिज है – यहाँ प्रत्यास्थ विकृति ऊर्जा ½kx<sup>2</sup>। स्प्रिंग खुलने पर यह गियरों की गतिज ऊर्जा बनती है।"
+ },
+ {
+  "t": "Work & Energy",
+  "e": "According to the work–energy principle, the net work done on a body equals the change in its:",
+  "h": "कार्य–ऊर्जा सिद्धांत के अनुसार पिंड पर किया गया शुद्ध कार्य बराबर है उसके किसमें परिवर्तन के?",
+  "o": [
+   [
+    "Momentum",
+    "संवेग"
+   ],
+   [
+    "Kinetic energy",
+    "गतिज ऊर्जा"
+   ],
+   [
+    "Potential energy",
+    "स्थितिज ऊर्जा"
+   ],
+   [
+    "Velocity",
+    "वेग"
+   ]
+  ],
+  "a": 1,
+  "xe": "W<sub>net</sub> = ΔKE = ½m(v<sup>2</sup> − u<sup>2</sup>). The change in momentum equals impulse (F × t), not work – the classic swap. Work and KE share the unit joule (SSC'17).",
+  "xh": "W<sub>शुद्ध</sub> = ΔKE = ½m(v<sup>2</sup> − u<sup>2</sup>)। संवेग परिवर्तन = आवेग (F × t), कार्य नहीं – यही अदला-बदली। कार्य व KE का मात्रक जूल।",
+  "adv": 1
+ },
+ {
+  "t": "Momentum · Numerical",
+  "e": "A body of mass 9 kg has a linear momentum of 63 kg·m/s. Its velocity is:",
+  "h": "9 kg द्रव्यमान वाले पिंड का रैखिक संवेग 63 kg·m/s है। इसका वेग है:",
+  "o": [
+   [
+    "54 m/s",
+    "54 m/s"
+   ],
+   [
+    "0.14 m/s",
+    "0.14 m/s"
+   ],
+   [
+    "567 m/s",
+    "567 m/s"
+   ],
+   [
+    "7 m/s",
+    "7 m/s"
+   ]
+  ],
+  "a": 3,
+  "xe": "p = mv → v = 63/9 = 7 m/s (UPSSSC Apr'22). 0.14 inverts the ratio; 567 multiplies. Momentum is a vector with unit kg·m/s = N·s.",
+  "xh": "p = mv → v = 63/9 = 7 m/s। 0.14 उल्टा अनुपात; 567 गुणा। संवेग सदिश, मात्रक kg·m/s = N·s।",
+  "up": 1
+ },
+ {
+  "t": "Impulse",
+  "e": "Impulse acting on a body is equal to its change in:",
+  "h": "पिंड पर लगने वाला आवेग बराबर है उसके किसमें परिवर्तन के?",
+  "o": [
+   [
+    "Kinetic energy",
+    "गतिज ऊर्जा"
+   ],
+   [
+    "Velocity only",
+    "केवल वेग"
+   ],
+   [
+    "Momentum",
+    "संवेग"
+   ],
+   [
+    "Acceleration",
+    "त्वरण"
+   ]
+  ],
+  "a": 2,
+  "xe": "Impulse = F × t = final momentum − initial momentum (impulse–momentum theorem). Momentum and impulse have the same unit, N·s (SSC'17). A large force for a short time (a hammer blow) gives an impulse.",
+  "xh": "आवेग = F × t = अंतिम संवेग − प्रारंभिक संवेग। संवेग व आवेग का मात्रक समान, N·s। कम समय में बड़ा बल (हथौड़े की चोट) आवेग देता है।"
+ },
+ {
+  "t": "Impact",
+  "e": "For a perfectly elastic collision, the coefficient of restitution e is:",
+  "h": "पूर्णतः प्रत्यास्थ टक्कर के लिए प्रत्यावस्थान गुणांक e है:",
+  "o": [
+   [
+    "0",
+    "0"
+   ],
+   [
+    "0.5",
+    "0.5"
+   ],
+   [
+    "Infinite",
+    "अनंत"
+   ],
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "a": 3,
+  "xe": "e = relative velocity of separation ÷ relative velocity of approach. Perfectly elastic: e = 1, KE conserved (Rly'09). Perfectly plastic: e = 0, bodies stick together. Real bodies: 0 < e < 1. Momentum is conserved in all cases.",
+  "xh": "e = पृथक्करण का सापेक्ष वेग ÷ निकट आने का सापेक्ष वेग। पूर्ण प्रत्यास्थ: e = 1, KE संरक्षित। पूर्ण प्लास्टिक: e = 0, पिंड चिपक जाते हैं। वास्तविक: 0 < e < 1। संवेग सभी में संरक्षित।"
+ },
+ {
+  "t": "Impact · Numerical",
+  "e": "A ball dropped from a height of 4 m rebounds to 1 m. The coefficient of restitution is:",
+  "h": "4 m ऊँचाई से गिराई गई गेंद 1 m तक उछलती है। प्रत्यावस्थान गुणांक है:",
+  "o": [
+   [
+    "0.50",
+    "0.50"
+   ],
+   [
+    "0.25",
+    "0.25"
+   ],
+   [
+    "0.75",
+    "0.75"
+   ],
+   [
+    "2.00",
+    "2.00"
+   ]
+  ],
+  "a": 0,
+  "xe": "e = √(h₂/h₁) = √(1/4) = 0.5, because velocity ∝ √h. 0.25 forgets the square root (h₂/h₁). e can never exceed 1.",
+  "xh": "e = √(h₂/h₁) = √(1/4) = 0.5, क्योंकि वेग ∝ √h। 0.25 में वर्गमूल भूले। e कभी 1 से अधिक नहीं।",
+  "adv": 1
+ },
+ {
+  "t": "Impact",
+  "e": "In a perfectly plastic (inelastic) collision, after impact the two bodies:",
+  "h": "पूर्ण प्लास्टिक (अप्रत्यास्थ) टक्कर के बाद दोनों पिंड:",
+  "o": [
+   [
+    "Separate at once",
+    "तुरंत अलग होते हैं"
+   ],
+   [
+    "Move together",
+    "एक साथ चलते हैं"
+   ],
+   [
+    "Conserve KE",
+    "KE संरक्षित रखते हैं"
+   ],
+   [
+    "Both stop always",
+    "सदैव रुक जाते हैं"
+   ]
+  ],
+  "a": 1,
+  "xe": "e = 0 → no relative velocity of separation → the bodies stick and move with a common velocity. Momentum is conserved but KE loss is maximum. They stop only if their momenta were equal and opposite.",
+  "xh": "e = 0 → पृथक्करण का सापेक्ष वेग नहीं → पिंड चिपककर साझा वेग से चलते हैं। संवेग संरक्षित, पर KE हानि अधिकतम। वे तभी रुकते हैं जब संवेग बराबर व विपरीत हों।",
+  "adv": 1
+ },
+ {
+  "t": "Momentum · Numerical",
+  "e": "A 1 kg ball moving at 2 m/s hits a stationary 2 kg ball and comes to rest. The velocity of the 2 kg ball is:",
+  "h": "2 m/s से चलती 1 kg गेंद स्थिर 2 kg गेंद से टकराकर रुक जाती है। 2 kg गेंद का वेग है:",
+  "o": [
+   [
+    "1 m/s",
+    "1 m/s"
+   ],
+   [
+    "2 m/s",
+    "2 m/s"
+   ],
+   [
+    "0.5 m/s",
+    "0.5 m/s"
+   ],
+   [
+    "4 m/s",
+    "4 m/s"
+   ]
+  ],
+  "a": 0,
+  "xe": "Conservation of momentum: 1 × 2 + 0 = 0 + 2 × v → v = 1 m/s. Momentum is conserved whenever no external force acts (RRB CBT-2'19, asked in four papers).",
+  "xh": "संवेग संरक्षण: 1 × 2 = 2 × v → v = 1 m/s। बाह्य बल न हो तो संवेग सदैव संरक्षित।"
+ },
+ {
+  "t": "SHM",
+  "e": "In simple harmonic motion, the acceleration of the particle is:",
+  "h": "सरल आवर्त गति में कण का त्वरण होता है:",
+  "o": [
+   [
+    "∝ velocity, to mean",
+    "वेग ∝, माध्य की ओर"
+   ],
+   [
+    "∝ displacement, to mean",
+    "विस्थापन ∝, माध्य की ओर"
+   ],
+   [
+    "Constant at all points",
+    "सभी बिंदुओं पर स्थिर"
+   ],
+   [
+    "Maximum at the mean point",
+    "माध्य बिंदु पर अधिकतम"
+   ]
+  ],
+  "a": 1,
+  "xe": "SHM: a = −ω<sup>2</sup>x – proportional to displacement and always directed towards the mean position. So acceleration is zero at the mean position and maximum at the extremes. Period T = 2π/ω.",
+  "xh": "SHM: a = −ω<sup>2</sup>x – विस्थापन के समानुपाती और सदैव माध्य स्थिति की ओर। अतः माध्य पर त्वरण शून्य, सिरों पर अधिकतम। आवर्तकाल T = 2π/ω।"
+ },
+ {
+  "t": "SHM",
+  "e": "In simple harmonic motion, the velocity of the particle is maximum at the:",
+  "h": "सरल आवर्त गति में कण का वेग अधिकतम होता है:",
+  "o": [
+   [
+    "Extreme position",
+    "चरम स्थिति पर"
+   ],
+   [
+    "Halfway point",
+    "आधे रास्ते पर"
+   ],
+   [
+    "Same everywhere",
+    "हर जगह समान"
+   ],
+   [
+    "Mean position",
+    "माध्य स्थिति पर"
+   ]
+  ],
+  "a": 3,
+  "xe": "v = ω√(A<sup>2</sup> − x<sup>2</sup>): maximum (ωA) at the mean position x = 0, zero at the extremes. Acceleration behaves the opposite way. KE is maximum at the mean, PE at the extremes; total energy constant.",
+  "xh": "v = ω√(A<sup>2</sup> − x<sup>2</sup>): माध्य स्थिति (x = 0) पर अधिकतम (ωA), सिरों पर शून्य। त्वरण इसका उलटा। माध्य पर KE अधिकतम, सिरों पर PE; कुल ऊर्जा स्थिर।",
+  "adv": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – dynamics are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the EM notes (projectiles, work-energy and impact first), then retry. / पहले नोट्स (प्रक्षेप्य, कार्य-ऊर्जा और टक्कर) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
