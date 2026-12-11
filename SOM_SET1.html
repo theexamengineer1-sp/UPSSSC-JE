@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strength of Materials Smart MCQ Set 1 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">01</div>
+    <h1>Strength of Materials<br>Smart MCQ Set 1</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">पदार्थों की सामर्थ्य – स्मार्ट MCQ सेट 1 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Stress–strain curve",
+  "e": "Hooke's law holds good up to the:",
+  "h": "हुक का नियम किस बिंदु तक लागू रहता है?",
+  "o": [
+   [
+    "Elastic limit",
+    "प्रत्यास्थ सीमा"
+   ],
+   [
+    "Proportional limit",
+    "आनुपातिक सीमा"
+   ],
+   [
+    "Upper yield point",
+    "ऊपरी पराभव बिंदु"
+   ],
+   [
+    "Ultimate stress point",
+    "चरम प्रतिबल बिंदु"
+   ]
+  ],
+  "a": 1,
+  "xe": "Hooke's law (σ ∝ ε) ends at the limit of proportionality (SSC'09, '17, '18; RRB-CBT2 Jul'26). Trap: the elastic limit is slightly higher – between the two the material is still elastic but no longer linear. For mild steel they are very close, which is why examiners swap them.",
+  "xh": "हुक का नियम (σ ∝ ε) आनुपातिक सीमा तक ही लागू है। जाल: प्रत्यास्थ सीमा थोड़ी ऊपर होती है – वहाँ तक पदार्थ प्रत्यास्थ रहता है पर रेखीय नहीं। मृदु इस्पात में दोनों बहुत पास होते हैं, इसलिए परीक्षक इन्हें आपस में बदलते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Stress–strain curve",
+  "e": "The maximum stress up to which a material regains its original shape completely on unloading is the:",
+  "h": "वह अधिकतम प्रतिबल जिस तक भार हटाने पर पदार्थ पूरी तरह अपनी मूल आकृति में लौट आता है:",
+  "o": [
+   [
+    "Proportional limit",
+    "आनुपातिक सीमा"
+   ],
+   [
+    "Yield point",
+    "पराभव बिंदु"
+   ],
+   [
+    "Elastic limit",
+    "प्रत्यास्थ सीमा"
+   ],
+   [
+    "Proof stress",
+    "प्रूफ प्रतिबल"
+   ]
+  ],
+  "a": 2,
+  "xe": "Elastic limit = maximum stress without permanent set (UP-Dec'21). The proportional limit only marks where linearity ends. Proof stress deliberately allows a small permanent set of 0.2 %.",
+  "xh": "प्रत्यास्थ सीमा = बिना स्थायी विरूपण का अधिकतम प्रतिबल। आनुपातिक सीमा केवल रेखीयता का अंत बताती है। प्रूफ प्रतिबल में 0.2 % स्थायी विरूपण जानबूझकर माना जाता है।",
+  "up": 1
+ },
+ {
+  "t": "Strain",
+  "e": "A wire is stretched until its length becomes double. The longitudinal (engineering) strain is:",
+  "h": "एक तार को खींचकर उसकी लंबाई दोगुनी कर दी जाती है। अनुदैर्ध्य (इंजीनियरिंग) विकृति है:",
+  "o": [
+   [
+    "2.0",
+    "2.0"
+   ],
+   [
+    "0.5",
+    "0.5"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ],
+   [
+    "1.0",
+    "1.0"
+   ]
+  ],
+  "a": 3,
+  "xe": "ε = δL/L = (2L − L)/L = 1.0 (Rly'12, SSC'10). 2.0 is the trap – it divides the final length by the original length. Strain is dimensionless (UP-Dec'21).",
+  "xh": "ε = δL/L = (2L − L)/L = 1.0। 2.0 जाल है – उसमें अंतिम लंबाई को मूल लंबाई से भाग दिया गया। विकृति विमाहीन होती है।",
+  "up": 1
+ },
+ {
+  "t": "Tensile test",
+  "e": "In a tensile test on mild steel, the engineering breaking stress compared with the ultimate stress is:",
+  "h": "मृदु इस्पात के तनन परीक्षण में इंजीनियरिंग भंजन प्रतिबल, चरम प्रतिबल की तुलना में होता है:",
+  "o": [
+   [
+    "More",
+    "अधिक"
+   ],
+   [
+    "Less",
+    "कम"
+   ],
+   [
+    "Equal",
+    "बराबर"
+   ],
+   [
+    "Double",
+    "दोगुना"
+   ]
+  ],
+  "a": 1,
+  "xe": "After the ultimate point the bar necks, the load falls, but engineering stress still divides by the original area – so breaking stress < ultimate stress (UP-Jul'16). Ultimate stress = max load ÷ original area (UP-Apr'22).",
+  "xh": "चरम बिंदु के बाद ग्रीवा बनती है और भार घटता है, पर इंजीनियरिंग प्रतिबल मूल क्षेत्रफल से ही भाग देता है – इसलिए भंजन प्रतिबल < चरम प्रतिबल। चरम प्रतिबल = अधिकतम भार ÷ मूल क्षेत्रफल।",
+  "up": 1
+ },
+ {
+  "t": "Tensile test",
+  "e": "In a mild steel tensile test, which stress keeps increasing right up to fracture?",
+  "h": "मृदु इस्पात के तनन परीक्षण में कौन-सा प्रतिबल भंजन तक लगातार बढ़ता रहता है?",
+  "o": [
+   [
+    "Nominal stress",
+    "नाममात्र प्रतिबल"
+   ],
+   [
+    "Proof stress",
+    "प्रूफ प्रतिबल"
+   ],
+   [
+    "True stress",
+    "वास्तविक प्रतिबल"
+   ],
+   [
+    "Engineering stress",
+    "इंजीनियरिंग प्रतिबल"
+   ]
+  ],
+  "a": 2,
+  "xe": "True stress = load ÷ instantaneous area (SSC'10, '17, '25). During necking the area falls faster than the load, so true stress keeps rising. Nominal = engineering stress, which drops after the ultimate point.",
+  "xh": "वास्तविक प्रतिबल = भार ÷ तात्कालिक क्षेत्रफल। ग्रीवा बनते समय क्षेत्रफल, भार से तेज़ घटता है, इसलिए वास्तविक प्रतिबल बढ़ता रहता है। नाममात्र = इंजीनियरिंग प्रतिबल, जो चरम बिंदु के बाद घटता है।",
+  "adv": 1
+ },
+ {
+  "t": "Properties",
+  "e": "The 0.2 % proof stress is specified for materials that:",
+  "h": "0.2 % प्रूफ प्रतिबल उन पदार्थों के लिए दिया जाता है जो:",
+  "o": [
+   [
+    "Are loaded only in compression",
+    "केवल संपीडन में भारित होते हैं"
+   ],
+   [
+    "Show a sharp yield drop",
+    "तीव्र पराभव गिरावट दिखाते हैं"
+   ],
+   [
+    "Never strain harden",
+    "कभी विकृति-कठोर नहीं होते"
+   ],
+   [
+    "Show no distinct yield point",
+    "स्पष्ट पराभव बिंदु नहीं दिखाते"
+   ]
+  ],
+  "a": 3,
+  "xe": "Aluminium, copper and high-strength steels have no clear yield point, so the stress giving a 0.2 % permanent set is used instead – proof stress is related to yielding (SSC'18). Mild steel, with its sharp yield drop, does not need it.",
+  "xh": "एल्युमिनियम, ताँबा व उच्च-सामर्थ्य इस्पात में स्पष्ट पराभव बिंदु नहीं होता, इसलिए 0.2 % स्थायी विरूपण देने वाला प्रतिबल लिया जाता है – प्रूफ प्रतिबल पराभव से संबंधित है। मृदु इस्पात में तीव्र पराभव होता है, उसे इसकी ज़रूरत नहीं।",
+  "adv": 1
+ },
+ {
+  "t": "Measurement",
+  "e": "A bonded strain gauge measures strain by sensing the change in:",
+  "h": "बंधित विकृति गेज विकृति को किसके परिवर्तन से मापता है?",
+  "o": [
+   [
+    "Its resistance",
+    "उसका प्रतिरोध"
+   ],
+   [
+    "Its capacitance",
+    "उसकी धारिता"
+   ],
+   [
+    "Its inductance",
+    "उसका प्रेरकत्व"
+   ],
+   [
+    "Its temperature",
+    "उसका ताप"
+   ]
+  ],
+  "a": 0,
+  "xe": "Stretching the gauge wire changes its length and area, and so its electrical resistance (UP-Dec'21). A rosette of 3 gauges gives the principal strains and their directions (SSC'17).",
+  "xh": "गेज तार खिंचने पर उसकी लंबाई व क्षेत्रफल बदलते हैं, जिससे विद्युत प्रतिरोध बदलता है। 3 गेज का रोज़ेट मुख्य विकृतियाँ व उनकी दिशाएँ देता है।",
+  "up": 1
+ },
+ {
+  "t": "Stress at a point",
+  "e": "In a general 3-D state of stress at a point, the number of independent stress components is:",
+  "h": "किसी बिंदु पर सामान्य 3-D प्रतिबल अवस्था में स्वतंत्र प्रतिबल घटकों की संख्या है:",
+  "o": [
+   [
+    "9",
+    "9"
+   ],
+   [
+    "6",
+    "6"
+   ],
+   [
+    "3",
+    "3"
+   ],
+   [
+    "12",
+    "12"
+   ]
+  ],
+  "a": 1,
+  "xe": "The stress tensor has 9 components (SSC'18), but complementary shear makes τxy = τyx, τyz = τzy and τzx = τxz. So only 3 normal + 3 shear = 6 are independent. 9 is the trap.",
+  "xh": "प्रतिबल टेंसर में 9 घटक होते हैं, पर पूरक अपरूपण से τxy = τyx आदि। इसलिए केवल 3 अभिलंब + 3 अपरूपण = 6 स्वतंत्र। 9 जाल है।",
+  "adv": 1
+ },
+ {
+  "t": "Properties",
+  "e": "Slow, continuous deformation of a part under constant load at high temperature, even below its yield stress, is called:",
+  "h": "उच्च ताप पर स्थिर भार के अंतर्गत, पराभव प्रतिबल से कम पर भी, किसी भाग का धीमा व लगातार विरूपण कहलाता है:",
+  "o": [
+   [
+    "Fatigue",
+    "श्रांति"
+   ],
+   [
+    "Relaxation",
+    "शिथिलन"
+   ],
+   [
+    "Creep",
+    "विसर्पण"
+   ],
+   [
+    "Necking",
+    "ग्रीवा बनना"
+   ]
+  ],
+  "a": 2,
+  "xe": "Creep = time-dependent plastic deformation under constant load at high temperature (UP-Dec'21). Trap: stress relaxation is the reverse case – constant strain with stress falling over time. Fatigue needs cyclic load.",
+  "xh": "विसर्पण = उच्च ताप पर स्थिर भार में समय के साथ प्लास्टिक विरूपण। जाल: प्रतिबल शिथिलन उल्टा है – विकृति स्थिर और प्रतिबल समय के साथ घटता है। श्रांति के लिए चक्रीय भार चाहिए।",
+  "up": 1
+ },
+ {
+  "t": "Properties",
+  "e": "Shot peening of a machine part mainly improves its:",
+  "h": "मशीन भाग की शॉट पीनिंग मुख्य रूप से किसमें सुधार करती है?",
+  "o": [
+   [
+    "Fatigue life",
+    "श्रांति आयु"
+   ],
+   [
+    "Creep resistance",
+    "विसर्पण प्रतिरोध"
+   ],
+   [
+    "Ductility",
+    "तन्यता"
+   ],
+   [
+    "Machinability",
+    "यंत्रण क्षमता"
+   ]
+  ],
+  "a": 0,
+  "xe": "Shot peening leaves compressive residual stress on the surface, which stops fatigue cracks from starting – so fatigue life improves (Metro'13, Rly'09). Endurance limit = stress for infinite cycles (Rly'12).",
+  "xh": "शॉट पीनिंग सतह पर संपीडक अवशिष्ट प्रतिबल छोड़ती है, जो श्रांति दरारों को शुरू होने से रोकता है – इसलिए श्रांति आयु बढ़ती है। सहनशीलता सीमा = अनंत चक्रों का प्रतिबल।"
+ },
+ {
+  "t": "Properties",
+  "e": "Which statement is TRUE for cast iron?",
+  "h": "ढलवाँ लोहे के लिए कौन-सा कथन सत्य है?",
+  "o": [
+   [
+    "Its UTS is far above its UCS",
+    "इसका UTS UCS से बहुत अधिक"
+   ],
+   [
+    "Its UTS and UCS are equal",
+    "इसका UTS और UCS बराबर"
+   ],
+   [
+    "Its UCS is far above its UTS",
+    "इसका UCS UTS से बहुत अधिक"
+   ],
+   [
+    "It shows a clear yield point",
+    "यह स्पष्ट पराभव बिंदु दिखाता है"
+   ]
+  ],
+  "a": 2,
+  "xe": "Brittle materials such as cast iron are much stronger in compression than in tension (UP-Dec'21, Rly'12), have no plastic zone and almost zero reduction in area. That is why CI is used for machine beds and bases loaded in compression.",
+  "xh": "ढलवाँ लोहे जैसे भंगुर पदार्थ तनन की अपेक्षा संपीडन में बहुत मज़बूत होते हैं, इनमें प्लास्टिक क्षेत्र नहीं और क्षेत्रफल में कमी लगभग शून्य। इसलिए CI का उपयोग संपीडन वाले मशीन बेड व आधार में होता है।",
+  "up": 1
+ },
+ {
+  "t": "Properties",
+  "e": "The total area under the stress–strain curve up to fracture represents the material's:",
+  "h": "भंजन तक प्रतिबल–विकृति वक्र के नीचे का कुल क्षेत्रफल पदार्थ के किस गुण को दर्शाता है?",
+  "o": [
+   [
+    "Resilience",
+    "प्रत्यास्थता ऊर्जा"
+   ],
+   [
+    "Stiffness",
+    "दृढ़ता"
+   ],
+   [
+    "Hardness",
+    "कठोरता"
+   ],
+   [
+    "Toughness",
+    "चीमड़पन"
+   ]
+  ],
+  "a": 3,
+  "xe": "Toughness = energy absorbed up to fracture, tested by impact (Charpy/Izod) (Metro'18, SSC'18). Trap: the area only up to the elastic limit is the modulus of resilience (RRB-CBT2 Jun'25). Stiffness is resistance to deformation, i.e. E.",
+  "xh": "चीमड़पन = भंजन तक अवशोषित ऊर्जा, आघात परीक्षण से मापी जाती है। जाल: केवल प्रत्यास्थ सीमा तक का क्षेत्रफल प्रत्यास्थता मापांक है। दृढ़ता विरूपण का प्रतिरोध है, यानी E।",
+  "up": 1
+ },
+ {
+  "t": "FOS · Numerical",
+  "e": "A ductile steel has yield stress 250 MPa and ultimate stress 400 MPa. With a factor of safety of 2.5 on yield, the working stress is:",
+  "h": "एक तन्य इस्पात का पराभव प्रतिबल 250 MPa और चरम प्रतिबल 400 MPa है। पराभव पर 2.5 सुरक्षा गुणांक से कार्यकारी प्रतिबल है:",
+  "o": [
+   [
+    "160 MPa",
+    "160 MPa"
+   ],
+   [
+    "100 MPa",
+    "100 MPa"
+   ],
+   [
+    "62.5 MPa",
+    "62.5 MPa"
+   ],
+   [
+    "625 MPa",
+    "625 MPa"
+   ]
+  ],
+  "a": 1,
+  "xe": "FOS = failure stress ÷ working stress (SSC'18). For ductile materials failure is taken at yield: 250 ÷ 2.5 = 100 MPa. 160 MPa uses the ultimate stress – the trap when the question says 'on yield'.",
+  "xh": "FOS = विफलता प्रतिबल ÷ कार्यकारी प्रतिबल। तन्य पदार्थ में विफलता पराभव पर मानी जाती है: 250 ÷ 2.5 = 100 MPa। 160 MPa में चरम प्रतिबल लिया गया – 'पराभव पर' लिखा हो तो यही जाल है।",
+  "adv": 1
+ },
+ {
+  "t": "Sudden load",
+  "e": "A load P applied suddenly to a bar produces a stress of 100 MPa. The same load applied gradually would produce:",
+  "h": "एक छड़ पर अचानक लगाया गया भार P, 100 MPa प्रतिबल उत्पन्न करता है। वही भार धीरे-धीरे लगाने पर प्रतिबल होगा:",
+  "o": [
+   [
+    "50 MPa",
+    "50 MPa"
+   ],
+   [
+    "100 MPa",
+    "100 MPa"
+   ],
+   [
+    "200 MPa",
+    "200 MPa"
+   ],
+   [
+    "25 MPa",
+    "25 MPa"
+   ]
+  ],
+  "a": 0,
+  "xe": "Sudden load gives twice the gradual stress: σ = 2P/A (Rly'09, '12; SSC'17, '18). So gradual = 100 ÷ 2 = 50 MPa. 200 MPa is the trap – it doubles in the wrong direction.",
+  "xh": "अचानक भार, धीमे भार का दोगुना प्रतिबल देता है: σ = 2P/A। इसलिए धीमा = 100 ÷ 2 = 50 MPa। 200 MPa जाल है – गलत दिशा में दोगुना किया।",
+  "adv": 1
+ },
+ {
+  "t": "Resilience",
+  "e": "Heat treatment doubles the yield stress of a steel while E stays the same. Its modulus of resilience becomes:",
+  "h": "ऊष्मा उपचार से इस्पात का पराभव प्रतिबल दोगुना हो जाता है जबकि E वही रहता है। इसका प्रत्यास्थता मापांक हो जाता है:",
+  "o": [
+   [
+    "2 times",
+    "2 गुना"
+   ],
+   [
+    "8 times",
+    "8 गुना"
+   ],
+   [
+    "Unchanged",
+    "अपरिवर्तित"
+   ],
+   [
+    "4 times",
+    "4 गुना"
+   ]
+  ],
+  "a": 3,
+  "xe": "Modulus of resilience = σ<sup>2</sup>/2E (SSC'18, '25). σ × 2 with E constant → σ<sup>2</sup> × 4. The same idea was asked as 'elastic strength × 3 → proof resilience × 9' (RRB-CBT2 Apr'25-II).",
+  "xh": "प्रत्यास्थता मापांक = σ<sup>2</sup>/2E। E स्थिर रहते σ × 2 → σ<sup>2</sup> × 4। यही विचार 'प्रत्यास्थ सामर्थ्य × 3 → प्रूफ प्रत्यास्थता × 9' के रूप में पूछा गया था।",
+  "adv": 1
+ },
+ {
+  "t": "Poisson's ratio · Numerical",
+  "e": "A 40 mm × 10 mm flat, 2 m long, shortens by 1 mm under compression while its width increases by 0.006 mm. Poisson's ratio is:",
+  "h": "40 mm × 10 mm की 2 m लंबी पट्टी संपीडन में 1 mm छोटी होती है और उसकी चौड़ाई 0.006 mm बढ़ती है। प्वासों अनुपात है:",
+  "o": [
+   [
+    "0.30",
+    "0.30"
+   ],
+   [
+    "0.25",
+    "0.25"
+   ],
+   [
+    "0.33",
+    "0.33"
+   ],
+   [
+    "0.003",
+    "0.003"
+   ]
+  ],
+  "a": 0,
+  "xe": "Longitudinal strain = 1/2000 = 0.0005; lateral strain = 0.006/40 = 0.00015. μ = 0.00015 ÷ 0.0005 = 0.3 (Rly'09). Trap: using 0.006/10 – the width is 40 mm, not the thickness.",
+  "xh": "अनुदैर्ध्य विकृति = 1/2000 = 0.0005; पार्श्व विकृति = 0.006/40 = 0.00015। μ = 0.00015 ÷ 0.0005 = 0.3। जाल: 0.006/10 लेना – चौड़ाई 40 mm है, मोटाई नहीं।",
+  "up": 1
+ },
+ {
+  "t": "Elastic constants",
+  "e": "For a perfectly rigid body, Poisson's ratio and Young's modulus are:",
+  "h": "पूर्णतः दृढ़ पिंड के लिए प्वासों अनुपात और यंग मापांक हैं:",
+  "o": [
+   [
+    "μ = 0.5 and E = 0",
+    "μ = 0.5 और E = 0"
+   ],
+   [
+    "μ = 0 and E = ∞",
+    "μ = 0 और E = ∞"
+   ],
+   [
+    "μ = 0.5 and E = ∞",
+    "μ = 0.5 और E = ∞"
+   ],
+   [
+    "μ = 0 and E = 0",
+    "μ = 0 और E = 0"
+   ]
+  ],
+  "a": 1,
+  "xe": "A rigid body does not deform at all: no lateral strain, so μ = 0, and no strain for any stress, so E = σ/ε = ∞ (Rly'08, '09; SSC'18). μ = 0.5 belongs to rubber-like incompressible materials.",
+  "xh": "दृढ़ पिंड बिल्कुल विरूपित नहीं होता: पार्श्व विकृति नहीं, इसलिए μ = 0, और किसी भी प्रतिबल पर विकृति नहीं, इसलिए E = ∞। μ = 0.5 रबर जैसे असंपीड्य पदार्थों का है।"
+ },
+ {
+  "t": "Volumetric strain",
+  "e": "A bar of a material with Poisson's ratio 0.5 is pulled axially within the elastic range. Its volume:",
+  "h": "प्वासों अनुपात 0.5 वाले पदार्थ की छड़ को प्रत्यास्थ सीमा में अक्षीय रूप से खींचा जाता है। उसका आयतन:",
+  "o": [
+   [
+    "Increases slightly",
+    "थोड़ा बढ़ता है"
+   ],
+   [
+    "Decreases slightly",
+    "थोड़ा घटता है"
+   ],
+   [
+    "Becomes zero",
+    "शून्य हो जाता है"
+   ],
+   [
+    "Remains unchanged",
+    "अपरिवर्तित रहता है"
+   ]
+  ],
+  "a": 3,
+  "xe": "Volumetric strain of an axially loaded bar = ε(1 − 2μ) (SSC'15). With μ = 0.5 this is zero – the material is incompressible, which is why μ can never exceed 0.5 (Rly'12). For steel (μ ≈ 0.3) the volume increases slightly in tension.",
+  "xh": "अक्षीय भारित छड़ की आयतनिक विकृति = ε(1 − 2μ)। μ = 0.5 पर यह शून्य – पदार्थ असंपीड्य है, इसीलिए μ कभी 0.5 से अधिक नहीं होता। इस्पात (μ ≈ 0.3) में तनन पर आयतन थोड़ा बढ़ता है।",
+  "adv": 1
+ },
+ {
+  "t": "Elastic constants",
+  "e": "Of E, G, K and μ for a homogeneous isotropic material, how many are independent?",
+  "h": "समांगी समदैशिक पदार्थ के E, G, K और μ में से कितने स्वतंत्र हैं?",
+  "o": [
+   [
+    "3",
+    "3"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    "4",
+    "4"
+   ],
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "a": 1,
+  "xe": "Any two fix the rest through E = 2G(1 + μ) = 3K(1 − 2μ) – so 2 independent constants (UP-Apr'22, SSC'25). 4 is the trap of counting all the symbols. Anisotropic materials need many more (up to 21).",
+  "xh": "कोई भी दो, E = 2G(1 + μ) = 3K(1 − 2μ) से बाकी तय कर देते हैं – इसलिए 2 स्वतंत्र नियतांक। 4 जाल है – सारे चिह्न गिन लेना। विषमदैशिक पदार्थों में बहुत अधिक (21 तक) होते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Dimensions",
+  "e": "The dimensional formula of Young's modulus is:",
+  "h": "यंग मापांक का विमीय सूत्र है:",
+  "o": [
+   [
+    "ML<sup>−1</sup>T<sup>−2</sup>",
+    "ML<sup>−1</sup>T<sup>−2</sup>"
+   ],
+   [
+    "MLT<sup>−2</sup>",
+    "MLT<sup>−2</sup>"
+   ],
+   [
+    "ML<sup>2</sup>T<sup>−2</sup>",
+    "ML<sup>2</sup>T<sup>−2</sup>"
+   ],
+   [
+    "ML<sup>−1</sup>T<sup>−1</sup>",
+    "ML<sup>−1</sup>T<sup>−1</sup>"
+   ]
+  ],
+  "a": 0,
+  "xe": "E = stress ÷ strain, and strain is dimensionless, so E has the dimensions of stress = force/area = ML<sup>−1</sup>T<sup>−2</sup> (UP-Jul'16). MLT<sup>−2</sup> is force, ML<sup>2</sup>T<sup>−2</sup> is work, ML<sup>−1</sup>T<sup>−1</sup> is dynamic viscosity.",
+  "xh": "E = प्रतिबल ÷ विकृति, और विकृति विमाहीन है, इसलिए E की विमा प्रतिबल = बल/क्षेत्रफल = ML<sup>−1</sup>T<sup>−2</sup>। MLT<sup>−2</sup> बल, ML<sup>2</sup>T<sup>−2</sup> कार्य, ML<sup>−1</sup>T<sup>−1</sup> गतिक श्यानता।",
+  "up": 1
+ },
+ {
+  "t": "Elastic constants",
+  "e": "A steel wire carries the same load after its radius is halved. Its stress and Young's modulus:",
+  "h": "एक इस्पात तार की त्रिज्या आधी करने के बाद भी वही भार लगा है। उसका प्रतिबल और यंग मापांक:",
+  "o": [
+   [
+    "Stress ×4 and E ×4",
+    "प्रतिबल ×4 और E ×4"
+   ],
+   [
+    "Stress ×2 and E same",
+    "प्रतिबल ×2 और E वही"
+   ],
+   [
+    "Stress ×4 and E same",
+    "प्रतिबल ×4 और E वही"
+   ],
+   [
+    "Stress same and E ×4",
+    "प्रतिबल वही और E ×4"
+   ]
+  ],
+  "a": 2,
+  "xe": "Area ∝ r<sup>2</sup>, so halving r cuts the area to ¼ and the stress becomes 4 times. E is a material property and does not change with size (UP-Jul'16, Rly'08, '10). The strain also becomes 4 times.",
+  "xh": "क्षेत्रफल ∝ r<sup>2</sup>, इसलिए r आधी होने पर क्षेत्रफल ¼ और प्रतिबल 4 गुना। E पदार्थ का गुण है, आकार से नहीं बदलता। विकृति भी 4 गुना हो जाती है।",
+  "up": 1,
+  "adv": 1
+ },
+ {
+  "t": "Elastic constants · Numerical",
+  "e": "For a material with Poisson's ratio 0.25, the ratio E/G is:",
+  "h": "प्वासों अनुपात 0.25 वाले पदार्थ के लिए अनुपात E/G है:",
+  "o": [
+   [
+    "2.5",
+    "2.5"
+   ],
+   [
+    "0.4",
+    "0.4"
+   ],
+   [
+    "2.0",
+    "2.0"
+   ],
+   [
+    "3.0",
+    "3.0"
+   ]
+  ],
+  "a": 0,
+  "xe": "E = 2G(1 + μ) → E/G = 2 × 1.25 = 2.5 (Rly'09, '12; Metro'19). 0.4 is G/E – the commonest trap when the question flips the ratio.",
+  "xh": "E = 2G(1 + μ) → E/G = 2 × 1.25 = 2.5। 0.4, G/E है – अनुपात उल्टा पूछे जाने पर सबसे आम जाल।",
+  "up": 1
+ },
+ {
+  "t": "Elastic constants · Numerical",
+  "e": "If the modulus of rigidity of a material equals its bulk modulus, its Poisson's ratio is:",
+  "h": "यदि किसी पदार्थ का दृढ़ता मापांक उसके आयतन मापांक के बराबर है, तो उसका प्वासों अनुपात है:",
+  "o": [
+   [
+    "0.250",
+    "0.250"
+   ],
+   [
+    "0.333",
+    "0.333"
+   ],
+   [
+    "0.500",
+    "0.500"
+   ],
+   [
+    "0.125",
+    "0.125"
+   ]
+  ],
+  "a": 3,
+  "xe": "2G(1 + μ) = 3K(1 − 2μ) with G = K → 2 + 2μ = 3 − 6μ → 8μ = 1 → μ = 0.125 (UP-Apr'22, Rly'10). Compare: E = K gives μ = 1/3 (Rly'12) – don't mix the two.",
+  "xh": "2G(1 + μ) = 3K(1 − 2μ), G = K रखने पर 2 + 2μ = 3 − 6μ → μ = 0.125। तुलना: E = K से μ = 1/3 – दोनों को मत मिलाइए।",
+  "up": 1
+ },
+ {
+  "t": "Elastic constants",
+  "e": "For a material, Young's modulus is found to be exactly three times its bulk modulus. Its Poisson's ratio is:",
+  "h": "किसी पदार्थ का यंग मापांक उसके आयतन मापांक का ठीक तीन गुना पाया जाता है। उसका प्वासों अनुपात है:",
+  "o": [
+   [
+    "0.5",
+    "0.5"
+   ],
+   [
+    "1/3",
+    "1/3"
+   ],
+   [
+    "0",
+    "0"
+   ],
+   [
+    "0.25",
+    "0.25"
+   ]
+  ],
+  "a": 2,
+  "xe": "E = 3K(1 − 2μ). With E = 3K, 1 − 2μ = 1 → μ = 0. Trap: E = K gives 1/3, and 0.5 would make E = 0 for finite K. The relation itself answers it in one line.",
+  "xh": "E = 3K(1 − 2μ)। E = 3K रखने पर 1 − 2μ = 1 → μ = 0। जाल: E = K से 1/3 आता है, और 0.5 पर E = 0 हो जाएगा। संबंध से एक पंक्ति में हल।",
+  "adv": 1
+ },
+ {
+  "t": "Elastic constants",
+  "e": "Compressibility of a material is the reciprocal of its:",
+  "h": "किसी पदार्थ की संपीड्यता किसका व्युत्क्रम है?",
+  "o": [
+   [
+    "Bulk modulus",
+    "आयतन मापांक"
+   ],
+   [
+    "Young's modulus",
+    "यंग मापांक"
+   ],
+   [
+    "Rigidity modulus",
+    "दृढ़ता मापांक"
+   ],
+   [
+    "Poisson's ratio",
+    "प्वासों अनुपात"
+   ]
+  ],
+  "a": 0,
+  "xe": "K = uniform pressure ÷ volumetric strain (Rly'12); compressibility = 1/K (UP-Apr'22). A material that is hard to compress has a large K and small compressibility.",
+  "xh": "K = समान दाब ÷ आयतनिक विकृति; संपीड्यता = 1/K। जिसे दबाना कठिन हो उसका K बड़ा और संपीड्यता कम।",
+  "up": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – stress, strain and elastic constants are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the SOM notes (stress–strain curve and elastic constants first), then retry. / पहले नोट्स (प्रतिबल–विकृति वक्र और प्रत्यास्थ नियतांक) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
