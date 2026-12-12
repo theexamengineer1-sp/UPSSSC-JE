@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strength of Materials Smart MCQ Set 2 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">02</div>
+    <h1>Strength of Materials<br>Smart MCQ Set 2</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">पदार्थों की सामर्थ्य – स्मार्ट MCQ सेट 2 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Axial deformation",
+  "e": "A circular rod tapers uniformly from diameter d to 2d. Under the same axial load, its elongation compared with a uniform rod of diameter d and the same length is:",
+  "h": "एक वृत्ताकार छड़ व्यास d से 2d तक समान रूप से पतली होती है। समान अक्षीय भार पर, व्यास d और समान लंबाई वाली एकसमान छड़ की तुलना में इसका दीर्घीकरण है:",
+  "o": [
+   [
+    "Same",
+    "समान"
+   ],
+   [
+    "Half",
+    "आधा"
+   ],
+   [
+    "Double",
+    "दोगुना"
+   ],
+   [
+    "One-fourth",
+    "एक-चौथाई"
+   ]
+  ],
+  "a": 1,
+  "xe": "Taper: δ = 4PL/(πE d₁d₂) = 4PL/(πE·2d<sup>2</sup>) (SSC'07, '18, '25). Uniform rod of d: δ = 4PL/(πEd<sup>2</sup>). Ratio = 1/2. One-fourth is the trap of using the larger diameter alone.",
+  "xh": "शंक्वाकार: δ = 4PL/(πE d₁d₂) = 4PL/(πE·2d<sup>2</sup>)। व्यास d की एकसमान छड़: δ = 4PL/(πEd<sup>2</sup>)। अनुपात = 1/2। केवल बड़ा व्यास लेने पर एक-चौथाई – जाल।",
+  "adv": 1
+ },
+ {
+  "t": "Axial deformation",
+  "e": "In a tapering bar under axial tension, the maximum stress occurs:",
+  "h": "अक्षीय तनन में शंक्वाकार छड़ में अधिकतम प्रतिबल कहाँ होता है?",
+  "o": [
+   [
+    "At the larger end",
+    "बड़े सिरे पर"
+   ],
+   [
+    "At the smaller end",
+    "छोटे सिरे पर"
+   ],
+   [
+    "At mid-length",
+    "मध्य लंबाई पर"
+   ],
+   [
+    "Uniform throughout",
+    "पूरे में एकसमान"
+   ]
+  ],
+  "a": 1,
+  "xe": "The load is the same at every section, so σ = P/A is largest where A is smallest – the smaller end (Rly'14, '09).",
+  "xh": "हर काट पर भार समान है, इसलिए σ = P/A वहाँ अधिकतम जहाँ A न्यूनतम – छोटा सिरा।"
+ },
+ {
+  "t": "Self weight",
+  "e": "The elongation of a uniform bar hanging under its own weight W equals that produced by a load of ___ applied at its lower end.",
+  "h": "अपने भार W के अंतर्गत लटकी एकसमान छड़ का दीर्घीकरण, उसके निचले सिरे पर लगाए गए ___ भार के बराबर होता है।",
+  "o": [
+   [
+    "W",
+    "W"
+   ],
+   [
+    "2W",
+    "2W"
+   ],
+   [
+    "W/2",
+    "W/2"
+   ],
+   [
+    "W/4",
+    "W/4"
+   ]
+  ],
+  "a": 2,
+  "xe": "Self-weight elongation = WL/2AE, while an end load W gives WL/AE – so it equals half the weight at the end (SSC'10, '17; Rly'08).",
+  "xh": "स्व-भार दीर्घीकरण = WL/2AE, जबकि सिरे पर W देता है WL/AE – इसलिए यह सिरे पर आधे भार के बराबर है।",
+  "up": 1
+ },
+ {
+  "t": "Self weight",
+  "e": "Only the diameter of a bar hanging under its own weight is doubled; its length is unchanged. Its self-weight elongation:",
+  "h": "अपने भार से लटकी छड़ का केवल व्यास दोगुना किया जाता है; लंबाई वही रहती है। इसका स्व-भार दीर्घीकरण:",
+  "o": [
+   [
+    "Becomes half",
+    "आधा हो जाता है"
+   ],
+   [
+    "Becomes double",
+    "दोगुना हो जाता है"
+   ],
+   [
+    "Becomes 4 times",
+    "4 गुना हो जाता है"
+   ],
+   [
+    "Remains same",
+    "वही रहता है"
+   ]
+  ],
+  "a": 3,
+  "xe": "δ = WL/2AE with W = ρgAL gives δ = ρgL<sup>2</sup>/2E – area cancels, so the diameter has no effect. Only length matters: L doubled → δ × 4 (Rly'08).",
+  "xh": "δ = WL/2AE में W = ρgAL रखने पर δ = ρgL<sup>2</sup>/2E – क्षेत्रफल कट जाता है, व्यास का कोई प्रभाव नहीं। केवल लंबाई मायने रखती है: L दोगुनी → δ × 4।",
+  "adv": 1
+ },
+ {
+  "t": "Oblique plane",
+  "e": "A bar carries an axial tensile stress of 100 MPa. The maximum shear stress in it is:",
+  "h": "एक छड़ में 100 MPa का अक्षीय तनन प्रतिबल है। इसमें अधिकतम अपरूपण प्रतिबल है:",
+  "o": [
+   [
+    "100 MPa on 45° planes",
+    "45° तलों पर 100 MPa"
+   ],
+   [
+    "50 MPa on 90° planes",
+    "90° तलों पर 50 MPa"
+   ],
+   [
+    "50 MPa on 45° planes",
+    "45° तलों पर 50 MPa"
+   ],
+   [
+    "Zero on all planes",
+    "सभी तलों पर शून्य"
+   ]
+  ],
+  "a": 2,
+  "xe": "On a plane at θ, τ = (σ/2) sin 2θ – maximum σ/2 = 50 MPa at θ = 45° (Rly'08, '12). This is why ductile bars show 45° slip lines.",
+  "xh": "θ पर तल पर τ = (σ/2) sin 2θ – अधिकतम σ/2 = 50 MPa, θ = 45° पर। इसीलिए तन्य छड़ों में 45° सर्पण रेखाएँ दिखती हैं।",
+  "up": 1
+ },
+ {
+  "t": "Composite bar",
+  "e": "A steel bar (E = 200 GPa) and a copper bar (E = 100 GPa) are rigidly joined side by side and carry an axial load. Stress in steel ÷ stress in copper is:",
+  "h": "एक इस्पात छड़ (E = 200 GPa) और एक ताँबे की छड़ (E = 100 GPa) साथ-साथ दृढ़ता से जुड़ी हैं और अक्षीय भार उठाती हैं। इस्पात में प्रतिबल ÷ ताँबे में प्रतिबल है:",
+  "o": [
+   [
+    "0.5",
+    "0.5"
+   ],
+   [
+    "1",
+    "1"
+   ],
+   [
+    "4",
+    "4"
+   ],
+   [
+    "2",
+    "2"
+   ]
+  ],
+  "a": 3,
+  "xe": "Rigidly connected → equal strain (UP-Apr'22, SSC'15). σ = Eε, so σs/σc = Es/Ec = 2 – independent of the areas. Areas decide only how the load is shared (∝ AE).",
+  "xh": "दृढ़ता से जुड़े → समान विकृति। σ = Eε, इसलिए σs/σc = Es/Ec = 2 – क्षेत्रफल से स्वतंत्र। क्षेत्रफल केवल भार का बँटवारा तय करते हैं (∝ AE)।",
+  "adv": 1
+ },
+ {
+  "t": "Composite bar · Numerical",
+  "e": "Copper bars (350 mm long, E = 100 GPa) and a steel bar (490 mm long, E = 200 GPa), all of equal area, deform equally under a common loading. The loads are related as:",
+  "h": "ताँबे की छड़ें (350 mm लंबी, E = 100 GPa) और एक इस्पात छड़ (490 mm लंबी, E = 200 GPa), सभी समान क्षेत्रफल की, एक साझा भार में बराबर विरूपित होती हैं। भारों का संबंध है:",
+  "o": [
+   [
+    "Pc = 0.7 Ps",
+    "Pc = 0.7 Ps"
+   ],
+   [
+    "Pc = 1.4 Ps",
+    "Pc = 1.4 Ps"
+   ],
+   [
+    "Pc = Ps",
+    "Pc = Ps"
+   ],
+   [
+    "Pc = 2 Ps",
+    "Pc = 2 Ps"
+   ]
+  ],
+  "a": 0,
+  "xe": "Equal deformation: Pc × 350/100 = Ps × 490/200 → 3.5 Pc = 2.45 Ps → Pc = 0.7 Ps (UP-Apr'22). Keep both length and E in the ratio – dropping either gives a wrong key.",
+  "xh": "समान विरूपण: Pc × 350/100 = Ps × 490/200 → 3.5 Pc = 2.45 Ps → Pc = 0.7 Ps। अनुपात में लंबाई और E दोनों रखें – एक भी छोड़ा तो गलत उत्तर।",
+  "up": 1
+ },
+ {
+  "t": "Thermal stress",
+  "e": "The thermal stress in a fully restrained bar does NOT depend on:",
+  "h": "पूर्णतः अवरुद्ध छड़ में तापीय प्रतिबल किस पर निर्भर नहीं करता?",
+  "o": [
+   [
+    "Its α",
+    "उसका α"
+   ],
+   [
+    "Its area",
+    "उसका क्षेत्रफल"
+   ],
+   [
+    "Its E",
+    "उसका E"
+   ],
+   [
+    "Temperature rise",
+    "ताप वृद्धि"
+   ]
+  ],
+  "a": 1,
+  "xe": "σ = EαΔT – a function of E, α and ΔT only (SSC'14, '18; RRB-CBT2'19), not of area or length (RRB-CBT2 Jun'25). 'Function of modulus of rigidity' was the incorrect statement in SSC'18.",
+  "xh": "σ = EαΔT – केवल E, α और ΔT का फलन, क्षेत्रफल या लंबाई का नहीं। SSC'18 में 'दृढ़ता मापांक का फलन' गलत कथन था।",
+  "up": 1
+ },
+ {
+  "t": "Thermal stress · Numerical",
+  "e": "A steel rod (E = 200 GPa, α = 12 × 10<sup>−6</sup> /°C) with both ends fixed is heated from 30 °C to 150 °C. The stress induced is:",
+  "h": "दोनों सिरों से जकड़ी एक इस्पात छड़ (E = 200 GPa, α = 12 × 10<sup>−6</sup> /°C) को 30 °C से 150 °C तक गर्म किया जाता है। उत्पन्न प्रतिबल है:",
+  "o": [
+   [
+    "288 MPa tensile",
+    "288 MPa तनन"
+   ],
+   [
+    "288 MPa compressive",
+    "288 MPa संपीडक"
+   ],
+   [
+    "360 MPa compressive",
+    "360 MPa संपीडक"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ]
+  ],
+  "a": 1,
+  "xe": "σ = EαΔT = 200 000 × 12 × 10<sup>−6</sup> × 120 = 288 MPa (KRCL'17, Rly'12). Heated and restrained → compressive (SSC'13, '17). 360 MPa uses 150 °C instead of the rise of 120 °C.",
+  "xh": "σ = EαΔT = 200 000 × 12 × 10<sup>−6</sup> × 120 = 288 MPa। गर्म व अवरुद्ध → संपीडक। 360 MPa में 120 °C वृद्धि की जगह 150 °C लिया गया।",
+  "up": 1
+ },
+ {
+  "t": "Thermal stress",
+  "e": "A bar fixed at one end and free at the other is heated uniformly. The thermal stress induced is:",
+  "h": "एक सिरे से जकड़ी और दूसरे सिरे से मुक्त छड़ को समान रूप से गर्म किया जाता है। उत्पन्न तापीय प्रतिबल है:",
+  "o": [
+   [
+    "Compressive EαΔT",
+    "संपीडक EαΔT"
+   ],
+   [
+    "Tensile EαΔT",
+    "तनन EαΔT"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ],
+   [
+    "EαΔT/2",
+    "EαΔT/2"
+   ]
+  ],
+  "a": 2,
+  "xe": "Stress needs restraint. With one end free the bar simply expands by LαΔT – no stress (Rly'09, '10, '12; Metro'17; SSC'18).",
+  "xh": "प्रतिबल के लिए अवरोध चाहिए। एक सिरा मुक्त हो तो छड़ बस LαΔT फैलती है – कोई प्रतिबल नहीं।",
+  "up": 1
+ },
+ {
+  "t": "Thermal stress · Numerical",
+  "e": "A 1 m steel rod (α = 12 × 10<sup>−6</sup> /°C, E = 200 GPa) is heated by 100 °C. Its supports allow it to expand by only 0.6 mm. The stress is:",
+  "h": "1 m इस्पात छड़ (α = 12 × 10<sup>−6</sup> /°C, E = 200 GPa) को 100 °C गर्म किया जाता है। इसके आधार केवल 0.6 mm फैलने देते हैं। प्रतिबल है:",
+  "o": [
+   [
+    "240 MPa",
+    "240 MPa"
+   ],
+   [
+    "120 MPa",
+    "120 MPa"
+   ],
+   [
+    "60 MPa",
+    "60 MPa"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ]
+  ],
+  "a": 1,
+  "xe": "Free expansion = LαΔT = 1000 × 12 × 10<sup>−6</sup> × 100 = 1.2 mm. Allowed 0.6 mm → prevented 0.6 mm. σ = E × 0.6/1000 = 120 MPa (compressive). 240 MPa ignores the gap.",
+  "xh": "मुक्त प्रसार = 1.2 mm। अनुमति 0.6 mm → रोका गया 0.6 mm। σ = E × 0.6/1000 = 120 MPa (संपीडक)। 240 MPa में अंतराल भुला दिया गया।",
+  "adv": 1
+ },
+ {
+  "t": "Composite · Thermal",
+  "e": "A copper rod inside a steel tube is rigidly joined at the ends and heated. Since α of copper > α of steel:",
+  "h": "इस्पात नली के अंदर ताँबे की छड़ सिरों पर दृढ़ता से जुड़ी है और गर्म की जाती है। चूँकि ताँबे का α > इस्पात का α:",
+  "o": [
+   [
+    "Steel compression and Cu tension",
+    "इस्पात संपीडन और Cu तनन"
+   ],
+   [
+    "Both in compression",
+    "दोनों संपीडन में"
+   ],
+   [
+    "Both in tension",
+    "दोनों तनन में"
+   ],
+   [
+    "Cu compression and steel tension",
+    "Cu संपीडन और इस्पात तनन"
+   ]
+  ],
+  "a": 3,
+  "xe": "Copper wants to expand more, steel holds it back → copper is compressed, steel is pulled (Rly'08). Rule: the higher-α member goes into compression. The same logic gave Al compressive, Cu tensile in UP-Jul'16.",
+  "xh": "ताँबा अधिक फैलना चाहता है, इस्पात रोकता है → ताँबा संपीडित, इस्पात तनित। नियम: अधिक α वाला सदस्य संपीडन में। इसी तर्क से UP-Jul'16 में Al संपीडक, Cu तनन था।",
+  "up": 1
+ },
+ {
+  "t": "Thermal",
+  "e": "A thin sealed metal vessel filled with air in summer is left out in a cold winter. It may:",
+  "h": "गर्मी में हवा भरकर सील किया गया एक पतला धातु पात्र कड़ाके की सर्दी में बाहर छोड़ा जाता है। यह:",
+  "o": [
+   [
+    "Buckle and collapse",
+    "पिचककर ढह सकता है"
+   ],
+   [
+    "Burst outward",
+    "बाहर की ओर फट सकता है"
+   ],
+   [
+    "Develop hoop tension",
+    "परिधीय तनन विकसित करेगा"
+   ],
+   [
+    "Remain unaffected",
+    "अप्रभावित रहेगा"
+   ]
+  ],
+  "a": 0,
+  "xe": "Cooling lowers the internal pressure below atmospheric – a partial vacuum – so the outside pressure compresses the thin wall and it may buckle (UP-Dec'15). Thin shells are weak under external pressure.",
+  "xh": "ठंडा होने पर अंदर का दाब वायुमंडलीय से कम – आंशिक निर्वात – बाहरी दाब पतली दीवार को दबाता है और वह पिचक सकता है। पतले कोश बाहरी दाब में कमज़ोर होते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Strain energy",
+  "e": "Two bars of the same material and length carry the same gradual load; bar B has twice the area of bar A. Strain energy in B ÷ that in A is:",
+  "h": "समान पदार्थ व लंबाई की दो छड़ों पर समान धीमा भार है; छड़ B का क्षेत्रफल A का दोगुना है। B में विकृति ऊर्जा ÷ A में है:",
+  "o": [
+   [
+    "1/2",
+    "1/2"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    "1",
+    "1"
+   ],
+   [
+    "1/4",
+    "1/4"
+   ]
+  ],
+  "a": 0,
+  "xe": "U = P<sup>2</sup>L/2AE ∝ 1/A for the same P → B stores half. Trap: thinking U = σ<sup>2</sup>V/2E grows with volume – here σ halves (σ<sup>2</sup> ÷ 4) while V doubles, net ½.",
+  "xh": "समान P पर U = P<sup>2</sup>L/2AE ∝ 1/A → B आधी ऊर्जा। जाल: U = σ<sup>2</sup>V/2E में आयतन से बढ़ना सोचना – यहाँ σ आधा (σ<sup>2</sup> ÷ 4) और V दोगुना, कुल ½।",
+  "adv": 1
+ },
+ {
+  "t": "Strain energy",
+  "e": "Compared with the same load applied gradually, a suddenly applied load stores strain energy that is:",
+  "h": "समान भार को धीरे-धीरे लगाने की तुलना में, अचानक लगाया भार कितनी विकृति ऊर्जा संचित करता है?",
+  "o": [
+   [
+    "2 times",
+    "2 गुना"
+   ],
+   [
+    "4 times",
+    "4 गुना"
+   ],
+   [
+    "Same",
+    "समान"
+   ],
+   [
+    "8 times",
+    "8 गुना"
+   ]
+  ],
+  "a": 1,
+  "xe": "Sudden load → σ = 2P/A, twice the gradual stress (SSC'17, '18). U ∝ σ<sup>2</sup> → 4 times. 2 times is the trap of carrying the stress ratio over to energy.",
+  "xh": "अचानक भार → σ = 2P/A, धीमे का दोगुना। U ∝ σ<sup>2</sup> → 4 गुना। 2 गुना जाल है – प्रतिबल का अनुपात ऊर्जा पर लगा देना।",
+  "adv": 1
+ },
+ {
+  "t": "Resilience",
+  "e": "The maximum strain energy that a body can store up to its elastic limit is called:",
+  "h": "प्रत्यास्थ सीमा तक कोई पिंड जितनी अधिकतम विकृति ऊर्जा संचित कर सकता है, उसे कहते हैं:",
+  "o": [
+   [
+    "Proof resilience",
+    "प्रूफ प्रत्यास्थता"
+   ],
+   [
+    "Modulus of resilience",
+    "प्रत्यास्थता मापांक"
+   ],
+   [
+    "Toughness",
+    "चीमड़पन"
+   ],
+   [
+    "Resilience",
+    "प्रत्यास्थता"
+   ]
+  ],
+  "a": 0,
+  "xe": "Proof resilience = maximum energy up to the elastic limit (Rly'10, Metro'18). Per unit volume it becomes the modulus of resilience σ<sup>2</sup>/2E (SSC'25). Plain resilience is any stored energy; toughness goes up to fracture.",
+  "xh": "प्रूफ प्रत्यास्थता = प्रत्यास्थ सीमा तक अधिकतम ऊर्जा। प्रति इकाई आयतन यही प्रत्यास्थता मापांक σ<sup>2</sup>/2E बनता है। केवल प्रत्यास्थता कोई भी संचित ऊर्जा है; चीमड़पन भंजन तक।",
+  "up": 1
+ },
+ {
+  "t": "Strain energy",
+  "e": "Strain energy stored per unit volume under a shear stress τ is:",
+  "h": "अपरूपण प्रतिबल τ के अंतर्गत प्रति इकाई आयतन संचित विकृति ऊर्जा है:",
+  "o": [
+   [
+    "τ<sup>2</sup>/2E",
+    "τ<sup>2</sup>/2E"
+   ],
+   [
+    "τ<sup>2</sup>/G",
+    "τ<sup>2</sup>/G"
+   ],
+   [
+    "σ<sup>2</sup>/2G",
+    "σ<sup>2</sup>/2G"
+   ],
+   [
+    "τ<sup>2</sup>/2G",
+    "τ<sup>2</sup>/2G"
+   ]
+  ],
+  "a": 3,
+  "xe": "Direct stress: σ<sup>2</sup>/2E; shear: τ<sup>2</sup>/2G (SSC'10, '13). Pair each stress with its own modulus – E with σ, G with τ.",
+  "xh": "सीधा प्रतिबल: σ<sup>2</sup>/2E; अपरूपण: τ<sup>2</sup>/2G। हर प्रतिबल को उसके अपने मापांक से जोड़ें – σ के साथ E, τ के साथ G।",
+  "up": 1
+ },
+ {
+  "t": "Principal stresses",
+  "e": "An element is under pure shear of 50 MPa. Its principal stresses are:",
+  "h": "एक अवयव 50 MPa के शुद्ध अपरूपण में है। इसके मुख्य प्रतिबल हैं:",
+  "o": [
+   [
+    "+100 and −100 MPa",
+    "+100 और −100 MPa"
+   ],
+   [
+    "+50 and 0 MPa",
+    "+50 और 0 MPa"
+   ],
+   [
+    "+50 and −50 MPa",
+    "+50 और −50 MPa"
+   ],
+   [
+    "+25 and −25 MPa",
+    "+25 और −25 MPa"
+   ]
+  ],
+  "a": 2,
+  "xe": "σx = σy = 0 → σ1,2 = ±√(0 + τ<sup>2</sup>) = ±τ = ±50 MPa, on planes at 45° (UP-Apr'22). Mohr's circle is centred at the origin with radius τ.",
+  "xh": "σx = σy = 0 → σ1,2 = ±τ = ±50 MPa, 45° तलों पर। मोर वृत्त का केंद्र मूलबिंदु और त्रिज्या τ।",
+  "up": 1
+ },
+ {
+  "t": "Principal stresses · Numerical",
+  "e": "At a point σx = 80 MPa, σy = 20 MPa and τxy = 40 MPa. The principal stresses are:",
+  "h": "एक बिंदु पर σx = 80 MPa, σy = 20 MPa और τxy = 40 MPa है। मुख्य प्रतिबल हैं:",
+  "o": [
+   [
+    "80 and 20 MPa",
+    "80 और 20 MPa"
+   ],
+   [
+    "90 and 10 MPa",
+    "90 और 10 MPa"
+   ],
+   [
+    "100 and 0 MPa",
+    "100 और 0 MPa"
+   ],
+   [
+    "100 and 20 MPa",
+    "100 और 20 MPa"
+   ]
+  ],
+  "a": 2,
+  "xe": "Centre = (80 + 20)/2 = 50; radius = √(30<sup>2</sup> + 40<sup>2</sup>) = 50. σ1 = 50 + 50 = 100 MPa, σ2 = 50 − 50 = 0. Max shear = radius = 50 MPa. 80 and 20 ignores the shear.",
+  "xh": "केंद्र = 50; त्रिज्या = √(30<sup>2</sup> + 40<sup>2</sup>) = 50। σ1 = 100 MPa, σ2 = 0। अधिकतम अपरूपण = त्रिज्या = 50 MPa। 80 और 20 में अपरूपण छोड़ दिया।",
+  "adv": 1
+ },
+ {
+  "t": "Mohr's circle",
+  "e": "An element has equal tensile stresses σ in x and y with no shear. Its Mohr's circle for this plane reduces to:",
+  "h": "एक अवयव पर x और y में बराबर तनन प्रतिबल σ है और अपरूपण नहीं है। इस तल के लिए मोर वृत्त बन जाता है:",
+  "o": [
+   [
+    "A circle of radius σ",
+    "त्रिज्या σ का वृत्त"
+   ],
+   [
+    "A circle of radius σ/2",
+    "त्रिज्या σ/2 का वृत्त"
+   ],
+   [
+    "A point",
+    "एक बिंदु"
+   ],
+   [
+    "A vertical line",
+    "एक ऊर्ध्वाधर रेखा"
+   ]
+  ],
+  "a": 2,
+  "xe": "Radius = √(((σx − σy)/2)<sup>2</sup> + τ<sup>2</sup>) = 0, so the circle shrinks to the point (σ, 0). Every plane carries the same normal stress σ and zero shear – like a thin sphere wall (in-plane shear zero, Rly'12).",
+  "xh": "त्रिज्या = 0, इसलिए वृत्त बिंदु (σ, 0) बन जाता है। हर तल पर वही अभिलंब प्रतिबल σ और शून्य अपरूपण – पतले गोले की दीवार की तरह।",
+  "adv": 1
+ },
+ {
+  "t": "Mohr's circle",
+  "e": "The principal stresses at a point are 120 MPa and 40 MPa. Mohr's circle has:",
+  "h": "एक बिंदु पर मुख्य प्रतिबल 120 MPa और 40 MPa हैं। मोर वृत्त का:",
+  "o": [
+   [
+    "Centre 80 and radius 40",
+    "केंद्र 80 और त्रिज्या 40"
+   ],
+   [
+    "Centre 40 and radius 80",
+    "केंद्र 40 और त्रिज्या 80"
+   ],
+   [
+    "Centre 80 and radius 80",
+    "केंद्र 80 और त्रिज्या 80"
+   ],
+   [
+    "Centre 60 and radius 40",
+    "केंद्र 60 और त्रिज्या 40"
+   ]
+  ],
+  "a": 0,
+  "xe": "Centre on the σ-axis at (σ1 + σ2)/2 = 80 (UP-Jul'16); radius = (σ1 − σ2)/2 = 40 = maximum shear stress (UP-Jul'16, UP-Apr'22).",
+  "xh": "केंद्र σ-अक्ष पर (σ1 + σ2)/2 = 80; त्रिज्या = (σ1 − σ2)/2 = 40 = अधिकतम अपरूपण प्रतिबल।",
+  "up": 1
+ },
+ {
+  "t": "Max shear plane",
+  "e": "On the plane of maximum shear stress, the normal stress is:",
+  "h": "अधिकतम अपरूपण प्रतिबल वाले तल पर अभिलंब प्रतिबल है:",
+  "o": [
+   [
+    "Mean of σ₁ and σ₂",
+    "σ₁ और σ₂ का माध्य"
+   ],
+   [
+    "Always zero",
+    "सदैव शून्य"
+   ],
+   [
+    "Half of σ₁ − σ₂",
+    "σ₁ − σ₂ का आधा"
+   ],
+   [
+    "Equal to the larger σ₁",
+    "बड़े σ₁ के बराबर"
+   ]
+  ],
+  "a": 0,
+  "xe": "The max-shear planes are at 45° to the principal planes (UP-Jul'16), at the top of Mohr's circle, where σ = centre = (σ1 + σ2)/2 (SSC'17). Half of σ1 − σ2 is the shear itself – the trap. Unlike principal planes, these are not free of normal stress.",
+  "xh": "अधिकतम अपरूपण तल मुख्य तलों से 45° पर हैं, मोर वृत्त के शीर्ष पर, जहाँ σ = केंद्र = (σ1 + σ2)/2। σ1 − σ2 का आधा तो अपरूपण है – जाल। मुख्य तलों के विपरीत यहाँ अभिलंब प्रतिबल शून्य नहीं।",
+  "adv": 1
+ },
+ {
+  "t": "Plane stress",
+  "e": "A thin plate loaded only in its own plane is in plane stress. Which statement is TRUE?",
+  "h": "केवल अपने तल में भारित पतली प्लेट समतल प्रतिबल में है। कौन-सा कथन सत्य है?",
+  "o": [
+   [
+    "σz is zero but εz is not",
+    "σz शून्य पर εz नहीं"
+   ],
+   [
+    "σz and εz are both zero",
+    "σz और εz दोनों शून्य"
+   ],
+   [
+    "εz is zero but σz is not",
+    "εz शून्य पर σz नहीं"
+   ],
+   [
+    "All shear stresses are zero",
+    "सभी अपरूपण प्रतिबल शून्य"
+   ]
+  ],
+  "a": 0,
+  "xe": "Plane stress: σz = 0 with σx, σy ≠ 0 (UP-Apr'22). Poisson's effect still gives εz = −μ(σx + σy)/E ≠ 0. The reverse case – εz = 0 but σz ≠ 0 – is plane strain (thick bodies like dams).",
+  "xh": "समतल प्रतिबल: σz = 0, σx व σy ≠ 0। प्वासों प्रभाव से εz = −μ(σx + σy)/E ≠ 0। उल्टा – εz = 0 पर σz ≠ 0 – समतल विकृति है (बाँध जैसे मोटे पिंड)।",
+  "adv": 1
+ },
+ {
+  "t": "Stress invariant",
+  "e": "At a point σx = 50, σy = 60 and σz = 80 MPa, with τxy = 20 MPa. The first stress invariant is:",
+  "h": "एक बिंदु पर σx = 50, σy = 60 और σz = 80 MPa तथा τxy = 20 MPa है। प्रथम प्रतिबल अचर है:",
+  "o": [
+   [
+    "210 MPa",
+    "210 MPa"
+   ],
+   [
+    "230 MPa",
+    "230 MPa"
+   ],
+   [
+    "150 MPa",
+    "150 MPa"
+   ],
+   [
+    "190 MPa",
+    "190 MPa"
+   ]
+  ],
+  "a": 3,
+  "xe": "I1 = σx + σy + σz = 50 + 60 + 80 = 190 MPa (UP-Apr'22). Shear stresses do not enter I1 – adding 20 is the trap. I1 also equals σ1 + σ2 + σ3 for any axes.",
+  "xh": "I1 = σx + σy + σz = 190 MPa। अपरूपण प्रतिबल I1 में नहीं आते – 20 जोड़ना जाल है। I1 किसी भी अक्ष पर σ1 + σ2 + σ3 के बराबर।",
+  "up": 1
+ },
+ {
+  "t": "Complementary shear",
+  "e": "A shear stress of 40 MPa acts on one face of an element. For rotational equilibrium, the shear stress on the perpendicular face is:",
+  "h": "एक अवयव की एक सतह पर 40 MPa अपरूपण प्रतिबल है। घूर्णन साम्य के लिए लंबवत सतह पर अपरूपण प्रतिबल है:",
+  "o": [
+   [
+    "20 MPa",
+    "20 MPa"
+   ],
+   [
+    "80 MPa",
+    "80 MPa"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ],
+   [
+    "40 MPa",
+    "40 MPa"
+   ]
+  ],
+  "a": 3,
+  "xe": "Shear stresses on mutually perpendicular planes are equal – complementary shear (UP-Dec'15). Without it the element would rotate. This is also why only 6 of the 9 stress components are independent.",
+  "xh": "परस्पर लंबवत तलों पर अपरूपण प्रतिबल बराबर होते हैं – पूरक अपरूपण। इसके बिना अवयव घूम जाएगा। इसीलिए 9 में से केवल 6 घटक स्वतंत्र हैं।",
+  "up": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – composite, thermal and principal stresses are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the SOM notes (composite bars, thermal stress, strain energy and Mohr first), then retry. / पहले नोट्स (संयुक्त छड़, तापीय प्रतिबल, विकृति ऊर्जा और मोर) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
