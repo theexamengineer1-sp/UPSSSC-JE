@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strength of Materials Smart MCQ Set 3 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">03</div>
+    <h1>Strength of Materials<br>Smart MCQ Set 3</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">पदार्थों की सामर्थ्य – स्मार्ट MCQ सेट 3 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "SF & BM · Numerical",
+  "e": "A 3 m cantilever carries 10 kN at its free end and a UDL of 2 kN/m over its full length. The maximum bending moment is:",
+  "h": "3 m कैंटिलीवर के मुक्त सिरे पर 10 kN और पूरी लंबाई पर 2 kN/m UDL है। अधिकतम बंकन आघूर्ण है:",
+  "o": [
+   [
+    "39 kN·m",
+    "39 kN·m"
+   ],
+   [
+    "48 kN·m",
+    "48 kN·m"
+   ],
+   [
+    "33 kN·m",
+    "33 kN·m"
+   ],
+   [
+    "21 kN·m",
+    "21 kN·m"
+   ]
+  ],
+  "a": 0,
+  "xe": "Both are maximum at the fixed end: WL + wL<sup>2</sup>/2 = 30 + 2 × 9/2 = 39 kN·m (Metro'13, '18; SSC'18). 48 uses wL<sup>2</sup> without the ½, 33 uses wL<sup>2</sup>/8 – the SSB formula.",
+  "xh": "दोनों अधिकतम स्थिर सिरे पर: WL + wL<sup>2</sup>/2 = 30 + 9 = 39 kN·m। 48 में ½ भूल गए, 33 में wL<sup>2</sup>/8 – SSB का सूत्र।",
+  "adv": 1
+ },
+ {
+  "t": "SF & BM · Numerical",
+  "e": "A simply supported beam of 6 m span carries a UDL of 4 kN/m. The maximum bending moment is:",
+  "h": "6 m विस्तृति की शुद्धालंबित धरन पर 4 kN/m UDL है। अधिकतम बंकन आघूर्ण है:",
+  "o": [
+   [
+    "36 kN·m",
+    "36 kN·m"
+   ],
+   [
+    "18 kN·m",
+    "18 kN·m"
+   ],
+   [
+    "72 kN·m",
+    "72 kN·m"
+   ],
+   [
+    "9 kN·m",
+    "9 kN·m"
+   ]
+  ],
+  "a": 1,
+  "xe": "M = wL<sup>2</sup>/8 = 4 × 36/8 = 18 kN·m at mid-span (UP-Dec'15, UP-Jul'16). 72 is wL<sup>2</sup>/2 – the cantilever value. SF at the centre is zero (UP-Dec'15).",
+  "xh": "M = wL<sup>2</sup>/8 = 4 × 36/8 = 18 kN·m, मध्य पर। 72, wL<sup>2</sup>/2 है – कैंटिलीवर का मान। केंद्र पर SF शून्य।",
+  "up": 1
+ },
+ {
+  "t": "SF & BM · Numerical",
+  "e": "A simply supported beam of 3 m span carries 15 kN at 1 m from the left support. The maximum bending moment is:",
+  "h": "3 m विस्तृति की शुद्धालंबित धरन पर बाएँ आलंब से 1 m पर 15 kN भार है। अधिकतम बंकन आघूर्ण है:",
+  "o": [
+   [
+    "11.25 kN·m",
+    "11.25 kN·m"
+   ],
+   [
+    "10.00 kN·m",
+    "10.00 kN·m"
+   ],
+   [
+    "15.00 kN·m",
+    "15.00 kN·m"
+   ],
+   [
+    "5.00 kN·m",
+    "5.00 kN·m"
+   ]
+  ],
+  "a": 1,
+  "xe": "M = Wab/L = 15 × 1 × 2/3 = 10 kN·m under the load (UP-Jul'16; Metro'18; Rly'09). 11.25 is WL/4 – valid only for a central load. With 12 kN the same beam gives 8 kN·m.",
+  "xh": "M = Wab/L = 15 × 1 × 2/3 = 10 kN·m, भार के नीचे। 11.25, WL/4 है – केवल केंद्रीय भार पर। 12 kN पर यही धरन 8 kN·m देती है।",
+  "up": 1
+ },
+ {
+  "t": "SF & BM",
+  "e": "A cantilever carries only a couple at its free end. Its SFD and BMD are:",
+  "h": "कैंटिलीवर के मुक्त सिरे पर केवल एक बल-युग्म लगा है। इसका SFD और BMD है:",
+  "o": [
+   [
+    "Zero SF and constant BM",
+    "शून्य SF और स्थिर BM"
+   ],
+   [
+    "Constant SF and zero BM",
+    "स्थिर SF और शून्य BM"
+   ],
+   [
+    "Linear SF and parabolic BM",
+    "रेखीय SF और परवलयी BM"
+   ],
+   [
+    "Zero SF and linear BM",
+    "शून्य SF और रेखीय BM"
+   ]
+  ],
+  "a": 0,
+  "xe": "A couple has no net force, so SF = 0 everywhere; the moment is the same at every section, giving a rectangular BMD (RRB-CBT2 Jun'25, Apr'25; Rly'09). dM/dx = V = 0 confirms a constant BM.",
+  "xh": "बल-युग्म का कोई शुद्ध बल नहीं, इसलिए हर जगह SF = 0; हर काट पर आघूर्ण समान, इसलिए आयताकार BMD। dM/dx = V = 0 से BM स्थिर।",
+  "adv": 1
+ },
+ {
+  "t": "SF & BM · Numerical",
+  "e": "A 5 m simply supported beam carries a clockwise couple of 20 N·m at mid-span. The support reactions are:",
+  "h": "5 m शुद्धालंबित धरन के मध्य में 20 N·m का दक्षिणावर्त बल-युग्म है। आलंब प्रतिक्रियाएँ हैं:",
+  "o": [
+   [
+    "10 N each upward",
+    "10 N प्रत्येक ऊपर"
+   ],
+   [
+    "2 N up and 2 N down",
+    "2 N ऊपर और 2 N नीचे"
+   ],
+   [
+    "4 N up and 4 N down",
+    "4 N ऊपर और 4 N नीचे"
+   ],
+   [
+    "Zero at both supports",
+    "दोनों आलंबों पर शून्य"
+   ]
+  ],
+  "a": 2,
+  "xe": "No vertical load → RA + RB = 0, so the reactions form a couple: R = M/L = 20/5 = 4 N, equal and opposite (RRB-CBT2 Apr'25-II). BM just left and right of the couple = M/2 = 10 N·m.",
+  "xh": "कोई ऊर्ध्व भार नहीं → RA + RB = 0, इसलिए प्रतिक्रियाएँ युग्म बनाती हैं: R = M/L = 4 N, बराबर व विपरीत। युग्म के दोनों ओर BM = M/2 = 10 N·m।",
+  "up": 1
+ },
+ {
+  "t": "SF & BM",
+  "e": "Along a beam, the bending moment is maximum at the section where the shear force:",
+  "h": "धरन के अनुदिश बंकन आघूर्ण उस काट पर अधिकतम होता है जहाँ अपरूपण बल:",
+  "o": [
+   [
+    "Is maximum",
+    "अधिकतम है"
+   ],
+   [
+    "Is constant",
+    "स्थिर है"
+   ],
+   [
+    "Equals the load",
+    "भार के बराबर है"
+   ],
+   [
+    "Changes sign",
+    "चिह्न बदलता है"
+   ]
+  ],
+  "a": 3,
+  "xe": "dM/dx = V, so M is maximum or minimum where V = 0 or changes sign (UP-Dec'15; RRB-CBT2 Jun'25, Jul'26; SSC'10, '13, '17, '18 – the most repeated SOM fact). Where SF is maximum, the BM slope is steepest, not the BM.",
+  "xh": "dM/dx = V, इसलिए M वहाँ अधिकतम/न्यूनतम जहाँ V = 0 हो या चिह्न बदले। जहाँ SF अधिकतम है, वहाँ BM का ढाल सबसे तीव्र होता है, BM नहीं।",
+  "up": 1
+ },
+ {
+  "t": "SF & BM",
+  "e": "Over a portion of a beam carrying no load, the SFD and BMD are respectively:",
+  "h": "धरन के बिना भार वाले भाग पर SFD और BMD क्रमशः हैं:",
+  "o": [
+   [
+    "Linear and parabolic",
+    "रेखीय और परवलयी"
+   ],
+   [
+    "Zero and constant",
+    "शून्य और स्थिर"
+   ],
+   [
+    "Parabolic and cubic",
+    "परवलयी और घनीय"
+   ],
+   [
+    "Constant and linear",
+    "स्थिर और रेखीय"
+   ]
+  ],
+  "a": 3,
+  "xe": "dV/dx = −w = 0 → V constant; dM/dx = V = constant → M linear (SSC'18, '25). That is why point loads give stepped SFDs and straight-line BMDs between loads.",
+  "xh": "dV/dx = −w = 0 → V स्थिर; dM/dx = V स्थिर → M रेखीय। इसीलिए बिंदु भारों के बीच SFD सीढ़ीनुमा और BMD सीधी रेखाएँ।",
+  "adv": 1
+ },
+ {
+  "t": "SF & BM",
+  "e": "A cantilever carries a uniformly varying (triangular) load. Its BMD is a:",
+  "h": "एक कैंटिलीवर पर एकसमान परिवर्ती (त्रिभुजाकार) भार है। इसका BMD है:",
+  "o": [
+   [
+    "Parabola",
+    "परवलय"
+   ],
+   [
+    "Straight line",
+    "सीधी रेखा"
+   ],
+   [
+    "Rectangle",
+    "आयत"
+   ],
+   [
+    "Cubic curve",
+    "घनीय वक्र"
+   ]
+  ],
+  "a": 3,
+  "xe": "Load degree 1 → SFD degree 2 → BMD degree 3 (RRB-CBT2 Jun'25: degree of BMD = degree of SFD + 1). UDL (degree 0) gives a parabolic BMD (RRB-CBT2 Apr'25-II, Jul'26).",
+  "xh": "भार घात 1 → SFD घात 2 → BMD घात 3 (BMD की घात = SFD की घात + 1)। UDL (घात 0) परवलयी BMD देता है।",
+  "adv": 1
+ },
+ {
+  "t": "Contraflexure",
+  "e": "A point of contraflexure can occur in a:",
+  "h": "नति-परिवर्तन बिंदु किसमें हो सकता है?",
+  "o": [
+   [
+    "Cantilever with UDL",
+    "UDL वाला कैंटिलीवर"
+   ],
+   [
+    "SSB with UDL",
+    "UDL वाली SSB"
+   ],
+   [
+    "Overhanging beam",
+    "प्रलंबी धरन"
+   ],
+   [
+    "SSB with central load",
+    "केंद्रीय भार वाली SSB"
+   ]
+  ],
+  "a": 2,
+  "xe": "Contraflexure = point where BM changes sign, sagging ↔ hogging (UP-Jul'16, UP-Dec'21). It needs both kinds of moment – overhanging, fixed or continuous beams (SSC'15, '17). Cantilevers only hog and plain SSBs only sag.",
+  "xh": "नति-परिवर्तन = जहाँ BM चिह्न बदले। इसके लिए दोनों प्रकार के आघूर्ण चाहिए – प्रलंबी, स्थिर या सतत धरन। कैंटिलीवर केवल हॉगिंग और साधारण SSB केवल सैगिंग।",
+  "up": 1
+ },
+ {
+  "t": "Beam types",
+  "e": "Which of these beams is statically determinate?",
+  "h": "इनमें से कौन-सी धरन स्थैतिकतः निर्धार्य है?",
+  "o": [
+   [
+    "Overhanging beam",
+    "प्रलंबी धरन"
+   ],
+   [
+    "Propped cantilever",
+    "टेकयुक्त कैंटिलीवर"
+   ],
+   [
+    "Fixed beam",
+    "स्थिर धरन"
+   ],
+   [
+    "Continuous beam",
+    "सतत धरन"
+   ]
+  ],
+  "a": 0,
+  "xe": "Overhanging beams have just 3 reaction unknowns – solvable by statics (RRB-CBT2 Apr'25-II). Propped cantilever (4), fixed (6) and continuous beams (> 2 supports) are indeterminate (UP-Jul'16; RRB-CBT2 Apr'25).",
+  "xh": "प्रलंबी धरन में केवल 3 अज्ञात प्रतिक्रियाएँ – स्थैतिकी से हल। टेकयुक्त कैंटिलीवर, स्थिर और सतत धरन (> 2 आलंब) अनिर्धार्य हैं।",
+  "up": 1
+ },
+ {
+  "t": "SF & BM",
+  "e": "The area of the SFD between two sections of a beam equals the:",
+  "h": "धरन की दो काटों के बीच SFD का क्षेत्रफल किसके बराबर है?",
+  "o": [
+   [
+    "Load between them",
+    "उनके बीच का भार"
+   ],
+   [
+    "Change in slope",
+    "ढाल में परिवर्तन"
+   ],
+   [
+    "Average SF",
+    "औसत SF"
+   ],
+   [
+    "Change in BM",
+    "BM में परिवर्तन"
+   ]
+  ],
+  "a": 3,
+  "xe": "Integrating dM/dx = V: M₂ − M₁ = ∫V dx = area of SFD (RRB-CBT2 Jun'25). Similarly, the area of the load diagram gives the change in SF. Change in slope comes from the M/EI diagram.",
+  "xh": "dM/dx = V का समाकलन: M₂ − M₁ = SFD का क्षेत्रफल। इसी तरह भार आरेख का क्षेत्रफल SF में परिवर्तन देता है। ढाल में परिवर्तन M/EI आरेख से।",
+  "up": 1
+ },
+ {
+  "t": "SF & BM · Numerical",
+  "e": "An 8 m cantilever carries a UDL over its full length. The shear force at its mid-point is 12 kN. The load intensity is:",
+  "h": "8 m कैंटिलीवर की पूरी लंबाई पर UDL है। उसके मध्य बिंदु पर अपरूपण बल 12 kN है। भार तीव्रता है:",
+  "o": [
+   [
+    "1.5 kN/m",
+    "1.5 kN/m"
+   ],
+   [
+    "6.0 kN/m",
+    "6.0 kN/m"
+   ],
+   [
+    "3.0 kN/m",
+    "3.0 kN/m"
+   ],
+   [
+    "0.75 kN/m",
+    "0.75 kN/m"
+   ]
+  ],
+  "a": 2,
+  "xe": "SF at a section = load on one side. From the free end to mid-point = 4 m of UDL: 4w = 12 → w = 3 kN/m (Rly'10, '12). 1.5 uses the full 8 m.",
+  "xh": "किसी काट पर SF = एक ओर का भार। मुक्त सिरे से मध्य तक 4 m UDL: 4w = 12 → w = 3 kN/m। 1.5 में पूरी 8 m ली गई।",
+  "up": 1
+ },
+ {
+  "t": "SF & BM · Numerical",
+  "e": "A 9 m simply supported beam carries 10 kN/m over 6 m from the left end. The maximum bending moment is:",
+  "h": "9 m शुद्धालंबित धरन पर बाएँ सिरे से 6 m तक 10 kN/m भार है। अधिकतम बंकन आघूर्ण है:",
+  "o": [
+   [
+    "80.00 kN·m",
+    "80.00 kN·m"
+   ],
+   [
+    "90.00 kN·m",
+    "90.00 kN·m"
+   ],
+   [
+    "101.25 kN·m",
+    "101.25 kN·m"
+   ],
+   [
+    "45.00 kN·m",
+    "45.00 kN·m"
+   ]
+  ],
+  "a": 0,
+  "xe": "Total 60 kN at 3 m: RB = 60 × 3/9 = 20, RA = 40 kN. SF = 0 at x = 40/10 = 4 m. M = 40 × 4 − 10 × 4<sup>2</sup>/2 = 80 kN·m (Rly'09). 101.25 wrongly spreads the load over the whole 9 m.",
+  "xh": "कुल 60 kN, 3 m पर: RB = 20, RA = 40 kN। SF = 0 पर x = 4 m। M = 40 × 4 − 10 × 16/2 = 80 kN·m। 101.25 में भार पूरे 9 m पर फैला दिया।",
+  "adv": 1
+ },
+ {
+  "t": "Bending stress",
+  "e": "A 100 mm × 200 mm rectangular beam is used first with the 200 mm side vertical and then flat. Strength in the first position ÷ second is:",
+  "h": "100 mm × 200 mm आयताकार धरन पहले 200 mm भुजा ऊर्ध्वाधर रखकर और फिर चपटी रखकर प्रयोग की जाती है। पहली स्थिति में सामर्थ्य ÷ दूसरी:",
+  "o": [
+   [
+    "4",
+    "4"
+   ],
+   [
+    "1",
+    "1"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    "8",
+    "8"
+   ]
+  ],
+  "a": 2,
+  "xe": "Strength ∝ Z = bd<sup>2</sup>/6 (UP-Jul'16). Upright: 100 × 200<sup>2</sup> ; flat: 200 × 100<sup>2</sup>. Ratio = 200/100 = 2. 4 is the 'depth doubled with same width' case – here the width also halves.",
+  "xh": "सामर्थ्य ∝ Z = bd<sup>2</sup>/6। खड़ी: 100 × 200<sup>2</sup>; चपटी: 200 × 100<sup>2</sup>। अनुपात = 2। 4 'समान चौड़ाई पर गहराई दोगुनी' वाला मामला है – यहाँ चौड़ाई भी आधी होती है।",
+  "adv": 1
+ },
+ {
+  "t": "Section modulus",
+  "e": "If the diameter of a circular beam is doubled, its moment-carrying capacity becomes:",
+  "h": "यदि वृत्ताकार धरन का व्यास दोगुना कर दिया जाए, तो उसकी आघूर्ण वहन क्षमता हो जाती है:",
+  "o": [
+   [
+    "4 times",
+    "4 गुना"
+   ],
+   [
+    "16 times",
+    "16 गुना"
+   ],
+   [
+    "2 times",
+    "2 गुना"
+   ],
+   [
+    "8 times",
+    "8 गुना"
+   ]
+  ],
+  "a": 3,
+  "xe": "M = σZ with Z = πd<sup>3</sup>/32 (UP-Jul'16, SSC'15) → M ∝ d<sup>3</sup> → 8 times. 16 times is the I ∝ d<sup>4</sup> trap – that governs stiffness and deflection, not strength.",
+  "xh": "M = σZ, Z = πd<sup>3</sup>/32 → M ∝ d<sup>3</sup> → 8 गुना। 16 गुना, I ∝ d<sup>4</sup> का जाल है – वह दृढ़ता व विक्षेप तय करता है, सामर्थ्य नहीं।",
+  "adv": 1
+ },
+ {
+  "t": "Bending stress",
+  "e": "In a simply supported beam carrying downward loads, the bending stress is:",
+  "h": "नीचे की ओर भार वाली शुद्धालंबित धरन में बंकन प्रतिबल:",
+  "o": [
+   [
+    "Top in tension",
+    "ऊपरी भाग तनन में"
+   ],
+   [
+    "Top in compression",
+    "ऊपरी भाग संपीडन में"
+   ],
+   [
+    "Neutral axis in tension",
+    "उदासीन अक्ष तनन में"
+   ],
+   [
+    "Bottom in compression",
+    "निचला भाग संपीडन में"
+   ]
+  ],
+  "a": 1,
+  "xe": "Sagging → top fibres shorten (compression), bottom fibres stretch (tension) (RRB-CBT2'19); zero at the neutral axis (SSC'18). That is why steel bars go near the bottom of RCC beams (SSC'17).",
+  "xh": "सैगिंग → ऊपरी तंतु छोटे (संपीडन), निचले तंतु खिंचते (तनन); उदासीन अक्ष पर शून्य। इसीलिए RCC धरन में सरिया नीचे रखते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Bending theory",
+  "e": "Which of the following is NOT an assumption of simple bending theory?",
+  "h": "निम्न में से कौन-सी सरल बंकन सिद्धांत की मान्यता नहीं है?",
+  "o": [
+   [
+    "Plane sections remain plane after bending",
+    "समतल काटें बंकन के बाद समतल रहती हैं"
+   ],
+   [
+    "Each layer curves about its own centre",
+    "हर परत अपने अलग केंद्र के परितः मुड़ती है"
+   ],
+   [
+    "E is the same in tension and compression",
+    "E तनन और संपीडन में समान है"
+   ],
+   [
+    "The material obeys Hooke's law",
+    "पदार्थ हुक के नियम का पालन करता है"
+   ]
+  ],
+  "a": 1,
+  "xe": "All layers bend about a common centre of curvature – 'each layer has a different centre' was the false statement (UP-Dec'21). The other three are standard assumptions behind M/I = σ/y = E/R.",
+  "xh": "सभी परतें एक ही वक्रता केंद्र के परितः मुड़ती हैं – 'हर परत का अलग केंद्र' गलत कथन था। बाकी तीन M/I = σ/y = E/R की मानक मान्यताएँ हैं।",
+  "up": 1
+ },
+ {
+  "t": "Shear stress · Numerical",
+  "e": "A 100 mm × 200 mm rectangular beam carries a shear force of 40 kN. The maximum shear stress is:",
+  "h": "100 mm × 200 mm आयताकार धरन पर 40 kN अपरूपण बल है। अधिकतम अपरूपण प्रतिबल है:",
+  "o": [
+   [
+    "2.00 MPa",
+    "2.00 MPa"
+   ],
+   [
+    "2.67 MPa",
+    "2.67 MPa"
+   ],
+   [
+    "3.00 MPa",
+    "3.00 MPa"
+   ],
+   [
+    "4.00 MPa",
+    "4.00 MPa"
+   ]
+  ],
+  "a": 2,
+  "xe": "τavg = 40 000/20 000 = 2 MPa; rectangle τmax = 1.5 τavg = 3 MPa at the neutral axis (KRCL'17, SSC'17, '18). 2.67 uses 4/3 – the factor for a circular section (KRCL'15).",
+  "xh": "τavg = 2 MPa; आयत में τmax = 1.5 τavg = 3 MPa, उदासीन अक्ष पर। 2.67 में 4/3 लिया – जो वृत्ताकार काट का गुणांक है।",
+  "adv": 1
+ },
+ {
+  "t": "Shear stress",
+  "e": "In an I-section beam, the maximum shear stress occurs at the:",
+  "h": "I-काट धरन में अधिकतम अपरूपण प्रतिबल कहाँ होता है?",
+  "o": [
+   [
+    "Top of the web",
+    "वेब के शीर्ष"
+   ],
+   [
+    "Outer flange fibres",
+    "बाहरी फ्लैंज तंतु"
+   ],
+   [
+    "Neutral axis",
+    "उदासीन अक्ष"
+   ],
+   [
+    "Flange-web junction",
+    "फ्लैंज-वेब संधि"
+   ]
+  ],
+  "a": 2,
+  "xe": "τ = VAȳ/Ib is maximum at the neutral axis (UP-Dec'21). At the flange-web junction τ jumps because b drops from flange width to web thickness, but the peak is still at the NA. Outer fibres carry zero shear.",
+  "xh": "τ = VAȳ/Ib उदासीन अक्ष पर अधिकतम। फ्लैंज-वेब संधि पर b घटने से τ उछलता है, पर शिखर फिर भी NA पर। बाहरी तंतुओं पर अपरूपण शून्य।",
+  "up": 1
+ },
+ {
+  "t": "Bending theory",
+  "e": "A beam bends into a circular arc under a uniform bending moment M. If M is doubled, its radius of curvature:",
+  "h": "समान बंकन आघूर्ण M में एक धरन वृत्ताकार चाप में मुड़ती है। यदि M दोगुना कर दिया जाए, तो उसकी वक्रता त्रिज्या:",
+  "o": [
+   [
+    "Becomes half",
+    "आधी हो जाती है"
+   ],
+   [
+    "Becomes double",
+    "दोगुनी हो जाती है"
+   ],
+   [
+    "Remains same",
+    "वही रहती है"
+   ],
+   [
+    "Becomes 4 times",
+    "4 गुनी हो जाती है"
+   ]
+  ],
+  "a": 0,
+  "xe": "M/I = E/R → R = EI/M. Doubling M halves R – the beam bends more sharply. R ∝ E (SSC'17) and a uniform BM bends the beam into a circular arc (SSC'12).",
+  "xh": "M/I = E/R → R = EI/M। M दोगुना → R आधा – धरन अधिक तीव्रता से मुड़ती है। R ∝ E, और समान BM धरन को वृत्ताकार चाप में मोड़ता है।",
+  "adv": 1
+ },
+ {
+  "t": "Deflection",
+  "e": "If the span of a simply supported beam with a central point load is doubled, its central deflection becomes:",
+  "h": "केंद्रीय बिंदु भार वाली शुद्धालंबित धरन की विस्तृति दोगुनी करने पर केंद्रीय विक्षेप हो जाता है:",
+  "o": [
+   [
+    "8 times",
+    "8 गुना"
+   ],
+   [
+    "4 times",
+    "4 गुना"
+   ],
+   [
+    "16 times",
+    "16 गुना"
+   ],
+   [
+    "2 times",
+    "2 गुना"
+   ]
+  ],
+  "a": 0,
+  "xe": "δ = WL<sup>3</sup>/48EI (SSC'13, '19) → δ ∝ L<sup>3</sup> → 8 times. 16 times would be the UDL case with the same w (5wL<sup>4</sup>/384EI ∝ L<sup>4</sup>).",
+  "xh": "δ = WL<sup>3</sup>/48EI → δ ∝ L<sup>3</sup> → 8 गुना। 16 गुना, समान w वाले UDL का मामला होगा (5wL<sup>4</sup>/384EI ∝ L<sup>4</sup>)।",
+  "up": 1
+ },
+ {
+  "t": "Deflection",
+  "e": "For the same central point load and span, central deflection of a fixed beam ÷ that of a simply supported beam is:",
+  "h": "समान केंद्रीय बिंदु भार और विस्तृति पर, स्थिर धरन का केंद्रीय विक्षेप ÷ शुद्धालंबित धरन का विक्षेप है:",
+  "o": [
+   [
+    "1/2",
+    "1/2"
+   ],
+   [
+    "1/4",
+    "1/4"
+   ],
+   [
+    "1/5",
+    "1/5"
+   ],
+   [
+    "1/8",
+    "1/8"
+   ]
+  ],
+  "a": 1,
+  "xe": "Fixed: WL<sup>3</sup>/192EI; simply supported: WL<sup>3</sup>/48EI → ratio 48/192 = 1/4 (SSC'20). For a UDL the ratio is 1/5 (wL<sup>4</sup>/384EI vs 5wL<sup>4</sup>/384EI) – the trap.",
+  "xh": "स्थिर: WL<sup>3</sup>/192EI; शुद्धालंबित: WL<sup>3</sup>/48EI → अनुपात 1/4। UDL के लिए अनुपात 1/5 है – वही जाल।",
+  "adv": 1
+ },
+ {
+  "t": "Deflection",
+  "e": "A total load W on a cantilever is applied once as a UDL over the span and once as a point load at the free end. Tip deflection for the UDL ÷ that for the end load is:",
+  "h": "कैंटिलीवर पर कुल भार W एक बार पूरी विस्तृति पर UDL के रूप में और एक बार मुक्त सिरे पर बिंदु भार के रूप में लगाया जाता है। UDL का सिरा विक्षेप ÷ सिरा भार का विक्षेप है:",
+  "o": [
+   [
+    "8/3",
+    "8/3"
+   ],
+   [
+    "3/8",
+    "3/8"
+   ],
+   [
+    "1/2",
+    "1/2"
+   ],
+   [
+    "5/8",
+    "5/8"
+   ]
+  ],
+  "a": 1,
+  "xe": "UDL: wL<sup>4</sup>/8EI = WL<sup>3</sup>/8EI (W = wL); end load: WL<sup>3</sup>/3EI (SSC'25). Ratio = 3/8. Spreading the load reduces deflection.",
+  "xh": "UDL: wL<sup>4</sup>/8EI = WL<sup>3</sup>/8EI (W = wL); सिरा भार: WL<sup>3</sup>/3EI। अनुपात = 3/8। भार फैलाने से विक्षेप घटता है।",
+  "adv": 1
+ },
+ {
+  "t": "Beam design",
+  "e": "In a beam of uniform strength, which quantity is the same at every section?",
+  "h": "एकसमान सामर्थ्य की धरन में हर काट पर कौन-सी राशि समान रहती है?",
+  "o": [
+   [
+    "Bending moment",
+    "बंकन आघूर्ण"
+   ],
+   [
+    "Second moment of area",
+    "क्षेत्र का द्वितीय आघूर्ण"
+   ],
+   [
+    "Depth of section",
+    "काट की गहराई"
+   ],
+   [
+    "Peak bending stress",
+    "शिखर बंकन प्रतिबल"
+   ]
+  ],
+  "a": 3,
+  "xe": "The section is varied along the span (Z ∝ M) so that the maximum bending stress M/Z stays constant (KRCL'15) – e.g. leaf springs. BM, I and depth all change along the length.",
+  "xh": "विस्तृति में काट बदली जाती है (Z ∝ M) ताकि अधिकतम बंकन प्रतिबल M/Z स्थिर रहे – जैसे पत्ती स्प्रिंग। BM, I और गहराई लंबाई में बदलते हैं।"
+ },
+ {
+  "t": "Beam design",
+  "e": "An I-section is the most economical beam section mainly because it gives:",
+  "h": "I-काट सबसे मितव्ययी धरन काट मुख्यतः इसलिए है क्योंकि यह देती है:",
+  "o": [
+   [
+    "High Z for less area",
+    "कम क्षेत्रफल पर अधिक Z"
+   ],
+   [
+    "High shear capacity",
+    "अधिक अपरूपण क्षमता"
+   ],
+   [
+    "Easy welding",
+    "आसान वेल्डिंग"
+   ],
+   [
+    "Low moment of inertia",
+    "कम जड़त्व आघूर्ण"
+   ]
+  ],
+  "a": 0,
+  "xe": "Strength depends on section modulus (UP-Jul'16, SSC'14). The I-section keeps most material in the flanges, far from the NA, giving a large I and Z for little area (Rly'12, SSC'14). Its shear capacity is actually modest – the thin web carries it.",
+  "xh": "सामर्थ्य काट मापांक पर निर्भर करती है। I-काट अधिकांश पदार्थ फ्लैंज में, NA से दूर रखती है, जिससे कम क्षेत्रफल पर बड़ा I और Z मिलता है। इसकी अपरूपण क्षमता सामान्य है – पतला वेब उसे सहता है।",
+  "up": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – SF, BM and bending are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the SOM notes (SFD/BMD, bending and deflection first), then retry. / पहले नोट्स (SFD/BMD, बंकन और विक्षेप) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
