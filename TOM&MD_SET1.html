@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOM & Machine Design Smart MCQ Set 1 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">01</div>
+    <h1>TOM &amp; Machine Design<br>Smart MCQ Set 1</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">मशीन सिद्धांत एवं मशीन डिज़ाइन – स्मार्ट MCQ सेट 1 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Simple machines",
+  "e": "A lifting machine has an efficiency of 40 %. When the effort is removed, the load will:",
+  "h": "एक उत्थापक मशीन की दक्षता 40 % है। प्रयास हटाने पर भार:",
+  "o": [
+   [
+    "Stay in its position",
+    "अपनी स्थिति में रुका रहेगा"
+   ],
+   [
+    "Come down by itself",
+    "स्वयं नीचे आ जाएगा"
+   ],
+   [
+    "Move up slightly",
+    "थोड़ा ऊपर जाएगा"
+   ],
+   [
+    "Fall with acceleration g",
+    "g त्वरण से गिरेगा"
+   ]
+  ],
+  "a": 0,
+  "xe": "η < 50 % → the machine is self-locking (irreversible): friction alone holds the load, so it stays put. Above 50 % it is reversible and the load runs back. A screw jack is the standard self-locking example.",
+  "xh": "η < 50 % → मशीन स्व-बंधक (अनुत्क्रमणीय): केवल घर्षण भार को रोक लेता है, इसलिए भार रुका रहता है। 50 % से अधिक पर मशीन उत्क्रमणीय होती है और भार वापस नीचे आता है। स्क्रू जैक स्व-बंधक का मानक उदाहरण है।",
+  "up": 1,
+  "adv": 1
+ },
+ {
+  "t": "Levers",
+  "e": "In a lever, the load lies between the fulcrum and the effort. It is a:",
+  "h": "एक उत्तोलक में भार, आलंब और प्रयास के बीच में है। यह है:",
+  "o": [
+   [
+    "Class 2 lever",
+    "द्वितीय श्रेणी उत्तोलक"
+   ],
+   [
+    "Class 1 lever",
+    "प्रथम श्रेणी उत्तोलक"
+   ],
+   [
+    "Class 3 lever",
+    "तृतीय श्रेणी उत्तोलक"
+   ],
+   [
+    "Compound lever",
+    "संयुक्त उत्तोलक"
+   ]
+  ],
+  "a": 0,
+  "xe": "The middle element names the class: fulcrum in middle → 1st, load in middle → 2nd (UP-Apr'22), effort in middle → 3rd. Nutcracker and wheelbarrow are 2nd class, with MA > 1.",
+  "xh": "बीच वाला तत्व श्रेणी बताता है: आलंब बीच में → प्रथम, भार बीच में → द्वितीय, प्रयास बीच में → तृतीय। सरौता व हाथ-ठेला द्वितीय श्रेणी के हैं, MA > 1।",
+  "up": 1
+ },
+ {
+  "t": "Levers",
+  "e": "The mechanical advantage of a third-class lever is always:",
+  "h": "तृतीय श्रेणी उत्तोलक का यांत्रिक लाभ सदैव होता है:",
+  "o": [
+   [
+    "More than 1",
+    "1 से अधिक"
+   ],
+   [
+    "Less than 1",
+    "1 से कम"
+   ],
+   [
+    "Equal to 1",
+    "1 के बराबर"
+   ],
+   [
+    "Zero",
+    "शून्य"
+   ]
+  ],
+  "a": 1,
+  "xe": "Effort lies between fulcrum and load, so the effort arm is always shorter than the load arm → MA < 1. It is used to gain speed or distance – tongs and the human forearm. A 2nd-class lever always has MA > 1.",
+  "xh": "प्रयास, आलंब और भार के बीच है, इसलिए प्रयास भुजा सदैव भार भुजा से छोटी → MA < 1। इसका उपयोग गति या दूरी पाने के लिए – चिमटा, मानव अग्रबाहु। द्वितीय श्रेणी में MA सदैव > 1।",
+  "adv": 1
+ },
+ {
+  "t": "Wheel & axle · Numerical",
+  "e": "A differential wheel and axle has a wheel of 40 cm diameter and axle diameters of 12 cm and 10 cm. Its velocity ratio is:",
+  "h": "एक अवकलन चक्र एवं धुरी में चक्र का व्यास 40 cm और धुरी के व्यास 12 cm व 10 cm हैं। इसका वेग अनुपात है:",
+  "o": [
+   [
+    "20",
+    "20"
+   ],
+   [
+    "80",
+    "80"
+   ],
+   [
+    "4",
+    "4"
+   ],
+   [
+    "40",
+    "40"
+   ]
+  ],
+  "a": 3,
+  "xe": "VR = 2D/(d₁ − d₂) = 2 × 40/(12 − 10) = 40 (UP-Jul'16, SSC'13). 20 forgets the factor 2. The smaller the difference between the axle diameters, the larger the VR.",
+  "xh": "VR = 2D/(d₁ − d₂) = 2 × 40/2 = 40। 20 में गुणांक 2 भूल गए। धुरी व्यासों का अंतर जितना कम, VR उतना अधिक।",
+  "up": 1
+ },
+ {
+  "t": "Simple machines · Numerical",
+  "e": "A machine of velocity ratio 20 lifts a load of 1000 N with an effort of 100 N. Its efficiency is:",
+  "h": "वेग अनुपात 20 वाली मशीन 100 N प्रयास से 1000 N भार उठाती है। इसकी दक्षता है:",
+  "o": [
+   [
+    "10 %",
+    "10 %"
+   ],
+   [
+    "20 %",
+    "20 %"
+   ],
+   [
+    "200 %",
+    "200 %"
+   ],
+   [
+    "50 %",
+    "50 %"
+   ]
+  ],
+  "a": 3,
+  "xe": "MA = W/P = 1000/100 = 10; η = MA/VR = 10/20 = 50 %. 200 % divides VR by MA – efficiency can never exceed 100 %. At exactly 50 % the machine is on the reversible/self-locking boundary.",
+  "xh": "MA = W/P = 10; η = MA/VR = 10/20 = 50 %। 200 % में VR को MA से भाग दिया – दक्षता 100 % से अधिक नहीं हो सकती। ठीक 50 % पर मशीन उत्क्रमणीय/स्व-बंधक की सीमा पर है।",
+  "up": 1
+ },
+ {
+  "t": "Law of machine · Numerical",
+  "e": "The law of a machine is P = 0.05W + 10 N and its velocity ratio is 40. Its maximum possible efficiency is:",
+  "h": "एक मशीन का नियम P = 0.05W + 10 N है और उसका वेग अनुपात 40 है। इसकी अधिकतम संभव दक्षता है:",
+  "o": [
+   [
+    "20 %",
+    "20 %"
+   ],
+   [
+    "40 %",
+    "40 %"
+   ],
+   [
+    "50 %",
+    "50 %"
+   ],
+   [
+    "5 %",
+    "5 %"
+   ]
+  ],
+  "a": 2,
+  "xe": "Max MA = 1/m = 1/0.05 = 20; ηmax = 1/(m × VR) = 1/(0.05 × 40) = 0.5 = 50 %. The constant C = 10 N only affects small loads – at very large W the term mW dominates.",
+  "xh": "अधिकतम MA = 1/m = 20; ηmax = 1/(m × VR) = 1/(0.05 × 40) = 50 %। नियतांक C = 10 N केवल छोटे भारों पर असर डालता है – बहुत बड़े W पर mW पद प्रभावी होता है।",
+  "adv": 1
+ },
+ {
+  "t": "Simple machines · Numerical",
+  "e": "A machine of velocity ratio 10 needs an effort of 80 N to lift 500 N. The effort lost in friction is:",
+  "h": "वेग अनुपात 10 वाली मशीन को 500 N उठाने के लिए 80 N प्रयास चाहिए। घर्षण में व्यय प्रयास है:",
+  "o": [
+   [
+    "50 N",
+    "50 N"
+   ],
+   [
+    "30 N",
+    "30 N"
+   ],
+   [
+    "80 N",
+    "80 N"
+   ],
+   [
+    "8 N",
+    "8 N"
+   ]
+  ],
+  "a": 1,
+  "xe": "Ideal effort P₀ = W/VR = 500/10 = 50 N. Effort lost in friction = P − P₀ = 80 − 50 = 30 N (SSC'14). 50 N is the ideal effort itself – the trap.",
+  "xh": "आदर्श प्रयास P₀ = W/VR = 50 N। घर्षण में व्यय प्रयास = P − P₀ = 30 N। 50 N तो आदर्श प्रयास है – जाल।",
+  "adv": 1
+ },
+ {
+  "t": "Screw jack",
+  "e": "For a screw jack with a friction angle of 10°, the efficiency is maximum when the helix angle is:",
+  "h": "10° घर्षण कोण वाले स्क्रू जैक की दक्षता अधिकतम तब होती है जब हेलिक्स कोण हो:",
+  "o": [
+   [
+    "40°",
+    "40°"
+   ],
+   [
+    "35°",
+    "35°"
+   ],
+   [
+    "45°",
+    "45°"
+   ],
+   [
+    "50°",
+    "50°"
+   ]
+  ],
+  "a": 0,
+  "xe": "α_opt = 45° − φ/2 = 45° − 5° = 40° (RRB-CBT2'19). ηmax = (1 − sin φ)/(1 + sin φ). 35° wrongly subtracts the full φ.",
+  "xh": "α_opt = 45° − φ/2 = 40°। ηmax = (1 − sin φ)/(1 + sin φ)। 35° में पूरा φ घटा दिया – गलत।",
+  "up": 1
+ },
+ {
+  "t": "Screw jack",
+  "e": "A screw jack is self-locking when the:",
+  "h": "स्क्रू जैक स्व-बंधक कब होता है?",
+  "o": [
+   [
+    "Helix angle exceeds friction angle",
+    "हेलिक्स कोण > घर्षण कोण"
+   ],
+   [
+    "Efficiency exceeds 50 %",
+    "दक्षता 50 % से अधिक"
+   ],
+   [
+    "Friction angle exceeds helix angle",
+    "घर्षण कोण > हेलिक्स कोण"
+   ],
+   [
+    "Helix angle is 45°",
+    "हेलिक्स कोण 45° हो"
+   ]
+  ],
+  "a": 2,
+  "xe": "Self-locking needs φ > α, i.e. μ ≥ tan α; then the lowering effort W tan(φ − α) is positive and the load cannot run down by itself. Efficiency is then below 50 %.",
+  "xh": "स्व-बंधन के लिए φ > α, यानी μ ≥ tan α; तब नीचे उतारने का प्रयास W tan(φ − α) धनात्मक होता है और भार स्वयं नहीं उतरता। तब दक्षता 50 % से कम होती है।",
+  "up": 1
+ },
+ {
+  "t": "Power screws",
+  "e": "Multiple-start threads are used in power screws mainly to:",
+  "h": "पावर स्क्रू में बहु-प्रारंभ थ्रेड मुख्यतः किसलिए प्रयोग होते हैं?",
+  "o": [
+   [
+    "Get higher efficiency",
+    "अधिक दक्षता पाने"
+   ],
+   [
+    "Make it self-locking",
+    "स्व-बंधक बनाने"
+   ],
+   [
+    "Reduce the lead",
+    "लीड घटाने"
+   ],
+   [
+    "Increase thread strength",
+    "थ्रेड सामर्थ्य बढ़ाने"
+   ]
+  ],
+  "a": 0,
+  "xe": "Lead = n × pitch, so more starts → larger lead → larger helix angle → higher efficiency and faster travel. The price is that the screw is less likely to be self-locking.",
+  "xh": "लीड = n × पिच, इसलिए अधिक प्रारंभ → बड़ी लीड → बड़ा हेलिक्स कोण → अधिक दक्षता व तेज़ गति। कीमत: स्क्रू के स्व-बंधक रहने की संभावना घटती है।"
+ },
+ {
+  "t": "Kinematic pairs",
+  "e": "Which of the following is NOT a lower pair?",
+  "h": "निम्न में से कौन-सा निम्न युग्म नहीं है?",
+  "o": [
+   [
+    "Piston and cylinder",
+    "पिस्टन और सिलिंडर"
+   ],
+   [
+    "Nut and screw",
+    "नट और स्क्रू"
+   ],
+   [
+    "Shaft in bearing",
+    "बेयरिंग में शाफ्ट"
+   ],
+   [
+    "Cam and follower",
+    "कैम और फॉलोअर"
+   ]
+  ],
+  "a": 3,
+  "xe": "Lower pair = surface contact. Cam and follower touch at a point or line → higher pair (UP-Apr'22, SSC'14). Piston–cylinder is sliding, nut–screw is a screw pair, shaft–bearing is turning – all lower pairs.",
+  "xh": "निम्न युग्म = सतही संपर्क। कैम और फॉलोअर बिंदु या रेखा पर मिलते हैं → उच्च युग्म। पिस्टन–सिलिंडर सर्पी, नट–स्क्रू पेंच युग्म, शाफ्ट–बेयरिंग घूर्णी – सभी निम्न युग्म।",
+  "up": 1
+ },
+ {
+  "t": "Kinematic pairs",
+  "e": "Which of the following forms a HIGHER pair?",
+  "h": "निम्न में से कौन उच्च युग्म बनाता है?",
+  "o": [
+   [
+    "Universal joint",
+    "सार्वत्रिक जोड़"
+   ],
+   [
+    "Ball bearing",
+    "बॉल बेयरिंग"
+   ],
+   [
+    "Lead screw and nut",
+    "लीड स्क्रू और नट"
+   ],
+   [
+    "Ball and socket joint",
+    "बॉल और सॉकेट जोड़"
+   ]
+  ],
+  "a": 1,
+  "xe": "Balls touch the races at points → higher pair (SSC'18). Trap: a ball-and-socket joint is a spherical lower pair (surface contact, SSC'12, '21), a universal joint is a lower pair (SSC'10) and a lead screw with nut is a screw pair (SSC'20).",
+  "xh": "बॉल रेस से बिंदुओं पर मिलती हैं → उच्च युग्म। जाल: बॉल और सॉकेट गोलीय निम्न युग्म (सतही संपर्क), सार्वत्रिक जोड़ निम्न युग्म और लीड स्क्रू व नट पेंच युग्म।",
+  "adv": 1
+ },
+ {
+  "t": "Degree of freedom",
+  "e": "A planar five-bar chain has five links connected by five turning pairs. Its degree of freedom is:",
+  "h": "एक समतलीय पाँच-छड़ शृंखला में पाँच कड़ियाँ पाँच घूर्णी युग्मों से जुड़ी हैं। इसकी स्वातंत्र्य कोटि है:",
+  "o": [
+   [
+    "1",
+    "1"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    "0",
+    "0"
+   ],
+   [
+    "3",
+    "3"
+   ]
+  ],
+  "a": 1,
+  "xe": "Kutzbach: F = 3(n − 1) − 2j − h = 3 × 4 − 2 × 5 − 0 = 2 (SSC'18). Two inputs are needed. A four-bar chain gives 3 × 3 − 8 = 1 (UP-Dec'21) and a three-bar frame gives 0 – a structure.",
+  "xh": "कुट्ज़बाख: F = 3(n − 1) − 2j − h = 12 − 10 = 2। दो इनपुट चाहिए। चार-छड़ शृंखला 9 − 8 = 1 देती है और तीन-छड़ ढाँचा 0 – संरचना।",
+  "adv": 1
+ },
+ {
+  "t": "Kinematic chain",
+  "e": "A constrained kinematic chain with only binary turning joints has 6 links. The number of joints is:",
+  "h": "केवल द्वि-घूर्णी जोड़ों वाली एक बंधित गतिक शृंखला में 6 कड़ियाँ हैं। जोड़ों की संख्या है:",
+  "o": [
+   [
+    "5",
+    "5"
+   ],
+   [
+    "6",
+    "6"
+   ],
+   [
+    "7",
+    "7"
+   ],
+   [
+    "8",
+    "8"
+   ]
+  ],
+  "a": 2,
+  "xe": "j = 3L/2 − 2 = 9 − 2 = 7 (SSC'18, '20). Trap: L = 2P − 4 gives P = 5 kinematic pairs – pairs and joints are different counts (SSC'11, '12, '14).",
+  "xh": "j = 3L/2 − 2 = 7। जाल: L = 2P − 4 से P = 5 गतिक युग्म आते हैं – युग्म और जोड़ अलग-अलग गिनती हैं।",
+  "adv": 1
+ },
+ {
+  "t": "Mechanisms",
+  "e": "An assembly of links whose degree of freedom is zero is a:",
+  "h": "कड़ियों का ऐसा समूह जिसकी स्वातंत्र्य कोटि शून्य है, कहलाता है:",
+  "o": [
+   [
+    "Structure",
+    "संरचना"
+   ],
+   [
+    "Mechanism",
+    "यंत्रावली"
+   ],
+   [
+    "Machine",
+    "मशीन"
+   ],
+   [
+    "Super-structure",
+    "अति-संरचना"
+   ]
+  ],
+  "a": 0,
+  "xe": "F = 0 → no relative motion → structure (SSC'18, '20). F = 1 → constrained mechanism; F < 0 → super-structure (statically indeterminate). A machine is a mechanism that also transmits useful work.",
+  "xh": "F = 0 → कोई सापेक्ष गति नहीं → संरचना। F = 1 → बंधित यंत्रावली; F < 0 → अति-संरचना। मशीन वह यंत्रावली है जो उपयोगी कार्य भी संचारित करे।",
+  "up": 1
+ },
+ {
+  "t": "Grashof's law",
+  "e": "A four-bar chain has links of 2, 5, 6 and 7 cm. If the 2 cm link is fixed, the mechanism is a:",
+  "h": "एक चार-छड़ शृंखला की कड़ियाँ 2, 5, 6 और 7 cm हैं। यदि 2 cm कड़ी स्थिर की जाए, तो यंत्रावली है:",
+  "o": [
+   [
+    "Crank-rocker",
+    "क्रैंक-रॉकर"
+   ],
+   [
+    "Double rocker",
+    "द्वि-रॉकर"
+   ],
+   [
+    "Double crank",
+    "द्वि-क्रैंक"
+   ],
+   [
+    "Triple rocker",
+    "त्रि-रॉकर"
+   ]
+  ],
+  "a": 2,
+  "xe": "s + l = 2 + 7 = 9 ≤ p + q = 11 → Grashof chain (UP-Apr'22). Shortest link fixed → double crank (drag link). Adjacent to shortest fixed → crank-rocker; opposite fixed → double rocker.",
+  "xh": "s + l = 9 ≤ p + q = 11 → ग्राशॉफ शृंखला। सबसे छोटी कड़ी स्थिर → द्वि-क्रैंक (ड्रैग लिंक)। सबसे छोटी के बगल वाली स्थिर → क्रैंक-रॉकर; सामने वाली स्थिर → द्वि-रॉकर।",
+  "adv": 1
+ },
+ {
+  "t": "Grashof's law",
+  "e": "A four-bar chain has links of 3, 4, 6 and 8 cm. Whichever link is fixed, the mechanism obtained is a:",
+  "h": "एक चार-छड़ शृंखला की कड़ियाँ 3, 4, 6 और 8 cm हैं। कोई भी कड़ी स्थिर करें, प्राप्त यंत्रावली होगी:",
+  "o": [
+   [
+    "Double crank",
+    "द्वि-क्रैंक"
+   ],
+   [
+    "Crank-rocker",
+    "क्रैंक-रॉकर"
+   ],
+   [
+    "Drag link chain",
+    "ड्रैग लिंक शृंखला"
+   ],
+   [
+    "Triple rocker",
+    "त्रि-रॉकर"
+   ]
+  ],
+  "a": 3,
+  "xe": "s + l = 3 + 8 = 11 > p + q = 10 → non-Grashof. No link can make a full rotation, so every inversion is a triple rocker. Always check Grashof first, then look at which link is fixed.",
+  "xh": "s + l = 11 > p + q = 10 → अ-ग्राशॉफ। कोई कड़ी पूरा चक्कर नहीं लगा सकती, इसलिए हर व्युत्क्रम त्रि-रॉकर। पहले ग्राशॉफ जाँचें, फिर देखें कौन-सी कड़ी स्थिर है।",
+  "adv": 1
+ },
+ {
+  "t": "Inversions",
+  "e": "Inversion of a mechanism is obtained by:",
+  "h": "यंत्रावली का व्युत्क्रम किससे प्राप्त होता है?",
+  "o": [
+   [
+    "Reversing input and output links",
+    "इनपुट और आउटपुट कड़ियाँ उलटकर"
+   ],
+   [
+    "Turning the mechanism upside down",
+    "यंत्रावली को उल्टा करके"
+   ],
+   [
+    "Fixing different links of a chain",
+    "शृंखला की अलग कड़ियाँ स्थिर करके"
+   ],
+   [
+    "Reversing the direction of rotation",
+    "घूर्णन की दिशा उलटकर"
+   ]
+  ],
+  "a": 2,
+  "xe": "Inversion = fixing different links of the same kinematic chain (UP-Dec'15, SSC'10, '18). A chain with L links has L inversions – a slider crank has 4 (SSC'18, '20). It has nothing to do with turning it over or reversing motion.",
+  "xh": "व्युत्क्रम = एक ही गतिक शृंखला की अलग-अलग कड़ियाँ स्थिर करना। L कड़ियों की शृंखला के L व्युत्क्रम – स्लाइडर क्रैंक के 4। इसका उल्टा करने या गति उलटने से कोई संबंध नहीं।",
+  "up": 1
+ },
+ {
+  "t": "Inversions",
+  "e": "The Whitworth quick return mechanism used in shapers is an inversion of the:",
+  "h": "शेपर में प्रयुक्त व्हिटवर्थ त्वरित वापसी यंत्रावली किसका व्युत्क्रम है?",
+  "o": [
+   [
+    "Double slider crank chain",
+    "द्वि-स्लाइडर क्रैंक शृंखला"
+   ],
+   [
+    "Four-bar chain",
+    "चार-छड़ शृंखला"
+   ],
+   [
+    "Crossed slider chain",
+    "क्रॉस स्लाइडर शृंखला"
+   ],
+   [
+    "Single slider crank chain",
+    "एकल स्लाइडर क्रैंक शृंखला"
+   ]
+  ],
+  "a": 3,
+  "xe": "Quick return mechanisms (Whitworth, crank and slotted lever) are inversions of the single slider crank chain (UP-Dec'21, SSC'17, '24); purpose – a quick return stroke in the shaper. Whitworth forms when the crank is fixed (SSC'18).",
+  "xh": "त्वरित वापसी यंत्रावलियाँ (व्हिटवर्थ, क्रैंक व स्लॉटेड लीवर) एकल स्लाइडर क्रैंक शृंखला के व्युत्क्रम हैं; उद्देश्य – शेपर में तेज़ वापसी स्ट्रोक। व्हिटवर्थ तब बनती है जब क्रैंक स्थिर हो।",
+  "up": 1
+ },
+ {
+  "t": "Inversions",
+  "e": "Oldham's coupling is used to connect two shafts that are:",
+  "h": "ओल्डहम कपलिंग का उपयोग ऐसे दो शाफ्टों को जोड़ने में होता है जो:",
+  "o": [
+   [
+    "Parallel with small offset",
+    "समानांतर व थोड़े विस्थापित"
+   ],
+   [
+    "Intersecting at an angle",
+    "किसी कोण पर प्रतिच्छेदी"
+   ],
+   [
+    "Perpendicular and non-coplanar",
+    "लंबवत व असमतलीय"
+   ],
+   [
+    "Coaxial and rigidly aligned",
+    "समाक्ष व दृढ़ता से संरेखित"
+   ]
+  ],
+  "a": 0,
+  "xe": "Oldham's coupling is a double slider crank inversion for parallel shafts with a small lateral offset (SSC'08, '11, '18, '25). Intersecting shafts need a Hooke's joint; perpendicular non-intersecting ones use worm gears.",
+  "xh": "ओल्डहम कपलिंग द्वि-स्लाइडर क्रैंक का व्युत्क्रम है, थोड़े पार्श्व विस्थापन वाले समानांतर शाफ्टों के लिए। प्रतिच्छेदी शाफ्टों हेतु हुक जोड़; लंबवत अप्रतिच्छेदी हेतु वर्म गियर।"
+ },
+ {
+  "t": "Inversions",
+  "e": "Which of these is NOT an inversion of the single slider crank chain?",
+  "h": "इनमें से कौन एकल स्लाइडर क्रैंक शृंखला का व्युत्क्रम नहीं है?",
+  "o": [
+   [
+    "Pendulum pump",
+    "पेंडुलम पंप"
+   ],
+   [
+    "Rotary IC engine",
+    "घूर्णी IC इंजन"
+   ],
+   [
+    "Oscillating cylinder engine",
+    "दोलनी सिलिंडर इंजन"
+   ],
+   [
+    "Elliptical trammel",
+    "दीर्घवृत्तीय ट्रैमल"
+   ]
+  ],
+  "a": 3,
+  "xe": "The elliptical trammel has two sliding pairs → double slider crank chain (SSC'07, '18, '21). Pendulum pump (cylinder fixed), rotary engine (crank fixed) and oscillating cylinder engine are all single slider crank inversions.",
+  "xh": "दीर्घवृत्तीय ट्रैमल में दो सर्पी युग्म → द्वि-स्लाइडर क्रैंक शृंखला। पेंडुलम पंप (सिलिंडर स्थिर), घूर्णी इंजन (क्रैंक स्थिर) और दोलनी सिलिंडर इंजन – सभी एकल स्लाइडर क्रैंक के व्युत्क्रम।"
+ },
+ {
+  "t": "Hooke's joint",
+  "e": "When two inclined shafts are connected by a single Hooke's joint and the driver turns uniformly, the driven shaft speed:",
+  "h": "जब दो झुके शाफ्ट एकल हुक जोड़ से जुड़े हों और चालक समान गति से घूमे, तो चालित शाफ्ट की गति:",
+  "o": [
+   [
+    "Stays exactly constant",
+    "बिल्कुल स्थिर रहती है"
+   ],
+   [
+    "Fluctuates in each turn",
+    "हर चक्कर में घटती-बढ़ती है"
+   ],
+   [
+    "Is always higher",
+    "सदैव अधिक रहती है"
+   ],
+   [
+    "Drops to zero once a turn",
+    "हर चक्कर में एक बार शून्य होती है"
+   ]
+  ],
+  "a": 1,
+  "xe": "A single Hooke's (universal) joint gives the same mean speed but the driven speed fluctuates twice per revolution (UP-Dec'15). A double Hooke's joint, correctly arranged, gives constant velocity.",
+  "xh": "एकल हुक (सार्वत्रिक) जोड़ में औसत गति समान रहती है पर चालित गति प्रति चक्कर दो बार घटती-बढ़ती है। सही ढंग से लगाया द्वि-हुक जोड़ स्थिर वेग देता है।",
+  "up": 1
+ },
+ {
+  "t": "Mechanisms",
+  "e": "A pantograph is used to:",
+  "h": "पैंटोग्राफ का उपयोग किसलिए होता है?",
+  "o": [
+   [
+    "Draw ellipses",
+    "दीर्घवृत्त खींचने"
+   ],
+   [
+    "Trace exact straight lines",
+    "सटीक सरल रेखा खींचने"
+   ],
+   [
+    "Copy figures to a scale",
+    "आकृतियों की पैमाने पर प्रतिलिपि"
+   ],
+   [
+    "Convert rotary motion",
+    "घूर्णी गति बदलने"
+   ]
+  ],
+  "a": 2,
+  "xe": "The pantograph, with four links, reproduces a drawing on an enlarged or reduced scale (UP-Dec'21, SSC'14). Ellipses come from the elliptical trammel; exact straight lines from the Peaucellier mechanism.",
+  "xh": "चार कड़ियों वाला पैंटोग्राफ किसी चित्र को बड़े या छोटे पैमाने पर दोहराता है। दीर्घवृत्त ट्रैमल से; सटीक सरल रेखा पोसेलियर यंत्रावली से।",
+  "up": 1
+ },
+ {
+  "t": "Instantaneous centres",
+  "e": "The number of instantaneous centres in a mechanism with 6 links is:",
+  "h": "6 कड़ियों वाली यंत्रावली में तात्क्षणिक केंद्रों की संख्या है:",
+  "o": [
+   [
+    "30",
+    "30"
+   ],
+   [
+    "15",
+    "15"
+   ],
+   [
+    "12",
+    "12"
+   ],
+   [
+    "6",
+    "6"
+   ]
+  ],
+  "a": 1,
+  "xe": "N = n(n − 1)/2 = 6 × 5/2 = 15 (SSC'14). 30 forgets the ÷ 2. By Kennedy's theorem, the three I-centres of any three bodies lie on a straight line (SSC'25).",
+  "xh": "N = n(n − 1)/2 = 15। 30 में ÷ 2 भूल गए। केनेडी प्रमेय: किन्हीं तीन पिंडों के तीनों तात्क्षणिक केंद्र एक सरल रेखा पर होते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Quick return · Numerical",
+  "e": "In a quick return mechanism the crank turns through 240° during the cutting stroke. The quick return ratio is:",
+  "h": "एक त्वरित वापसी यंत्रावली में कटिंग स्ट्रोक के दौरान क्रैंक 240° घूमता है। त्वरित वापसी अनुपात है:",
+  "o": [
+   [
+    "2.0",
+    "2.0"
+   ],
+   [
+    "1.5",
+    "1.5"
+   ],
+   [
+    "0.5",
+    "0.5"
+   ],
+   [
+    "3.0",
+    "3.0"
+   ]
+  ],
+  "a": 0,
+  "xe": "Return stroke = 360° − 240° = 120°. QRR = time of cutting ÷ time of return = 240/120 = 2. 0.5 inverts the ratio. Crank speed is uniform, so time ∝ angle.",
+  "xh": "वापसी स्ट्रोक = 360° − 240° = 120°। QRR = कटिंग का समय ÷ वापसी का समय = 240/120 = 2। 0.5 में अनुपात उल्टा। क्रैंक गति समान है, इसलिए समय ∝ कोण।",
+  "adv": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – machines and mechanisms are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the TOM & MD notes (simple machines and mechanisms first), then retry. / पहले नोट्स (सरल मशीनें और यंत्रावलियाँ) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
