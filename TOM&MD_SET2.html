@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOM & Machine Design Smart MCQ Set 2 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">02</div>
+    <h1>TOM &amp; Machine Design<br>Smart MCQ Set 2</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">मशीन सिद्धांत एवं मशीन डिज़ाइन – स्मार्ट MCQ सेट 2 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Flywheel",
+  "e": "A flywheel limits the variation of engine speed:",
+  "h": "फ्लाईव्हील इंजन की गति के उतार-चढ़ाव को सीमित करता है:",
+  "o": [
+   [
+    "Over many cycles",
+    "अनेक चक्रों में"
+   ],
+   [
+    "Within each cycle",
+    "प्रत्येक चक्र के भीतर"
+   ],
+   [
+    "Only at start-up",
+    "केवल शुरू होते समय"
+   ],
+   [
+    "Only at full load",
+    "केवल पूर्ण भार पर"
+   ]
+  ],
+  "a": 1,
+  "xe": "The flywheel stores energy when supply > demand and releases it when demand > supply, keeping the speed variation within one cycle small (SSC'18, '21, '22; UP-Dec'15). Mean speed over many cycles is the governor's job.",
+  "xh": "आपूर्ति > माँग पर फ्लाईव्हील ऊर्जा संचित करता है और माँग > आपूर्ति पर देता है, जिससे एक चक्र के भीतर गति का उतार-चढ़ाव कम रहता है। अनेक चक्रों में औसत गति गवर्नर का काम है।",
+  "up": 1
+ },
+ {
+  "t": "Flywheel vs governor",
+  "e": "An engine has a correctly sized flywheel but no governor. If its load increases permanently, the engine will:",
+  "h": "एक इंजन में सही आकार का फ्लाईव्हील है पर गवर्नर नहीं। यदि उसका भार स्थायी रूप से बढ़ जाए, तो इंजन:",
+  "o": [
+   [
+    "Keep the same mean speed",
+    "वही औसत गति बनाए रखेगा"
+   ],
+   [
+    "Stop immediately",
+    "तुरंत रुक जाएगा"
+   ],
+   [
+    "Run at a lower mean speed",
+    "कम औसत गति पर चलेगा"
+   ],
+   [
+    "Speed up and settle higher",
+    "तेज़ होकर ऊँची गति पर स्थिर"
+   ]
+  ],
+  "a": 2,
+  "xe": "A flywheel only smooths fluctuations inside a cycle – it cannot add fuel. With a permanent load rise and no governor to increase the supply, the mean speed falls. That is why an engine needs both (SSC'18).",
+  "xh": "फ्लाईव्हील केवल चक्र के भीतर उतार-चढ़ाव कम करता है – ईंधन नहीं बढ़ा सकता। स्थायी भार वृद्धि पर, आपूर्ति बढ़ाने वाले गवर्नर के बिना औसत गति घटेगी। इसीलिए इंजन को दोनों चाहिए।",
+  "adv": 1
+ },
+ {
+  "t": "Flywheel",
+  "e": "Two rim-type flywheels have the same mass and speed, but the mean radius of Y is half that of X. If X stores energy E, Y stores:",
+  "h": "दो रिम-प्रकार फ्लाईव्हील का द्रव्यमान और गति समान है, पर Y की औसत त्रिज्या X की आधी है। यदि X ऊर्जा E संचित करता है, तो Y संचित करेगा:",
+  "o": [
+   [
+    "E/4",
+    "E/4"
+   ],
+   [
+    "E/2",
+    "E/2"
+   ],
+   [
+    "2E",
+    "2E"
+   ],
+   [
+    "E/8",
+    "E/8"
+   ]
+  ],
+  "a": 0,
+  "xe": "E = ½Iω<sup>2</sup> with I = mk<sup>2</sup> ≈ mR<sup>2</sup> for a rim → E ∝ R<sup>2</sup>. Half radius → E/4 (UP-Apr'22). E/2 treats E as proportional to R.",
+  "xh": "E = ½Iω<sup>2</sup>, रिम के लिए I = mk<sup>2</sup> ≈ mR<sup>2</sup> → E ∝ R<sup>2</sup>। आधी त्रिज्या → E/4। E/2 में E को R के समानुपाती मान लिया।",
+  "up": 1
+ },
+ {
+  "t": "Flywheel",
+  "e": "If the mass of a flywheel is halved and its speed is doubled, the kinetic energy stored becomes:",
+  "h": "यदि फ्लाईव्हील का द्रव्यमान आधा और गति दोगुनी कर दी जाए, तो संचित गतिज ऊर्जा हो जाती है:",
+  "o": [
+   [
+    "4 times",
+    "4 गुना"
+   ],
+   [
+    "2 times",
+    "2 गुना"
+   ],
+   [
+    "Same",
+    "समान"
+   ],
+   [
+    "Half",
+    "आधी"
+   ]
+  ],
+  "a": 1,
+  "xe": "E ∝ mω<sup>2</sup>. Mass × ½ and ω<sup>2</sup> × 4 → E × 2. Speed is the stronger lever – that is why high-speed flywheels can be lighter. Energy storage depends on mass and speed (SSC'25).",
+  "xh": "E ∝ mω<sup>2</sup>। द्रव्यमान × ½ और ω<sup>2</sup> × 4 → E × 2। गति का प्रभाव अधिक है – इसीलिए उच्च गति वाले फ्लाईव्हील हल्के हो सकते हैं।",
+  "adv": 1
+ },
+ {
+  "t": "Flywheel · Numerical",
+  "e": "The maximum and minimum speeds of a flywheel are 210 rpm and 190 rpm. The coefficient of fluctuation of speed is:",
+  "h": "एक फ्लाईव्हील की अधिकतम और न्यूनतम गति 210 rpm और 190 rpm है। गति के उतार-चढ़ाव का गुणांक है:",
+  "o": [
+   [
+    "0.05",
+    "0.05"
+   ],
+   [
+    "0.10",
+    "0.10"
+   ],
+   [
+    "0.20",
+    "0.20"
+   ],
+   [
+    "10.0",
+    "10.0"
+   ]
+  ],
+  "a": 1,
+  "xe": "Mean N = 200 rpm. Cs = (N₁ − N₂)/N = 20/200 = 0.1 (SSC'18). 10.0 is its reciprocal – the coefficient of steadiness.",
+  "xh": "औसत N = 200 rpm। Cs = (N₁ − N₂)/N = 20/200 = 0.1। 10.0 इसका व्युत्क्रम है – स्थिरता गुणांक।",
+  "up": 1
+ },
+ {
+  "t": "Flywheel",
+  "e": "If the coefficient of fluctuation of speed of a flywheel is 0.02, its coefficient of steadiness is:",
+  "h": "यदि फ्लाईव्हील की गति उतार-चढ़ाव का गुणांक 0.02 है, तो उसका स्थिरता गुणांक है:",
+  "o": [
+   [
+    "0.02",
+    "0.02"
+   ],
+   [
+    "25",
+    "25"
+   ],
+   [
+    "50",
+    "50"
+   ],
+   [
+    "100",
+    "100"
+   ]
+  ],
+  "a": 2,
+  "xe": "Coefficient of steadiness m = 1/Cs = (N₁ + N₂)/2(N₁ − N₂) (UP-Jul'16, SSC'13) = 1/0.02 = 50. A higher value means a steadier engine.",
+  "xh": "स्थिरता गुणांक m = 1/Cs = (N₁ + N₂)/2(N₁ − N₂) = 1/0.02 = 50। अधिक मान = अधिक स्थिर इंजन।",
+  "up": 1
+ },
+ {
+  "t": "Flywheel · Numerical",
+  "e": "A flywheel has I = 10 kg·m<sup>2</sup> and runs at a mean speed of 100 rad/s with Cs = 0.02. The maximum fluctuation of energy is:",
+  "h": "एक फ्लाईव्हील का I = 10 kg·m<sup>2</sup> है और यह 100 rad/s की औसत गति पर Cs = 0.02 के साथ चलता है। ऊर्जा का अधिकतम उतार-चढ़ाव है:",
+  "o": [
+   [
+    "2000 J",
+    "2000 J"
+   ],
+   [
+    "1000 J",
+    "1000 J"
+   ],
+   [
+    "4000 J",
+    "4000 J"
+   ],
+   [
+    "200 J",
+    "200 J"
+   ]
+  ],
+  "a": 0,
+  "xe": "ΔE = Iω<sup>2</sup>Cs = 10 × 100<sup>2</sup> × 0.02 = 2000 J = 2E·Cs, where E = ½Iω<sup>2</sup> = 50 kJ. 1000 J wrongly keeps the ½ from the KE formula.",
+  "xh": "ΔE = Iω<sup>2</sup>Cs = 10 × 10 000 × 0.02 = 2000 J = 2E·Cs, जहाँ E = ½Iω<sup>2</sup> = 50 kJ। 1000 J में गतिज ऊर्जा सूत्र का ½ गलत रखा।",
+  "adv": 1
+ },
+ {
+  "t": "Flywheel",
+  "e": "The coefficient of fluctuation of energy of a flywheel is defined as:",
+  "h": "फ्लाईव्हील की ऊर्जा उतार-चढ़ाव गुणांक की परिभाषा है:",
+  "o": [
+   [
+    "Work per cycle ÷ max fluctuation",
+    "प्रति चक्र कार्य ÷ अधिकतम उतार-चढ़ाव"
+   ],
+   [
+    "Max energy ÷ min energy",
+    "अधिकतम ऊर्जा ÷ न्यूनतम ऊर्जा"
+   ],
+   [
+    "Max fluctuation ÷ work per cycle",
+    "अधिकतम उतार-चढ़ाव ÷ प्रति चक्र कार्य"
+   ],
+   [
+    "Mean torque ÷ max torque",
+    "औसत बल-आघूर्ण ÷ अधिकतम बल-आघूर्ण"
+   ]
+  ],
+  "a": 2,
+  "xe": "CE = ΔEmax ÷ work done per cycle (UP-Jul'16). Work per cycle = Tmean × angle turned per cycle (4π for a 4-stroke engine) (UP-Apr'22).",
+  "xh": "CE = ΔEmax ÷ प्रति चक्र किया गया कार्य। प्रति चक्र कार्य = Tmean × प्रति चक्र घूमा कोण (4-स्ट्रोक के लिए 4π)।",
+  "up": 1
+ },
+ {
+  "t": "Turning moment",
+  "e": "A turning moment diagram is drawn between:",
+  "h": "बल-आघूर्ण आरेख किनके बीच खींचा जाता है?",
+  "o": [
+   [
+    "Crank effort and piston stroke",
+    "क्रैंक प्रयास और पिस्टन स्ट्रोक"
+   ],
+   [
+    "Crank effort and crank angle",
+    "क्रैंक प्रयास और क्रैंक कोण"
+   ],
+   [
+    "Piston force and stroke",
+    "पिस्टन बल और स्ट्रोक"
+   ],
+   [
+    "Power and crank speed",
+    "शक्ति और क्रैंक गति"
+   ]
+  ],
+  "a": 1,
+  "xe": "Turning moment (crank effort) is plotted against crank angle (SSC'18). Area above the mean-torque line = excess energy (flywheel speeds up), area below = deficit (it slows down).",
+  "xh": "बल-आघूर्ण (क्रैंक प्रयास) को क्रैंक कोण के सापेक्ष खींचा जाता है। औसत बल-आघूर्ण रेखा के ऊपर का क्षेत्रफल = अतिरिक्त ऊर्जा (फ्लाईव्हील तेज़), नीचे = कमी (धीमा)।"
+ },
+ {
+  "t": "Flywheel",
+  "e": "For the same power and speed, which engine needs the heaviest flywheel?",
+  "h": "समान शक्ति और गति पर किस इंजन को सबसे भारी फ्लाईव्हील चाहिए?",
+  "o": [
+   [
+    "Single-cylinder 2-stroke",
+    "एकल-सिलिंडर 2-स्ट्रोक"
+   ],
+   [
+    "Single-cylinder 4-stroke",
+    "एकल-सिलिंडर 4-स्ट्रोक"
+   ],
+   [
+    "Six-cylinder 4-stroke",
+    "छह-सिलिंडर 4-स्ट्रोक"
+   ],
+   [
+    "Four-cylinder 2-stroke",
+    "चार-सिलिंडर 2-स्ट्रोक"
+   ]
+  ],
+  "a": 1,
+  "xe": "A single-cylinder 4-stroke engine has one power stroke in two revolutions – the most uneven torque, so the largest energy fluctuation and the heaviest flywheel. More cylinders and 2-stroke working both smooth the torque.",
+  "xh": "एकल-सिलिंडर 4-स्ट्रोक इंजन में दो चक्करों में एक शक्ति स्ट्रोक – सबसे असमान बल-आघूर्ण, इसलिए सबसे अधिक ऊर्जा उतार-चढ़ाव और सबसे भारी फ्लाईव्हील। अधिक सिलिंडर और 2-स्ट्रोक दोनों बल-आघूर्ण को सम करते हैं।",
+  "adv": 1
+ },
+ {
+  "t": "Flywheel",
+  "e": "In a punching press, the flywheel mainly:",
+  "h": "पंचिंग प्रेस में फ्लाईव्हील मुख्यतः:",
+  "o": [
+   [
+    "Controls the mean speed",
+    "औसत गति नियंत्रित करता है"
+   ],
+   [
+    "Reduces the punching force",
+    "पंचिंग बल घटाता है"
+   ],
+   [
+    "Stores energy between punches",
+    "पंचों के बीच ऊर्जा संचित करता है"
+   ],
+   [
+    "Balances the reciprocating masses",
+    "प्रत्यागामी द्रव्यमान संतुलित करता है"
+   ]
+  ],
+  "a": 2,
+  "xe": "The motor supplies energy steadily while punching needs a large burst for a short time. The flywheel stores energy between punches and gives it up during the punch, so a smaller motor will do (SSC'25).",
+  "xh": "मोटर लगातार ऊर्जा देती है जबकि पंचिंग में थोड़े समय के लिए बहुत ऊर्जा चाहिए। फ्लाईव्हील पंचों के बीच ऊर्जा संचित करके पंच के समय देता है, इसलिए छोटी मोटर से काम चल जाता है।"
+ },
+ {
+  "t": "Flywheel",
+  "e": "For the same mass, outer radius and speed, the energy stored by a solid disc flywheel ÷ that of a rim flywheel is about:",
+  "h": "समान द्रव्यमान, बाहरी त्रिज्या और गति पर, ठोस डिस्क फ्लाईव्हील द्वारा संचित ऊर्जा ÷ रिम फ्लाईव्हील की ऊर्जा लगभग है:",
+  "o": [
+   [
+    "2",
+    "2"
+   ],
+   [
+    "1/√2",
+    "1/√2"
+   ],
+   [
+    "1/2",
+    "1/2"
+   ],
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "a": 2,
+  "xe": "Disc: k = R/√2 (SSC'14, '18) → I = mR<sup>2</sup>/2. Rim: k ≈ R → I = mR<sup>2</sup>. Energy ratio = 1/2. 1/√2 is the ratio of the radii of gyration, not of the energies – the trap.",
+  "xh": "डिस्क: k = R/√2 → I = mR<sup>2</sup>/2। रिम: k ≈ R → I = mR<sup>2</sup>। ऊर्जा अनुपात = 1/2। 1/√2 परिभ्रमण त्रिज्याओं का अनुपात है, ऊर्जाओं का नहीं – जाल।",
+  "adv": 1
+ },
+ {
+  "t": "Belt · Numerical",
+  "e": "A belt of mass 4 kg/m runs at the speed for maximum power. Its maximum allowable tension is 4800 N. The belt speed is:",
+  "h": "4 kg/m द्रव्यमान की बेल्ट अधिकतम शक्ति वाली गति पर चलती है। इसका अधिकतम अनुमेय तनाव 4800 N है। बेल्ट की गति है:",
+  "o": [
+   [
+    "34.6 m/s",
+    "34.6 m/s"
+   ],
+   [
+    "40.0 m/s",
+    "40.0 m/s"
+   ],
+   [
+    "11.5 m/s",
+    "11.5 m/s"
+   ],
+   [
+    "20.0 m/s",
+    "20.0 m/s"
+   ]
+  ],
+  "a": 3,
+  "xe": "For maximum power Tmax = 3Tc = 3mv<sup>2</sup> → v = √(4800/12) = 20 m/s (UP-Apr'22). 34.6 m/s drops the 3 (√(4800/4)).",
+  "xh": "अधिकतम शक्ति के लिए Tmax = 3Tc = 3mv<sup>2</sup> → v = √(4800/12) = 20 m/s। 34.6 m/s में 3 छोड़ दिया।",
+  "up": 1
+ },
+ {
+  "t": "Belt tensions",
+  "e": "Centrifugal tension in a running belt:",
+  "h": "चलती बेल्ट में अपकेंद्री तनाव:",
+  "o": [
+   [
+    "Raises the power transmitted",
+    "संचारित शक्ति बढ़ाता है"
+   ],
+   [
+    "Acts only on the tight side",
+    "केवल तनी ओर लगता है"
+   ],
+   [
+    "Is zero at high speeds",
+    "उच्च गति पर शून्य होता है"
+   ],
+   [
+    "Adds equally to both sides",
+    "दोनों ओर बराबर जुड़ता है"
+   ]
+  ],
+  "a": 3,
+  "xe": "Tc = mv<sup>2</sup> adds equally to T₁ and T₂, so (T₁ − T₂) and the power are unchanged (UP-Apr'22). It does use up part of the allowable tension, so at high speed less is left for useful pull (SSC'07).",
+  "xh": "Tc = mv<sup>2</sup>, T₁ और T₂ दोनों में बराबर जुड़ता है, इसलिए (T₁ − T₂) और शक्ति अपरिवर्तित। यह अनुमेय तनाव का कुछ भाग खा जाता है, इसलिए उच्च गति पर उपयोगी खिंचाव कम बचता है।",
+  "up": 1
+ },
+ {
+  "t": "Belt tensions · Numerical",
+  "e": "A belt drive transmits maximum power with a maximum tension of 1500 N. The centrifugal tension is:",
+  "h": "एक बेल्ट ड्राइव 1500 N अधिकतम तनाव के साथ अधिकतम शक्ति संचारित करती है। अपकेंद्री तनाव है:",
+  "o": [
+   [
+    "750 N",
+    "750 N"
+   ],
+   [
+    "1000 N",
+    "1000 N"
+   ],
+   [
+    "300 N",
+    "300 N"
+   ],
+   [
+    "500 N",
+    "500 N"
+   ]
+  ],
+  "a": 3,
+  "xe": "Maximum power when Tmax = 3Tc (UP-Jul'16, SSC'10, '14, '17) → Tc = 500 N. 1000 N is the tension left for transmitting power (Tmax − Tc).",
+  "xh": "अधिकतम शक्ति तब जब Tmax = 3Tc → Tc = 500 N। 1000 N शक्ति संचारण के लिए बचा तनाव है (Tmax − Tc)।",
+  "up": 1
+ },
+ {
+  "t": "Belt tensions · Numerical",
+  "e": "Neglecting centrifugal tension, a belt has tight-side tension 900 N and slack-side tension 300 N. Its initial tension is:",
+  "h": "अपकेंद्री तनाव नगण्य मानकर, बेल्ट का तनी ओर तनाव 900 N और ढीली ओर तनाव 300 N है। प्रारंभिक तनाव है:",
+  "o": [
+   [
+    "300 N",
+    "300 N"
+   ],
+   [
+    "600 N",
+    "600 N"
+   ],
+   [
+    "450 N",
+    "450 N"
+   ],
+   [
+    "1200 N",
+    "1200 N"
+   ]
+  ],
+  "a": 1,
+  "xe": "T₀ = (T₁ + T₂)/2 = 1200/2 = 600 N (UP-Jul'16). 300 N is half the difference – the trap. While running, T₁ + T₂ is slightly more than 2T₀ (SSC'13).",
+  "xh": "T₀ = (T₁ + T₂)/2 = 600 N। 300 N अंतर का आधा है – जाल। चलते समय T₁ + T₂, 2T₀ से थोड़ा अधिक होता है।",
+  "up": 1
+ },
+ {
+  "t": "Belt tensions · Numerical",
+  "e": "A flat belt has μ = 0.3 and an angle of contact of 180°. The ratio of tight-side to slack-side tension is about:",
+  "h": "एक सपाट बेल्ट में μ = 0.3 और संपर्क कोण 180° है। तनी ओर और ढीली ओर तनाव का अनुपात लगभग है:",
+  "o": [
+   [
+    "0.94",
+    "0.94"
+   ],
+   [
+    "1.94",
+    "1.94"
+   ],
+   [
+    "3.14",
+    "3.14"
+   ],
+   [
+    "2.57",
+    "2.57"
+   ]
+  ],
+  "a": 3,
+  "xe": "T₁/T₂ = e<sup>μθ</sup> with θ in radians: μθ = 0.3 × π = 0.942 → e<sup>0.942</sup> ≈ 2.57. 0.94 is μθ itself, not the exponential. θ must be in radians, never degrees.",
+  "xh": "T₁/T₂ = e<sup>μθ</sup>, θ रेडियन में: μθ = 0.3 × π = 0.942 → e<sup>0.942</sup> ≈ 2.57। 0.94 तो μθ ही है, घातांक नहीं। θ सदैव रेडियन में, डिग्री में नहीं।",
+  "adv": 1
+ },
+ {
+  "t": "V-belt · Numerical",
+  "e": "A V-belt runs in a pulley with a groove angle of 40°; μ = 0.3. Its effective (virtual) coefficient of friction is about:",
+  "h": "एक V-बेल्ट 40° खाँचा कोण वाली घिरनी में चलती है; μ = 0.3। इसका प्रभावी (आभासी) घर्षण गुणांक लगभग है:",
+  "o": [
+   [
+    "0.88",
+    "0.88"
+   ],
+   [
+    "0.30",
+    "0.30"
+   ],
+   [
+    "0.10",
+    "0.10"
+   ],
+   [
+    "0.32",
+    "0.32"
+   ]
+  ],
+  "a": 0,
+  "xe": "T₁/T₂ = e<sup>μθ cosec β</sup> with β = 20°: μ_eff = μ/sin β = 0.3/0.342 ≈ 0.88. The wedge action nearly triples the grip – why V-belts suit short centres. 0.10 multiplies by sin β instead.",
+  "xh": "T₁/T₂ = e<sup>μθ cosec β</sup>, β = 20°: μ_eff = μ/sin β = 0.3/0.342 ≈ 0.88। फान क्रिया पकड़ लगभग तिगुनी कर देती है – इसीलिए V-बेल्ट कम केंद्र दूरी पर उपयुक्त। 0.10 में sin β से गुणा किया।",
+  "adv": 1
+ },
+ {
+  "t": "V-belt",
+  "e": "In a V-belt drive, the belt makes contact with the pulley at the:",
+  "h": "V-बेल्ट ड्राइव में बेल्ट घिरनी से कहाँ संपर्क करती है?",
+  "o": [
+   [
+    "Bottom of the groove",
+    "खाँचे के तल पर"
+   ],
+   [
+    "Both sides and bottom",
+    "भुजाओं और तल दोनों पर"
+   ],
+   [
+    "Rim surface of the pulley",
+    "घिरनी की रिम सतह पर"
+   ],
+   [
+    "Sides of the groove only",
+    "केवल खाँचे की भुजाओं पर"
+   ]
+  ],
+  "a": 3,
+  "xe": "A V-belt grips on the groove sides only (UP-Dec'15, SSC'17); it must not bottom out, or the wedge action is lost. Belt included angle ≈ 40°, groove angle 30°–40° (SSC'13, '15, '25).",
+  "xh": "V-बेल्ट केवल खाँचे की भुजाओं पर पकड़ती है; तल को छूने पर फान क्रिया खत्म हो जाती है। बेल्ट का कोण ≈ 40°, खाँचा कोण 30°–40°।",
+  "up": 1
+ },
+ {
+  "t": "Creep",
+  "e": "Creep in a belt drive is caused by:",
+  "h": "बेल्ट ड्राइव में क्रीप किसके कारण होता है?",
+  "o": [
+   [
+    "Insufficient friction at the rim",
+    "रिम पर अपर्याप्त घर्षण"
+   ],
+   [
+    "Excessive centrifugal tension",
+    "अत्यधिक अपकेंद्री तनाव"
+   ],
+   [
+    "Unequal stretching on two sides",
+    "दोनों ओर असमान खिंचाव"
+   ],
+   [
+    "Wrong pulley alignment",
+    "घिरनियों का गलत संरेखण"
+   ]
+  ],
+  "a": 2,
+  "xe": "Tight and slack sides stretch differently, so the belt creeps relative to the pulley (SSC'07, '09, '14, '17, '18) – always present. Insufficient friction causes slip, which reduces the velocity ratio (SSC'18).",
+  "xh": "तनी और ढीली ओर अलग-अलग खिंचती हैं, इसलिए बेल्ट घिरनी के सापेक्ष सरकती है – यह सदैव होता है। अपर्याप्त घर्षण से स्लिप होता है, जो वेग अनुपात घटाता है।",
+  "up": 1
+ },
+ {
+  "t": "Crossed belt",
+  "e": "In a crossed belt drive between two pulleys of different sizes, the angle of contact is:",
+  "h": "अलग-अलग आकार की दो घिरनियों के बीच क्रॉस बेल्ट ड्राइव में संपर्क कोण:",
+  "o": [
+   [
+    "Same on both pulleys",
+    "दोनों घिरनियों पर समान"
+   ],
+   [
+    "Larger on the bigger pulley",
+    "बड़ी घिरनी पर अधिक"
+   ],
+   [
+    "Larger on the smaller pulley",
+    "छोटी घिरनी पर अधिक"
+   ],
+   [
+    "Exactly 180° on both",
+    "दोनों पर ठीक 180°"
+   ]
+  ],
+  "a": 0,
+  "xe": "Crossed belt: θ = 180° + 2α with sin α = (r₁ + r₂)/x, the same on both pulleys (SSC'25), and the shafts turn in opposite directions. In an open belt the smaller pulley gets less wrap (180° − 2α) and governs the design.",
+  "xh": "क्रॉस बेल्ट: θ = 180° + 2α, sin α = (r₁ + r₂)/x, दोनों घिरनियों पर समान, और शाफ्ट उल्टी दिशा में घूमते हैं। खुली बेल्ट में छोटी घिरनी पर कम लपेट (180° − 2α) होती है और वही डिज़ाइन तय करती है।",
+  "adv": 1
+ },
+ {
+  "t": "Belt layout",
+  "e": "In a horizontal open flat-belt drive, to get a larger angle of contact the belt is arranged with the:",
+  "h": "क्षैतिज खुली सपाट-बेल्ट ड्राइव में अधिक संपर्क कोण पाने के लिए बेल्ट को कैसे रखा जाता है?",
+  "o": [
+   [
+    "Tight side on top",
+    "तनी ओर ऊपर"
+   ],
+   [
+    "Belt fully vertical",
+    "बेल्ट पूरी ऊर्ध्वाधर"
+   ],
+   [
+    "Idler on tight side",
+    "तनी ओर आइडलर"
+   ],
+   [
+    "Slack side on top",
+    "ढीली ओर ऊपर"
+   ]
+  ],
+  "a": 3,
+  "xe": "With the slack side on top, it sags onto the pulleys and wraps more – more grip (SSC'17). An idler, when used, goes on the slack side to raise the wrap and tension (SSC'10, '19).",
+  "xh": "ढीली ओर ऊपर रहने पर वह झुककर घिरनियों पर अधिक लिपटती है – अधिक पकड़। आइडलर लगाना हो तो ढीली ओर लगाते हैं, ताकि लपेट और तनाव बढ़े।"
+ },
+ {
+  "t": "Belt · Numerical",
+  "e": "A 400 mm driving pulley at 1000 rpm drives a 200 mm pulley through a belt with 2 % total slip. The speed of the driven pulley is:",
+  "h": "1000 rpm पर 400 mm की चालक घिरनी बेल्ट द्वारा 200 mm की घिरनी चलाती है, कुल स्लिप 2 % है। चालित घिरनी की गति है:",
+  "o": [
+   [
+    "1960 rpm",
+    "1960 rpm"
+   ],
+   [
+    "2000 rpm",
+    "2000 rpm"
+   ],
+   [
+    "2040 rpm",
+    "2040 rpm"
+   ],
+   [
+    "980 rpm",
+    "980 rpm"
+   ]
+  ],
+  "a": 0,
+  "xe": "N₂ = N₁ × (d₁/d₂) × (1 − s/100) = 1000 × 2 × 0.98 = 1960 rpm. Slip always reduces the driven speed (SSC'18) – 2040 adds it. 2000 rpm ignores slip.",
+  "xh": "N₂ = N₁ × (d₁/d₂) × (1 − s/100) = 1000 × 2 × 0.98 = 1960 rpm। स्लिप सदैव चालित गति घटाता है – 2040 में जोड़ दिया। 2000 rpm स्लिप भूल गया।",
+  "up": 1
+ },
+ {
+  "t": "Drives",
+  "e": "For an exact velocity ratio over a moderate centre distance, the most suitable drive is a:",
+  "h": "मध्यम केंद्र दूरी पर सटीक वेग अनुपात के लिए सबसे उपयुक्त ड्राइव है:",
+  "o": [
+   [
+    "Chain drive",
+    "चेन ड्राइव"
+   ],
+   [
+    "Flat belt",
+    "सपाट बेल्ट"
+   ],
+   [
+    "Multiple V-belts",
+    "अनेक V-बेल्ट"
+   ],
+   [
+    "Rope drive",
+    "रस्सा ड्राइव"
+   ]
+  ],
+  "a": 0,
+  "xe": "A chain is a positive drive – no slip or creep (SSC'14, '25); motorcycles use a bush roller chain (SSC'17). All belts and ropes slip or creep a little.",
+  "xh": "चेन धनात्मक ड्राइव है – न स्लिप न क्रीप; मोटरसाइकिल में बुश रोलर चेन। सभी बेल्ट और रस्से थोड़ा स्लिप या क्रीप करते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Belt drives",
+  "e": "An idler pulley in a belt drive is used mainly to:",
+  "h": "बेल्ट ड्राइव में आइडलर घिरनी का मुख्य उपयोग है:",
+  "o": [
+   [
+    "Increase the angle of contact",
+    "संपर्क कोण बढ़ाना"
+   ],
+   [
+    "Change the speed ratio of drive",
+    "ड्राइव का गति अनुपात बदलना"
+   ],
+   [
+    "Reverse the direction",
+    "दिशा उलटना"
+   ],
+   [
+    "Reduce belt speed",
+    "बेल्ट गति घटाना"
+   ]
+  ],
+  "a": 0,
+  "xe": "An idler increases the wrap on the smaller pulley and maintains belt tension (SSC'10, '19); it does not change the velocity ratio. Crowning of the pulley keeps the belt centred (SSC'19).",
+  "xh": "आइडलर छोटी घिरनी पर लपेट बढ़ाता है और बेल्ट तनाव बनाए रखता है; वेग अनुपात नहीं बदलता। घिरनी की क्राउनिंग बेल्ट को बीच में रखती है।"
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – flywheel and belts are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the TOM & MD notes (flywheel and belt drives first), then retry. / पहले नोट्स (फ्लाईव्हील और बेल्ट ड्राइव) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
