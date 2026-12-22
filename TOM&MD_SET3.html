@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOM & Machine Design Smart MCQ Set 3 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">03</div>
+    <h1>TOM &amp; Machine Design<br>Smart MCQ Set 3</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">मशीन सिद्धांत एवं मशीन डिज़ाइन – स्मार्ट MCQ सेट 3 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Single-plate clutch",
+  "e": "In an automobile single-plate clutch, the friction (clutch) plate is held between the:",
+  "h": "ऑटोमोबाइल के एकल-प्लेट क्लच में घर्षण (क्लच) प्लेट किसके बीच दबी रहती है?",
+  "o": [
+   [
+    "Flywheel and pressure plate",
+    "फ्लाईव्हील और प्रेशर प्लेट"
+   ],
+   [
+    "Gearbox and differential",
+    "गियरबॉक्स और डिफरेंशियल"
+   ],
+   [
+    "Crankshaft and camshaft",
+    "क्रैंकशाफ्ट और कैमशाफ्ट"
+   ],
+   [
+    "Pressure plate and release bearing",
+    "प्रेशर प्लेट और रिलीज़ बेयरिंग"
+   ]
+  ],
+  "a": 0,
+  "xe": "The clutch disc is clamped between the engine flywheel and the spring-loaded pressure plate (UP-Dec'21); both faces work, so n = 2. The disc is the driven member, splined to the gearbox input shaft (SSC'18).",
+  "xh": "क्लच डिस्क इंजन फ्लाईव्हील और स्प्रिंग-भारित प्रेशर प्लेट के बीच दबी रहती है; दोनों सतहें काम करती हैं, इसलिए n = 2। डिस्क चालित सदस्य है, गियरबॉक्स इनपुट शाफ्ट पर स्प्लाइन से लगी।",
+  "up": 1
+ },
+ {
+  "t": "Single-plate clutch",
+  "e": "In a single-plate clutch, torsional vibrations from the engine are absorbed by:",
+  "h": "एकल-प्लेट क्लच में इंजन से आने वाले मरोड़ी कंपन किससे अवशोषित होते हैं?",
+  "o": [
+   [
+    "Pressure plate springs",
+    "प्रेशर प्लेट स्प्रिंग"
+   ],
+   [
+    "Springs in the clutch disc",
+    "क्लच डिस्क में लगे स्प्रिंग"
+   ],
+   [
+    "The release bearing",
+    "रिलीज़ बेयरिंग"
+   ],
+   [
+    "Teeth of the flywheel ring gear",
+    "फ्लाईव्हील रिंग गियर के दाँत"
+   ]
+  ],
+  "a": 1,
+  "xe": "Torsional damper springs set in the hub of the clutch disc absorb torsional vibration (UP-Dec'21). Pressure plate springs only supply the clamping force. Heat generation is the main limitation of a single-plate clutch (UP-Dec'21).",
+  "xh": "क्लच डिस्क के हब में लगे मरोड़ी डैम्पर स्प्रिंग मरोड़ी कंपन सोखते हैं। प्रेशर प्लेट स्प्रिंग केवल दबाव बल देते हैं। एकल-प्लेट क्लच की मुख्य सीमा ऊष्मा उत्पादन है।",
+  "up": 1
+ },
+ {
+  "t": "Multi-plate clutch",
+  "e": "A multi-plate clutch has 7 driving and 5 driven plates. The number of pairs of contact surfaces is:",
+  "h": "एक बहु-प्लेट क्लच में 7 चालक और 5 चालित प्लेटें हैं। संपर्क सतहों के युग्मों की संख्या है:",
+  "o": [
+   [
+    "12",
+    "12"
+   ],
+   [
+    "11",
+    "11"
+   ],
+   [
+    "10",
+    "10"
+   ],
+   [
+    "24",
+    "24"
+   ]
+  ],
+  "a": 1,
+  "xe": "n = n₁ + n₂ − 1 = 7 + 5 − 1 = 11 (UP-Apr'22, SSC'25). With n plates in all, the pairs are n − 1. 12 forgets the − 1.",
+  "xh": "n = n₁ + n₂ − 1 = 11। कुल n प्लेटों पर युग्म n − 1। 12 में − 1 भूल गए।",
+  "up": 1
+ },
+ {
+  "t": "Clutch · Numerical",
+  "e": "A clutch transmits 35 kW at 1400 rpm. The torque it transmits is about:",
+  "h": "एक क्लच 1400 rpm पर 35 kW संचारित करता है। संचारित बल-आघूर्ण लगभग है:",
+  "o": [
+   [
+    "238.7 N·m",
+    "238.7 N·m"
+   ],
+   [
+    "23.9 N·m",
+    "23.9 N·m"
+   ],
+   [
+    "2387 N·m",
+    "2387 N·m"
+   ],
+   [
+    "119.4 N·m",
+    "119.4 N·m"
+   ]
+  ],
+  "a": 0,
+  "xe": "T = 60P/2πN = 60 × 35 000/(2π × 1400) = 238.7 N·m (SSC'25). Keep P in watts – the other options come from kW/W slips or a missing 2.",
+  "xh": "T = 60P/2πN = 60 × 35 000/(2π × 1400) = 238.7 N·m। P को वाट में रखें – बाकी विकल्प kW/W की गलती या 2 छूटने से आते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Clutch theory",
+  "e": "For the safe design of a clutch after its initial wear, the torque is calculated by the:",
+  "h": "प्रारंभिक घिसाव के बाद क्लच के सुरक्षित डिज़ाइन हेतु बल-आघूर्ण किससे निकाला जाता है?",
+  "o": [
+   [
+    "Uniform pressure theory",
+    "समान दाब सिद्धांत"
+   ],
+   [
+    "Max shear theory",
+    "अधिकतम अपरूपण सिद्धांत"
+   ],
+   [
+    "Rankine theory",
+    "रैंकिन सिद्धांत"
+   ],
+   [
+    "Uniform wear theory",
+    "समान घिसाव सिद्धांत"
+   ]
+  ],
+  "a": 3,
+  "xe": "New clutch → uniform pressure; worn clutch → uniform wear (SSC'18). Uniform wear gives the lower torque, so designing on it is safe (SSC'17). Shear and Rankine theories are failure theories, not clutch theories.",
+  "xh": "नया क्लच → समान दाब; घिसा क्लच → समान घिसाव। समान घिसाव कम बल-आघूर्ण देता है, इसलिए उस पर डिज़ाइन सुरक्षित है। अपरूपण और रैंकिन विफलता सिद्धांत हैं, क्लच के नहीं।",
+  "up": 1
+ },
+ {
+  "t": "Clutch theory",
+  "e": "Under the uniform wear theory, the intensity of pressure on a clutch face is:",
+  "h": "समान घिसाव सिद्धांत में क्लच सतह पर दाब की तीव्रता:",
+  "o": [
+   [
+    "Directly proportional to r",
+    "r के समानुपाती"
+   ],
+   [
+    "Constant over the face",
+    "पूरी सतह पर स्थिर"
+   ],
+   [
+    "Inversely proportional to r",
+    "r के व्युत्क्रमानुपाती"
+   ],
+   [
+    "Maximum at the outer radius",
+    "बाहरी त्रिज्या पर अधिकतम"
+   ]
+  ],
+  "a": 2,
+  "xe": "Wear ∝ p × rubbing velocity ∝ p·r. Uniform wear needs p·r = constant (SSC'18, '25), so pressure is highest at the inner radius. Constant pressure is the other theory.",
+  "xh": "घिसाव ∝ p × घर्षण वेग ∝ p·r। समान घिसाव के लिए p·r = स्थिर, इसलिए दाब आंतरिक त्रिज्या पर अधिकतम। स्थिर दाब दूसरा सिद्धांत है।",
+  "adv": 1
+ },
+ {
+  "t": "Clutch · Numerical",
+  "e": "A single-plate clutch, both sides effective, has inner and outer radii of 50 mm and 100 mm; μ = 0.3 and axial force = 4 kN. By uniform wear, the torque is:",
+  "h": "एक एकल-प्लेट क्लच (दोनों सतहें प्रभावी) की आंतरिक व बाहरी त्रिज्या 50 mm और 100 mm है; μ = 0.3 और अक्षीय बल = 4 kN। समान घिसाव से बल-आघूर्ण है:",
+  "o": [
+   [
+    "180 N·m",
+    "180 N·m"
+   ],
+   [
+    "90 N·m",
+    "90 N·m"
+   ],
+   [
+    "360 N·m",
+    "360 N·m"
+   ],
+   [
+    "120 N·m",
+    "120 N·m"
+   ]
+  ],
+  "a": 0,
+  "xe": "Rm = (r₁ + r₂)/2 = 75 mm. T = nμW Rm = 2 × 0.3 × 4000 × 0.075 = 180 N·m. 90 N·m forgets that both sides work (n = 2).",
+  "xh": "Rm = (r₁ + r₂)/2 = 75 mm। T = nμW Rm = 2 × 0.3 × 4000 × 0.075 = 180 N·m। 90 N·m में दोनों सतहें (n = 2) भूल गए।",
+  "adv": 1
+ },
+ {
+  "t": "Clutch · Numerical",
+  "e": "A plate clutch has an axial force of 4 kN with inner and outer radii of 50 mm and 100 mm. Under uniform wear, the average pressure is about:",
+  "h": "एक प्लेट क्लच पर 4 kN अक्षीय बल है, आंतरिक व बाहरी त्रिज्या 50 mm और 100 mm। समान घिसाव में औसत दाब लगभग है:",
+  "o": [
+   [
+    "0.13 N/mm<sup>2</sup>",
+    "0.13 N/mm<sup>2</sup>"
+   ],
+   [
+    "0.51 N/mm<sup>2</sup>",
+    "0.51 N/mm<sup>2</sup>"
+   ],
+   [
+    "0.25 N/mm<sup>2</sup>",
+    "0.25 N/mm<sup>2</sup>"
+   ],
+   [
+    "0.17 N/mm<sup>2</sup>",
+    "0.17 N/mm<sup>2</sup>"
+   ]
+  ],
+  "a": 3,
+  "xe": "p_avg = W/π(r₂<sup>2</sup> − r₁<sup>2</sup>) = 4000/π(10 000 − 2500) = 0.17 N/mm<sup>2</sup> (SSC'24). 0.13 uses the full outer area πr₂<sup>2</sup> – ignoring the hole.",
+  "xh": "p_avg = W/π(r₂<sup>2</sup> − r₁<sup>2</sup>) = 4000/(π × 7500) = 0.17 N/mm<sup>2</sup>। 0.13 में पूरा बाहरी क्षेत्रफल πr₂<sup>2</sup> लिया – छिद्र भूल गए।",
+  "up": 1
+ },
+ {
+  "t": "Cone clutch",
+  "e": "For the same axial force, if the semi-cone angle of a cone clutch is reduced, its torque capacity:",
+  "h": "समान अक्षीय बल पर यदि शंकु क्लच का अर्ध-शंकु कोण घटाया जाए, तो उसकी बल-आघूर्ण क्षमता:",
+  "o": [
+   [
+    "Decreases",
+    "घटती है"
+   ],
+   [
+    "Remains same",
+    "समान रहती है"
+   ],
+   [
+    "Becomes zero",
+    "शून्य हो जाती है"
+   ],
+   [
+    "Increases",
+    "बढ़ती है"
+   ]
+  ],
+  "a": 3,
+  "xe": "T = μW Rm/sin α, so torque ∝ 1/sin α (SSC'18). A smaller angle wedges harder and gives more torque – but below about 12.5° the cone tends to jam and is hard to disengage.",
+  "xh": "T = μW Rm/sin α, इसलिए बल-आघूर्ण ∝ 1/sin α। छोटा कोण अधिक फान क्रिया व अधिक बल-आघूर्ण देता है – पर लगभग 12.5° से कम पर शंकु फँसने लगता है और छुड़ाना कठिन होता है।",
+  "adv": 1
+ },
+ {
+  "t": "Centrifugal clutch",
+  "e": "In a centrifugal clutch, the net force with which each shoe presses on the drum equals:",
+  "h": "अपकेंद्री क्लच में प्रत्येक शू ड्रम पर जिस शुद्ध बल से दबता है, वह है:",
+  "o": [
+   [
+    "Centrifugal minus spring force",
+    "अपकेंद्री बल घटा स्प्रिंग बल"
+   ],
+   [
+    "Centrifugal plus spring force",
+    "अपकेंद्री बल जमा स्प्रिंग बल"
+   ],
+   [
+    "Spring force alone at all speeds",
+    "हर गति पर केवल स्प्रिंग बल"
+   ],
+   [
+    "Centrifugal force only",
+    "केवल अपकेंद्री बल"
+   ]
+  ],
+  "a": 0,
+  "xe": "The spring holds the shoe away; only the excess of centrifugal force over the spring force presses it on the drum (SSC'18). So the clutch engages automatically above a set speed.",
+  "xh": "स्प्रिंग शू को दूर रखता है; केवल स्प्रिंग बल से अधिक अपकेंद्री बल ही उसे ड्रम पर दबाता है। इसलिए क्लच एक तय गति के ऊपर अपने-आप जुड़ता है।"
+ },
+ {
+  "t": "Clutches",
+  "e": "Which clutch transmits power without any slip but can be engaged only at rest or very low speed?",
+  "h": "कौन-सा क्लच बिना किसी स्लिप के शक्ति संचारित करता है पर केवल विराम या बहुत कम गति पर ही जोड़ा जा सकता है?",
+  "o": [
+   [
+    "Cone clutch",
+    "शंकु क्लच"
+   ],
+   [
+    "Centrifugal clutch",
+    "अपकेंद्री क्लच"
+   ],
+   [
+    "Plate clutch",
+    "प्लेट क्लच"
+   ],
+   [
+    "Jaw clutch",
+    "जॉ क्लच"
+   ]
+  ],
+  "a": 3,
+  "xe": "A jaw (claw/dog) clutch is a positive clutch – interlocking teeth, no slip (SSC'09, '18) – so it can only be engaged when both sides are at rest or nearly synchronised. All friction clutches slip during engagement.",
+  "xh": "जॉ (क्लॉ/डॉग) क्लच धनात्मक क्लच है – फँसते दाँत, कोई स्लिप नहीं – इसलिए केवल दोनों ओर विराम या लगभग समान गति पर जोड़ा जा सकता है। सभी घर्षण क्लच जुड़ते समय स्लिप करते हैं।"
+ },
+ {
+  "t": "Multi-plate clutch",
+  "e": "Motorcycles commonly use a multi-plate clutch mainly because it:",
+  "h": "मोटरसाइकिल में प्रायः बहु-प्लेट क्लच मुख्यतः क्यों प्रयोग होता है?",
+  "o": [
+   [
+    "Works without any oil or cooling",
+    "बिना तेल या शीतलन के चलता है"
+   ],
+   [
+    "Has no slip at all",
+    "बिल्कुल स्लिप नहीं करता"
+   ],
+   [
+    "Gives high torque in small size",
+    "छोटे आकार में अधिक बल-आघूर्ण देता है"
+   ],
+   [
+    "Engages only at rest",
+    "केवल विराम पर जुड़ता है"
+   ]
+  ],
+  "a": 2,
+  "xe": "Many friction surfaces (n₁ + n₂ − 1) give high torque in a small diameter (UP-Apr'22) – ideal where space is tight. It usually runs wet in oil (SSC'18), and like every friction clutch it slips while engaging.",
+  "xh": "अनेक घर्षण सतहें (n₁ + n₂ − 1) छोटे व्यास में अधिक बल-आघूर्ण देती हैं – कम जगह के लिए आदर्श। यह प्रायः तेल में गीला चलता है, और हर घर्षण क्लच की तरह जुड़ते समय स्लिप करता है।"
+ },
+ {
+  "t": "Clutches & brakes",
+  "e": "Loss of friction torque in a clutch or brake at high temperature is called:",
+  "h": "उच्च ताप पर क्लच या ब्रेक के घर्षण बल-आघूर्ण में कमी कहलाती है:",
+  "o": [
+   [
+    "Creep",
+    "क्रीप"
+   ],
+   [
+    "Fading",
+    "फ़ेडिंग"
+   ],
+   [
+    "Chatter",
+    "चैटर"
+   ],
+   [
+    "Slip",
+    "स्लिप"
+   ]
+  ],
+  "a": 1,
+  "xe": "Fading = drop in μ and torque capacity as the lining heats up (SSC'25). Heat generation is the main limitation of a single-plate clutch (UP-Dec'21). Creep belongs to belts; chatter is jerky engagement.",
+  "xh": "फ़ेडिंग = लाइनिंग गर्म होने पर μ और बल-आघूर्ण क्षमता में गिरावट। एकल-प्लेट क्लच की मुख्य सीमा ऊष्मा उत्पादन है। क्रीप बेल्ट का शब्द है; चैटर झटकेदार जुड़ाव है।"
+ },
+ {
+  "t": "Band brake · Numerical",
+  "e": "In a band brake, the tight-side and slack-side tensions are 1000 N and 400 N and the drum radius is 0.25 m. The braking torque is:",
+  "h": "एक बैंड ब्रेक में तनी व ढीली ओर के तनाव 1000 N और 400 N हैं और ड्रम त्रिज्या 0.25 m है। ब्रेकिंग बल-आघूर्ण है:",
+  "o": [
+   [
+    "350 N·m",
+    "350 N·m"
+   ],
+   [
+    "100 N·m",
+    "100 N·m"
+   ],
+   [
+    "250 N·m",
+    "250 N·m"
+   ],
+   [
+    "150 N·m",
+    "150 N·m"
+   ]
+  ],
+  "a": 3,
+  "xe": "Braking torque = (T₁ − T₂) × r = 600 × 0.25 = 150 N·m. 350 N·m adds the tensions. The ratio T₁/T₂ = e<sup>μθ</sup>, as in belts.",
+  "xh": "ब्रेकिंग बल-आघूर्ण = (T₁ − T₂) × r = 600 × 0.25 = 150 N·m। 350 N·m में तनाव जोड़ दिए। अनुपात T₁/T₂ = e<sup>μθ</sup>, बेल्ट की तरह।",
+  "adv": 1
+ },
+ {
+  "t": "Dynamometer · Numerical",
+  "e": "In a rope brake dynamometer the dead load is 600 N, the spring balance reads 100 N, the effective drum diameter is 0.5 m and speed is 600 rpm. The brake power is about:",
+  "h": "एक रस्सा ब्रेक डायनेमोमीटर में मृत भार 600 N, स्प्रिंग तुला पाठ्यांक 100 N, प्रभावी ड्रम व्यास 0.5 m और गति 600 rpm है। ब्रेक शक्ति लगभग है:",
+  "o": [
+   [
+    "15.7 kW",
+    "15.7 kW"
+   ],
+   [
+    "9.42 kW",
+    "9.42 kW"
+   ],
+   [
+    "7.85 kW",
+    "7.85 kW"
+   ],
+   [
+    "0.79 kW",
+    "0.79 kW"
+   ]
+  ],
+  "a": 2,
+  "xe": "BP = (W − S)πDN/60 = 500 × π × 0.5 × 600/60 = 7854 W ≈ 7.85 kW (SSC'24). 9.42 kW ignores the spring reading S; 15.7 kW uses D as a radius.",
+  "xh": "BP = (W − S)πDN/60 = 500 × π × 0.5 × 10 = 7854 W ≈ 7.85 kW। 9.42 kW में स्प्रिंग पाठ्यांक S छोड़ा; 15.7 kW में D को त्रिज्या मान लिया।",
+  "adv": 1
+ },
+ {
+  "t": "Dynamometers",
+  "e": "Which of the following is a transmission dynamometer?",
+  "h": "निम्न में से कौन-सा संचरण डायनेमोमीटर है?",
+  "o": [
+   [
+    "Prony brake type",
+    "प्रोनी ब्रेक प्रकार"
+   ],
+   [
+    "Rope brake drum type",
+    "रस्सा ब्रेक ड्रम प्रकार"
+   ],
+   [
+    "Belt transmission type",
+    "बेल्ट संचरण प्रकार"
+   ],
+   [
+    "Eddy current brake type",
+    "भँवर धारा ब्रेक प्रकार"
+   ]
+  ],
+  "a": 2,
+  "xe": "Transmission dynamometers measure power while passing it on – belt transmission, epicyclic train, torsion types. Prony brake, rope brake, hydraulic and eddy-current types absorb the power (eddy-current has no friction, SSC'19).",
+  "xh": "संचरण डायनेमोमीटर शक्ति आगे भेजते हुए मापते हैं – बेल्ट संचरण, एपिसाइक्लिक ट्रेन, मरोड़ प्रकार। प्रोनी ब्रेक, रस्सा ब्रेक, हाइड्रॉलिक और भँवर धारा प्रकार शक्ति अवशोषित करते हैं।"
+ },
+ {
+  "t": "Pivot bearing · Numerical",
+  "e": "A 100 mm vertical shaft at 150 rpm rests on a flat footstep bearing carrying 15 kN; μ = 0.05. Assuming uniform pressure, the power lost in friction is about:",
+  "h": "150 rpm पर 100 mm का ऊर्ध्वाधर शाफ्ट 15 kN भार वाले सपाट फुटस्टेप बेयरिंग पर टिका है; μ = 0.05। समान दाब मानकर घर्षण में शक्ति हानि लगभग है:",
+  "o": [
+   [
+    "294.5 W",
+    "294.5 W"
+   ],
+   [
+    "392.7 W",
+    "392.7 W"
+   ],
+   [
+    "785.4 W",
+    "785.4 W"
+   ],
+   [
+    "39.3 W",
+    "39.3 W"
+   ]
+  ],
+  "a": 1,
+  "xe": "Uniform pressure: T = ⅔μWR = ⅔ × 0.05 × 15 000 × 0.05 = 25 N·m; P = 2πNT/60 = 392.7 W (SSC'24). 294.5 W uses uniform wear (½μWR) – read the assumption carefully.",
+  "xh": "समान दाब: T = ⅔μWR = 25 N·m; P = 2πNT/60 = 392.7 W। 294.5 W में समान घिसाव (½μWR) लिया – मान्यता ध्यान से पढ़ें।",
+  "up": 1
+ },
+ {
+  "t": "Rolling bearings",
+  "e": "A bearing required to carry heavy radial and axial loads together is a:",
+  "h": "भारी अरीय और अक्षीय भार एक साथ उठाने के लिए आवश्यक बेयरिंग है:",
+  "o": [
+   [
+    "Needle roller bearing",
+    "नीडल रोलर बेयरिंग"
+   ],
+   [
+    "Cylindrical roller bearing",
+    "बेलनाकार रोलर बेयरिंग"
+   ],
+   [
+    "Taper roller bearing",
+    "टेपर रोलर बेयरिंग"
+   ],
+   [
+    "Thrust ball bearing",
+    "थ्रस्ट बॉल बेयरिंग"
+   ]
+  ],
+  "a": 2,
+  "xe": "Taper rollers take combined radial + axial loads (UP-Apr'22, UP-Dec'21, SSC'19) – wheel hubs, gearboxes. Cylindrical rollers take no thrust; a thrust ball bearing takes axial load only.",
+  "xh": "टेपर रोलर संयुक्त अरीय + अक्षीय भार लेते हैं – पहिया हब, गियरबॉक्स। बेलनाकार रोलर थ्रस्ट नहीं लेते; थ्रस्ट बॉल बेयरिंग केवल अक्षीय भार लेता है।",
+  "up": 1
+ },
+ {
+  "t": "Rolling bearings",
+  "e": "For oscillating motion under heavy load where radial space is very limited, as at a piston pin, the bearing used is a:",
+  "h": "भारी भार में दोलनी गति के लिए जहाँ अरीय स्थान बहुत कम हो, जैसे पिस्टन पिन पर, प्रयुक्त बेयरिंग है:",
+  "o": [
+   [
+    "Needle roller",
+    "नीडल रोलर"
+   ],
+   [
+    "Deep-groove ball",
+    "डीप-ग्रूव बॉल"
+   ],
+   [
+    "Spherical roller",
+    "गोलीय रोलर"
+   ],
+   [
+    "Thrust ball",
+    "थ्रस्ट बॉल"
+   ]
+  ],
+  "a": 0,
+  "xe": "Needle rollers are long and thin – high load capacity in a very small radial space, good for oscillating motion (SSC'20). Spherical rollers suit misalignment; deep-groove balls suit high speed with light thrust.",
+  "xh": "नीडल रोलर लंबे व पतले होते हैं – बहुत कम अरीय स्थान में अधिक भार क्षमता, दोलनी गति के लिए अच्छे। गोलीय रोलर असंरेखण के लिए; डीप-ग्रूव बॉल उच्च गति व हल्के थ्रस्ट के लिए।"
+ },
+ {
+  "t": "Bearing life · Numerical",
+  "e": "A ball bearing has a life of 8000 h at 10 kN. At 20 kN, its life will be:",
+  "h": "एक बॉल बेयरिंग की आयु 10 kN पर 8000 h है। 20 kN पर उसकी आयु होगी:",
+  "o": [
+   [
+    "4000 h",
+    "4000 h"
+   ],
+   [
+    "2000 h",
+    "2000 h"
+   ],
+   [
+    "500 h",
+    "500 h"
+   ],
+   [
+    "1000 h",
+    "1000 h"
+   ]
+  ],
+  "a": 3,
+  "xe": "L = (C/P)<sup>3</sup> for ball bearings → L ∝ 1/P<sup>3</sup>. Load × 2 → life ÷ 8 → 1000 h. Equally, load halved → life × 8. 2000 h uses a square law.",
+  "xh": "बॉल बेयरिंग में L = (C/P)<sup>3</sup> → L ∝ 1/P<sup>3</sup>। भार × 2 → आयु ÷ 8 → 1000 h। इसी तरह भार आधा → आयु × 8। 2000 h में वर्ग नियम लगाया।",
+  "up": 1
+ },
+ {
+  "t": "Bearing life",
+  "e": "If the load on a roller bearing is doubled, its rated life becomes about:",
+  "h": "यदि रोलर बेयरिंग पर भार दोगुना कर दिया जाए, तो उसकी निर्धारित आयु लगभग हो जाती है:",
+  "o": [
+   [
+    "1/8",
+    "1/8"
+   ],
+   [
+    "1/10",
+    "1/10"
+   ],
+   [
+    "1/16",
+    "1/16"
+   ],
+   [
+    "1/2",
+    "1/2"
+   ]
+  ],
+  "a": 1,
+  "xe": "For roller bearings the exponent is 10/3: (1/2)<sup>10/3</sup> ≈ 1/10.08 (SSC'25). 1/8 is the ball-bearing answer (exponent 3) – the trap.",
+  "xh": "रोलर बेयरिंग में घातांक 10/3: (1/2)<sup>10/3</sup> ≈ 1/10। 1/8 बॉल बेयरिंग का उत्तर है (घातांक 3) – जाल।",
+  "adv": 1
+ },
+ {
+  "t": "Bearing designation",
+  "e": "A rolling bearing is designated 208. It has:",
+  "h": "एक रोलिंग बेयरिंग का पदनाम 208 है। इसका:",
+  "o": [
+   [
+    "40 mm bore light series",
+    "40 mm बोर हल्की श्रृंखला"
+   ],
+   [
+    "8 mm bore heavy series",
+    "8 mm बोर भारी श्रृंखला"
+   ],
+   [
+    "20 mm bore medium series",
+    "20 mm बोर मध्यम श्रृंखला"
+   ],
+   [
+    "80 mm bore light series",
+    "80 mm बोर हल्की श्रृंखला"
+   ]
+  ],
+  "a": 0,
+  "xe": "The first digit gives the series (2 = light, 3 = medium, 4 = heavy); the last two digits × 5 give the bore for codes 04 and above: 08 × 5 = 40 mm. So 405 = heavy series, 25 mm bore.",
+  "xh": "पहला अंक श्रृंखला (2 = हल्की, 3 = मध्यम, 4 = भारी); अंतिम दो अंक × 5 = बोर (04 व ऊपर): 08 × 5 = 40 mm। इसी तरह 405 = भारी श्रृंखला, 25 mm बोर।"
+ },
+ {
+  "t": "Lubrication",
+  "e": "Rolling bearings are lubricated with oil instead of grease mainly when the:",
+  "h": "रोलिंग बेयरिंग में ग्रीस की बजाय तेल से स्नेहन मुख्यतः कब किया जाता है?",
+  "o": [
+   [
+    "Speed is very low",
+    "गति बहुत कम हो"
+   ],
+   [
+    "Sealing has to be very simple",
+    "सीलिंग बहुत सरल रखनी हो"
+   ],
+   [
+    "Operating temperature is high",
+    "संचालन ताप अधिक हो"
+   ],
+   [
+    "Load is light and steady",
+    "भार हल्का और स्थिर हो"
+   ]
+  ],
+  "a": 2,
+  "xe": "Oil is used at high speeds or when the operating temperature is high, above about 95 °C (UP-Apr'22) – it also carries heat away. Grease suits normal speeds and temperatures and needs simpler sealing.",
+  "xh": "उच्च गति या अधिक संचालन ताप (लगभग 95 °C से ऊपर) पर तेल प्रयोग होता है – यह ऊष्मा भी बाहर ले जाता है। ग्रीस सामान्य गति व ताप के लिए, और उसकी सीलिंग सरल होती है।",
+  "up": 1
+ },
+ {
+  "t": "Sliding bearings",
+  "e": "In the bearing characteristic number ZN/p, the symbol Z denotes the:",
+  "h": "बेयरिंग अभिलक्षण संख्या ZN/p में Z किसे दर्शाता है?",
+  "o": [
+   [
+    "Absolute viscosity of oil",
+    "तेल की निरपेक्ष श्यानता"
+   ],
+   [
+    "Number of oil grooves",
+    "तेल खाँचों की संख्या"
+   ],
+   [
+    "Bearing clearance ratio",
+    "बेयरिंग क्लीयरेंस अनुपात"
+   ],
+   [
+    "Axial load per unit width",
+    "प्रति इकाई चौड़ाई अक्षीय भार"
+   ]
+  ],
+  "a": 0,
+  "xe": "ZN/p: Z = absolute viscosity, N = speed, p = bearing pressure on projected area. It decides whether a thick film forms. Sommerfeld number is the design criterion and Petroff's equation gives the friction loss.",
+  "xh": "ZN/p: Z = निरपेक्ष श्यानता, N = गति, p = प्रक्षेपित क्षेत्र पर बेयरिंग दाब। यह तय करता है कि मोटी तेल परत बनेगी या नहीं। सोमरफील्ड संख्या डिज़ाइन मापदंड है और पेट्रॉफ समीकरण घर्षण हानि देता है।",
+  "up": 1
+ },
+ {
+  "t": "Thrust bearings",
+  "e": "A bearing that carries axial thrust at an intermediate point along the shaft, not at its end, is a:",
+  "h": "वह बेयरिंग जो शाफ्ट के सिरे पर नहीं बल्कि बीच में किसी बिंदु पर अक्षीय थ्रस्ट उठाता है, कहलाता है:",
+  "o": [
+   [
+    "Pivot bearing",
+    "पिवट बेयरिंग"
+   ],
+   [
+    "Collar bearing",
+    "कॉलर बेयरिंग"
+   ],
+   [
+    "Journal bearing",
+    "जर्नल बेयरिंग"
+   ],
+   [
+    "Needle bearing",
+    "नीडल बेयरिंग"
+   ]
+  ],
+  "a": 1,
+  "xe": "Thrust bearings carry load along the axis (UP-Dec'15). A pivot (footstep) bearing sits at the shaft end; a collar bearing takes thrust along the shaft (SSC'24). A journal bearing carries radial load.",
+  "xh": "थ्रस्ट बेयरिंग अक्ष के अनुदिश भार उठाते हैं। पिवट (फुटस्टेप) बेयरिंग शाफ्ट के सिरे पर; कॉलर बेयरिंग शाफ्ट के बीच थ्रस्ट लेता है। जर्नल बेयरिंग अरीय भार उठाता है।"
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – clutches and bearings are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the TOM & MD notes (clutches and bearings first), then retry. / पहले नोट्स (क्लच और बेयरिंग) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
