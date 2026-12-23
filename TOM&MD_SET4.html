@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOM & Machine Design Smart MCQ Set 4 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">04</div>
+    <h1>TOM &amp; Machine Design<br>Smart MCQ Set 4</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">मशीन सिद्धांत एवं मशीन डिज़ाइन – स्मार्ट MCQ सेट 4 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Gear terminology · Numerical",
+  "e": "A spur gear has a circular pitch of 4 mm and a pitch circle diameter of 28 mm. The number of teeth is about:",
+  "h": "एक स्पर गियर का वृत्तीय पिच 4 mm और पिच वृत्त व्यास 28 mm है। दाँतों की संख्या लगभग है:",
+  "o": [
+   [
+    "22",
+    "22"
+   ],
+   [
+    "7",
+    "7"
+   ],
+   [
+    "44",
+    "44"
+   ],
+   [
+    "11",
+    "11"
+   ]
+  ],
+  "a": 0,
+  "xe": "pc = πD/T → T = πD/pc = π × 28/4 = 21.99 ≈ 22 (UP-Apr'22). 7 = D/pc forgets π.",
+  "xh": "pc = πD/T → T = πD/pc = π × 28/4 ≈ 22। 7 = D/pc में π भूल गए।",
+  "up": 1
+ },
+ {
+  "t": "Gear terminology · Numerical",
+  "e": "A gear of 120 mm pitch circle diameter has 40 teeth. Its circular pitch is about:",
+  "h": "120 mm पिच वृत्त व्यास वाले गियर में 40 दाँत हैं। इसका वृत्तीय पिच लगभग है:",
+  "o": [
+   [
+    "3.00 mm",
+    "3.00 mm"
+   ],
+   [
+    "9.42 mm",
+    "9.42 mm"
+   ],
+   [
+    "0.33 mm",
+    "0.33 mm"
+   ],
+   [
+    "4.71 mm",
+    "4.71 mm"
+   ]
+  ],
+  "a": 1,
+  "xe": "Module m = D/T = 3 mm (UP-Dec'15); circular pitch pc = πm = 9.42 mm. 3.00 mm is the module itself; 0.33 is the diametral pitch T/D per mm (= 1/m).",
+  "xh": "मॉड्यूल m = D/T = 3 mm; वृत्तीय पिच pc = πm = 9.42 mm। 3.00 mm तो मॉड्यूल है; 0.33 डायमेट्रल पिच T/D है (= 1/m)।",
+  "adv": 1
+ },
+ {
+  "t": "Centre distance · Numerical",
+  "e": "A driving gear of module 2 mm and 55 teeth meshes with a driven gear of 105 teeth. The centre distance is:",
+  "h": "मॉड्यूल 2 mm और 55 दाँतों वाला चालक गियर 105 दाँतों वाले चालित गियर से जुड़ा है। केंद्र दूरी है:",
+  "o": [
+   [
+    "160 mm",
+    "160 mm"
+   ],
+   [
+    "320 mm",
+    "320 mm"
+   ],
+   [
+    "80 mm",
+    "80 mm"
+   ],
+   [
+    "100 mm",
+    "100 mm"
+   ]
+  ],
+  "a": 0,
+  "xe": "C = m(T₁ + T₂)/2 = 2 × 160/2 = 160 mm (UP-Dec'21). 320 mm is the sum of the diameters – centre distance is the sum of the radii.",
+  "xh": "C = m(T₁ + T₂)/2 = 160 mm। 320 mm व्यासों का योग है – केंद्र दूरी त्रिज्याओं का योग होती है।",
+  "up": 1
+ },
+ {
+  "t": "Tooth proportions · Numerical",
+  "e": "A gear has a circular pitch of 11 mm. Taking π = 22/7, its working depth is:",
+  "h": "एक गियर का वृत्तीय पिच 11 mm है। π = 22/7 लेकर इसकी कार्यकारी गहराई है:",
+  "o": [
+   [
+    "3.50 mm",
+    "3.50 mm"
+   ],
+   [
+    "7.88 mm",
+    "7.88 mm"
+   ],
+   [
+    "11.0 mm",
+    "11.0 mm"
+   ],
+   [
+    "7.00 mm",
+    "7.00 mm"
+   ]
+  ],
+  "a": 3,
+  "xe": "m = pc/π = 11 × 7/22 = 3.5 mm; addendum = m = 3.5 mm; working depth = 2m = 7 mm (UP-Dec'21). 7.88 mm is the whole depth 2.25m – it includes the clearance.",
+  "xh": "m = pc/π = 3.5 mm; एडेंडम = m = 3.5 mm; कार्यकारी गहराई = 2m = 7 mm। 7.88 mm पूर्ण गहराई 2.25m है – इसमें क्लीयरेंस शामिल है।",
+  "up": 1
+ },
+ {
+  "t": "Tooth proportions",
+  "e": "For a standard full-depth gear of module 4 mm, the bottom clearance is:",
+  "h": "मॉड्यूल 4 mm वाले मानक पूर्ण-गहराई गियर का तल क्लीयरेंस है:",
+  "o": [
+   [
+    "4.0 mm",
+    "4.0 mm"
+   ],
+   [
+    "5.0 mm",
+    "5.0 mm"
+   ],
+   [
+    "0.25 mm",
+    "0.25 mm"
+   ],
+   [
+    "1.0 mm",
+    "1.0 mm"
+   ]
+  ],
+  "a": 3,
+  "xe": "Addendum = 1m = 4 mm; dedendum = 1.25m = 5 mm; clearance = dedendum − addendum = 0.25m = 1 mm. 0.25 mm forgets to multiply by the module.",
+  "xh": "एडेंडम = 1m = 4 mm; डिडेंडम = 1.25m = 5 mm; क्लीयरेंस = 0.25m = 1 mm। 0.25 mm में मॉड्यूल से गुणा भूल गए।",
+  "adv": 1
+ },
+ {
+  "t": "Base pitch · Numerical",
+  "e": "A gear has module 4 mm and pressure angle 20°. Its base pitch is about:",
+  "h": "एक गियर का मॉड्यूल 4 mm और दाब कोण 20° है। इसका आधार पिच लगभग है:",
+  "o": [
+   [
+    "12.57 mm",
+    "12.57 mm"
+   ],
+   [
+    "11.81 mm",
+    "11.81 mm"
+   ],
+   [
+    "13.37 mm",
+    "13.37 mm"
+   ],
+   [
+    "4.30 mm",
+    "4.30 mm"
+   ]
+  ],
+  "a": 1,
+  "xe": "pc = πm = 12.57 mm; base pitch pb = pc cos φ = 12.57 × 0.94 = 11.81 mm (UP-Dec'21). 13.37 divides by cos φ instead. Base pitch is always smaller than circular pitch.",
+  "xh": "pc = πm = 12.57 mm; आधार पिच pb = pc cos φ = 11.81 mm। 13.37 में cos φ से भाग दिया। आधार पिच सदैव वृत्तीय पिच से छोटा होता है।",
+  "adv": 1
+ },
+ {
+  "t": "Gear ratio · Numerical",
+  "e": "A 40-tooth driver gear running at 300 rpm drives a 20-tooth gear. The speed of the driven gear is:",
+  "h": "300 rpm पर चलता 40 दाँतों का चालक गियर 20 दाँतों का गियर चलाता है। चालित गियर की गति है:",
+  "o": [
+   [
+    "150 rpm",
+    "150 rpm"
+   ],
+   [
+    "300 rpm",
+    "300 rpm"
+   ],
+   [
+    "600 rpm",
+    "600 rpm"
+   ],
+   [
+    "1200 rpm",
+    "1200 rpm"
+   ]
+  ],
+  "a": 2,
+  "xe": "N₂/N₁ = T₁/T₂ = 40/20 = 2 → 600 rpm. The gear ratio Tdriven/Tdriver = ½ (UP-Apr'22) – a smaller driven gear runs faster. 150 rpm inverts the ratio.",
+  "xh": "N₂/N₁ = T₁/T₂ = 2 → 600 rpm। गियर अनुपात Tचालित/Tचालक = ½ – छोटा चालित गियर तेज़ घूमता है। 150 rpm में अनुपात उल्टा।",
+  "up": 1
+ },
+ {
+  "t": "Gear types",
+  "e": "Mitre gears are used to:",
+  "h": "माइटर गियर किसलिए प्रयोग होते हैं?",
+  "o": [
+   [
+    "Raise speed between shafts at 90°",
+    "90° शाफ्टों के बीच गति बढ़ाने"
+   ],
+   [
+    "Change direction at same speed",
+    "समान गति पर दिशा बदलने"
+   ],
+   [
+    "Reduce speed a lot",
+    "गति बहुत घटाने"
+   ],
+   [
+    "Join parallel shafts",
+    "समानांतर शाफ्ट जोड़ने"
+   ]
+  ],
+  "a": 1,
+  "xe": "Mitre gears are equal bevel gears on shafts at 90° – ratio 1 : 1, so they change direction without changing speed (UP-Apr'22, SSC'15, '20).",
+  "xh": "माइटर गियर 90° शाफ्टों पर बराबर बेवल गियर हैं – अनुपात 1 : 1, इसलिए गति बदले बिना केवल दिशा बदलते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Gear types",
+  "e": "Gears that transmit power between parallel shafts without producing any axial thrust are:",
+  "h": "समानांतर शाफ्टों के बीच बिना अक्षीय थ्रस्ट के शक्ति संचारित करने वाले गियर हैं:",
+  "o": [
+   [
+    "Herringbone gears",
+    "हेरिंगबोन गियर"
+   ],
+   [
+    "Single helical gears",
+    "एकल हेलिकल गियर"
+   ],
+   [
+    "Spiral bevel gears",
+    "सर्पिल बेवल गियर"
+   ],
+   [
+    "Worm gears",
+    "वर्म गियर"
+   ]
+  ],
+  "a": 0,
+  "xe": "Double helical (herringbone) gears have two opposite helices whose axial thrusts cancel (UP-Dec'15; SSC'11, '12, '14, '22). Single helical gears produce end thrust; spiral bevels and worms are not for parallel shafts.",
+  "xh": "द्वि-हेलिकल (हेरिंगबोन) गियर में दो विपरीत हेलिक्स होते हैं जिनके अक्षीय थ्रस्ट कट जाते हैं। एकल हेलिकल गियर अक्षीय थ्रस्ट देते हैं; सर्पिल बेवल और वर्म समानांतर शाफ्टों के लिए नहीं।",
+  "up": 1
+ },
+ {
+  "t": "Helical gears",
+  "e": "Compared with spur gears of the same size, single helical gears:",
+  "h": "समान आकार के स्पर गियरों की तुलना में एकल हेलिकल गियर:",
+  "o": [
+   [
+    "Run quieter with no end thrust",
+    "शांत चलते हैं और अक्षीय थ्रस्ट नहीं देते"
+   ],
+   [
+    "Are noisier but carry more load",
+    "अधिक शोर करते हैं पर अधिक भार उठाते हैं"
+   ],
+   [
+    "Run quieter but give end thrust",
+    "शांत चलते हैं पर अक्षीय थ्रस्ट देते हैं"
+   ],
+   [
+    "Need intersecting shafts",
+    "प्रतिच्छेदी शाफ्ट चाहते हैं"
+   ]
+  ],
+  "a": 2,
+  "xe": "Inclined teeth engage gradually → quieter, higher load (UP-Dec'21, SSC'25). The same inclination creates an axial thrust on the bearings – hence herringbone gears when thrust must be avoided.",
+  "xh": "झुके दाँत धीरे-धीरे जुड़ते हैं → शांत, अधिक भार। यही झुकाव बेयरिंग पर अक्षीय थ्रस्ट बनाता है – इसलिए थ्रस्ट से बचना हो तो हेरिंगबोन गियर।",
+  "adv": 1
+ },
+ {
+  "t": "Gear types",
+  "e": "A speed reduction of 40 : 1 in a single stage between perpendicular non-intersecting shafts is best obtained with:",
+  "h": "लंबवत अप्रतिच्छेदी शाफ्टों के बीच एक ही चरण में 40 : 1 गति कमी के लिए सबसे उपयुक्त है:",
+  "o": [
+   [
+    "Bevel gears",
+    "बेवल गियर"
+   ],
+   [
+    "Spur gears",
+    "स्पर गियर"
+   ],
+   [
+    "Worm and wheel",
+    "वर्म और व्हील"
+   ],
+   [
+    "Herringbone gears",
+    "हेरिंगबोन गियर"
+   ]
+  ],
+  "a": 2,
+  "xe": "Worm and worm wheel – non-parallel, non-intersecting perpendicular shafts with a large reduction in one stage (UP-Apr'22, UP-Jul'16, SSC'17). A single-start worm with 40 teeth on the wheel gives 40 : 1. Efficiency is low, about 70–85 % (SSC'13).",
+  "xh": "वर्म और वर्म व्हील – असमानांतर, अप्रतिच्छेदी लंबवत शाफ्ट, एक ही चरण में बड़ी कमी। एकल-प्रारंभ वर्म और 40 दाँतों का व्हील = 40 : 1। दक्षता कम, लगभग 70–85 %।",
+  "up": 1
+ },
+ {
+  "t": "Gear types",
+  "e": "The gears commonly used in an automobile rear-axle differential to lower the drive shaft are:",
+  "h": "ऑटोमोबाइल पिछले धुरा डिफरेंशियल में ड्राइव शाफ्ट को नीचा रखने के लिए प्रायः प्रयुक्त गियर हैं:",
+  "o": [
+   [
+    "Mitre gears",
+    "माइटर गियर"
+   ],
+   [
+    "Spur gears",
+    "स्पर गियर"
+   ],
+   [
+    "Hypoid gears",
+    "हाइपॉइड गियर"
+   ],
+   [
+    "Rack and pinion",
+    "रैक और पिनियन"
+   ]
+  ],
+  "a": 2,
+  "xe": "Hypoid gears are offset spiral bevels for non-intersecting shafts – they let the propeller shaft sit lower (UP-Apr'22). The differential itself helps the car turn (SSC'12).",
+  "xh": "हाइपॉइड गियर अप्रतिच्छेदी शाफ्टों के लिए विस्थापित सर्पिल बेवल हैं – प्रोपेलर शाफ्ट को नीचा रखने देते हैं। डिफरेंशियल गाड़ी को मोड़ने में मदद करता है।",
+  "up": 1
+ },
+ {
+  "t": "Involute profile",
+  "e": "The normal at any point on an involute tooth profile is:",
+  "h": "इनवॉल्यूट दाँत प्रोफ़ाइल के किसी भी बिंदु पर अभिलंब होता है:",
+  "o": [
+   [
+    "Tangent to the pitch circle",
+    "पिच वृत्त की स्पर्शरेखा"
+   ],
+   [
+    "Radial to the gear centre",
+    "गियर केंद्र की ओर अरीय"
+   ],
+   [
+    "Tangent to the base circle",
+    "आधार वृत्त की स्पर्शरेखा"
+   ],
+   [
+    "Parallel to the pitch line",
+    "पिच रेखा के समानांतर"
+   ]
+  ],
+  "a": 2,
+  "xe": "The involute is unwound from the base circle, so its normal is always tangent to the base circle (UP-Jul'16, SSC'20). That makes the line of action a fixed straight line and keeps the pressure angle constant (SSC'25).",
+  "xh": "इनवॉल्यूट आधार वृत्त से खुलता है, इसलिए उसका अभिलंब सदैव आधार वृत्त की स्पर्शरेखा होता है। इससे क्रिया रेखा एक स्थिर सरल रेखा रहती है और दाब कोण स्थिर रहता है।",
+  "up": 1
+ },
+ {
+  "t": "Involute vs cycloidal",
+  "e": "A slight error in centre distance does NOT change the velocity ratio in:",
+  "h": "केंद्र दूरी में थोड़ी त्रुटि से वेग अनुपात किसमें नहीं बदलता?",
+  "o": [
+   [
+    "Cycloidal gears",
+    "साइक्लॉइडल गियर"
+   ],
+   [
+    "Worm gears",
+    "वर्म गियर"
+   ],
+   [
+    "Bevel gears",
+    "बेवल गियर"
+   ],
+   [
+    "Involute gears",
+    "इनवॉल्यूट गियर"
+   ]
+  ],
+  "a": 3,
+  "xe": "The velocity ratio of involute gears depends only on the base circles, so a small change in centre distance only changes the pressure angle and backlash. Cycloidal gears need an exact centre distance.",
+  "xh": "इनवॉल्यूट गियर का वेग अनुपात केवल आधार वृत्तों पर निर्भर है, इसलिए केंद्र दूरी में थोड़ा बदलाव केवल दाब कोण व बैकलैश बदलता है। साइक्लॉइडल गियर को सटीक केंद्र दूरी चाहिए।",
+  "adv": 1
+ },
+ {
+  "t": "Cycloidal profile",
+  "e": "Cycloidal tooth profiles are preferred in watches and instruments mainly because they:",
+  "h": "घड़ियों और उपकरणों में साइक्लॉइडल दाँत प्रोफ़ाइल मुख्यतः क्यों पसंद की जाती है?",
+  "o": [
+   [
+    "Allow centre distance error",
+    "केंद्र दूरी त्रुटि सह लेती है"
+   ],
+   [
+    "Are easiest to manufacture",
+    "बनाना सबसे आसान है"
+   ],
+   [
+    "Keep pressure angle constant",
+    "दाब कोण स्थिर रखती है"
+   ],
+   [
+    "Have no interference",
+    "इनमें अंतर्बाधा नहीं होती"
+   ]
+  ],
+  "a": 3,
+  "xe": "Cycloidal teeth (face = epicycloid, flank = hypocycloid, SSC'17, '18) have no interference and allow pinions with very few teeth – ideal for watches. The other three are involute properties.",
+  "xh": "साइक्लॉइडल दाँत (फेस = एपिसाइक्लॉइड, फ्लैंक = हाइपोसाइक्लॉइड) में अंतर्बाधा नहीं होती और बहुत कम दाँतों वाले पिनियन बन सकते हैं – घड़ियों के लिए आदर्श। बाकी तीन इनवॉल्यूट के गुण हैं।"
+ },
+ {
+  "t": "Interference",
+  "e": "Interference between involute gear teeth CANNOT be reduced by:",
+  "h": "इनवॉल्यूट गियर दाँतों के बीच अंतर्बाधा किससे कम नहीं की जा सकती?",
+  "o": [
+   [
+    "Using more teeth on pinion",
+    "पिनियन पर अधिक दाँत लेकर"
+   ],
+   [
+    "Using shorter stub-type teeth",
+    "छोटे स्टब दाँत लेकर"
+   ],
+   [
+    "Decreasing the pressure angle",
+    "दाब कोण घटाकर"
+   ],
+   [
+    "Undercutting the flank",
+    "फ्लैंक को अंडरकट करके"
+   ]
+  ],
+  "a": 2,
+  "xe": "Interference is avoided by more pinion teeth, a larger pressure angle, stub teeth or undercutting (SSC'17, '25). Decreasing the pressure angle makes it worse – the classic trap.",
+  "xh": "अंतर्बाधा से बचाव: पिनियन पर अधिक दाँत, बड़ा दाब कोण, स्टब दाँत या अंडरकटिंग। दाब कोण घटाने से यह और बढ़ती है – क्लासिक जाल।",
+  "adv": 1
+ },
+ {
+  "t": "Law of gearing",
+  "e": "For a constant velocity ratio, the common normal at the point of contact of two teeth must always pass through:",
+  "h": "स्थिर वेग अनुपात के लिए दो दाँतों के संपर्क बिंदु पर उभयनिष्ठ अभिलंब सदैव किससे गुज़रना चाहिए?",
+  "o": [
+   [
+    "The pitch point",
+    "पिच बिंदु"
+   ],
+   [
+    "The base circle centre",
+    "आधार वृत्त केंद्र"
+   ],
+   [
+    "The addendum circle",
+    "एडेंडम वृत्त"
+   ],
+   [
+    "The dedendum circle",
+    "डिडेंडम वृत्त"
+   ]
+  ],
+  "a": 0,
+  "xe": "Law of gearing: the common normal must pass through the fixed pitch point, where the pitch circles touch (SSC'18, '25). Profiles that satisfy it are conjugate.",
+  "xh": "गियरिंग का नियम: उभयनिष्ठ अभिलंब स्थिर पिच बिंदु से गुज़रे, जहाँ पिच वृत्त स्पर्श करते हैं। जो प्रोफ़ाइल इसे पूरा करें वे संयुग्मी हैं।",
+  "up": 1
+ },
+ {
+  "t": "Gear design",
+  "e": "For a pinion and gear of the same material, the Lewis bending equation is applied to the:",
+  "h": "समान पदार्थ के पिनियन और गियर के लिए लुईस बंकन समीकरण किस पर लगाया जाता है?",
+  "o": [
+   [
+    "Gear",
+    "गियर"
+   ],
+   [
+    "Both equally",
+    "दोनों पर बराबर"
+   ],
+   [
+    "Idler",
+    "आइडलर"
+   ],
+   [
+    "Pinion",
+    "पिनियन"
+   ]
+  ],
+  "a": 3,
+  "xe": "Lewis is applied to the weaker member (UP-Jul'16, UP-Dec'15, SSC'12). With the same material, the pinion has the smaller form factor y and is weaker. With different materials, compare σ × y.",
+  "xh": "लुईस कमज़ोर सदस्य पर लगाया जाता है। समान पदार्थ में पिनियन का रूप गुणांक y छोटा होता है, इसलिए वह कमज़ोर है। अलग पदार्थों में σ × y की तुलना करें।",
+  "up": 1
+ },
+ {
+  "t": "Bevel gears",
+  "e": "A bevel gear has a cone distance of 9 cm. The maximum recommended face width is:",
+  "h": "एक बेवल गियर की शंकु दूरी 9 cm है। अनुशंसित अधिकतम फेस चौड़ाई है:",
+  "o": [
+   [
+    "4.5 cm",
+    "4.5 cm"
+   ],
+   [
+    "3 cm",
+    "3 cm"
+   ],
+   [
+    "9 cm",
+    "9 cm"
+   ],
+   [
+    "1.5 cm",
+    "1.5 cm"
+   ]
+  ],
+  "a": 1,
+  "xe": "Face width ≤ ⅓ of the cone distance → 3 cm (UP-Dec'21). 4.5 cm uses ½ – teeth that wide get too small towards the apex.",
+  "xh": "फेस चौड़ाई ≤ शंकु दूरी का ⅓ → 3 cm। 4.5 cm में ½ लिया – इतने चौड़े दाँत शीर्ष की ओर बहुत छोटे हो जाते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Pitch-line velocity",
+  "e": "A gear pair with a pitch-line velocity of 10 m/s is classed as:",
+  "h": "10 m/s पिच-रेखा वेग वाले गियर युग्म को किस वर्ग में रखा जाता है?",
+  "o": [
+   [
+    "Low velocity",
+    "निम्न वेग"
+   ],
+   [
+    "Medium velocity",
+    "मध्यम वेग"
+   ],
+   [
+    "High velocity",
+    "उच्च वेग"
+   ],
+   [
+    "Very high velocity",
+    "अति उच्च वेग"
+   ]
+  ],
+  "a": 1,
+  "xe": "Low < 3 m/s, medium 3–15 m/s, high > 15 m/s (UP-Jul'16). 10 m/s falls in the medium band.",
+  "xh": "निम्न < 3 m/s, मध्यम 3–15 m/s, उच्च > 15 m/s। 10 m/s मध्यम वर्ग में है।",
+  "up": 1
+ },
+ {
+  "t": "Simple train · Numerical",
+  "e": "A 20-tooth driver at 400 rpm drives a 50-tooth idler, which drives a 40-tooth follower. The follower runs at:",
+  "h": "400 rpm पर 20 दाँतों का चालक 50 दाँतों का आइडलर चलाता है, जो 40 दाँतों का अनुगामी चलाता है। अनुगामी चलता है:",
+  "o": [
+   [
+    "200 rpm in same direction",
+    "200 rpm समान दिशा में"
+   ],
+   [
+    "200 rpm in opposite direction",
+    "200 rpm विपरीत दिशा में"
+   ],
+   [
+    "160 rpm in same direction",
+    "160 rpm समान दिशा में"
+   ],
+   [
+    "500 rpm in opposite direction",
+    "500 rpm विपरीत दिशा में"
+   ]
+  ],
+  "a": 0,
+  "xe": "An idler does not change the ratio: N = 400 × 20/40 = 200 rpm. With three gears (odd number) the driver and follower turn the same way. 160 rpm wrongly lets the idler change the ratio.",
+  "xh": "आइडलर अनुपात नहीं बदलता: N = 400 × 20/40 = 200 rpm। तीन गियर (विषम संख्या) में चालक और अनुगामी एक ही दिशा में घूमते हैं। 160 rpm में आइडलर से अनुपात बदल दिया।",
+  "adv": 1
+ },
+ {
+  "t": "Gear trains",
+  "e": "In clocks and lathe back gears, the first and last gears are co-axial. Such a train is a:",
+  "h": "घड़ियों और खराद के बैक गियर में पहला और अंतिम गियर समाक्ष होते हैं। ऐसी ट्रेन है:",
+  "o": [
+   [
+    "Reverted gear train",
+    "रिवर्टेड गियर ट्रेन"
+   ],
+   [
+    "Simple gear train",
+    "सरल गियर ट्रेन"
+   ],
+   [
+    "Epicyclic gear train",
+    "एपिसाइक्लिक गियर ट्रेन"
+   ],
+   [
+    "Compound gear train",
+    "संयुक्त गियर ट्रेन"
+   ]
+  ],
+  "a": 0,
+  "xe": "Reverted train: input and output shafts are co-axial (SSC'17, '25) – clocks, lathe back gear. An epicyclic train has an arm carrying planets (differentials, hoists).",
+  "xh": "रिवर्टेड ट्रेन: इनपुट और आउटपुट शाफ्ट समाक्ष – घड़ी, खराद बैक गियर। एपिसाइक्लिक ट्रेन में आर्म ग्रहीय गियर ले जाता है (डिफरेंशियल, होइस्ट)।"
+ },
+ {
+  "t": "Epicyclic train · Numerical",
+  "e": "A 100-tooth gear is fixed. A 25-tooth gear carried on an arm meshes with it externally. Per revolution of the arm, the 25-tooth gear makes:",
+  "h": "100 दाँतों का गियर स्थिर है। एक आर्म पर लगा 25 दाँतों का गियर उससे बाहर से जुड़ा है। आर्म के एक चक्कर में 25 दाँतों का गियर घूमता है:",
+  "o": [
+   [
+    "5 turns",
+    "5 चक्कर"
+   ],
+   [
+    "4 turns",
+    "4 चक्कर"
+   ],
+   [
+    "3 turns",
+    "3 चक्कर"
+   ],
+   [
+    "6 turns",
+    "6 चक्कर"
+   ]
+  ],
+  "a": 0,
+  "xe": "Planet turns = 1 + Tsun/Tplanet = 1 + 100/25 = 5 (SSC'17). 4 is only the relative rotation (100/25) – the extra 1 comes from the arm's own revolution.",
+  "xh": "ग्रह के चक्कर = 1 + Tसूर्य/Tग्रह = 1 + 4 = 5। 4 केवल सापेक्ष घूर्णन है – अतिरिक्त 1 आर्म के अपने चक्कर से आता है।",
+  "adv": 1
+ },
+ {
+  "t": "Compound train · Numerical",
+  "e": "A 20-tooth driver at 1200 rpm meshes with a 60-tooth gear. A 15-tooth gear on the same shaft drives a 60-tooth output gear. The output speed is:",
+  "h": "1200 rpm पर 20 दाँतों का चालक 60 दाँतों के गियर से जुड़ा है। उसी शाफ्ट पर 15 दाँतों का गियर 60 दाँतों का आउटपुट गियर चलाता है। आउटपुट गति है:",
+  "o": [
+   [
+    "400 rpm",
+    "400 rpm"
+   ],
+   [
+    "100 rpm",
+    "100 rpm"
+   ],
+   [
+    "300 rpm",
+    "300 rpm"
+   ],
+   [
+    "75 rpm",
+    "75 rpm"
+   ]
+  ],
+  "a": 1,
+  "xe": "N_out = 1200 × (20/60) × (15/60) = 1200 × 1/12 = 100 rpm. Train value = 1/12 = 1 ÷ speed ratio (SSC'18, '25). 400 rpm stops after the first pair.",
+  "xh": "N_out = 1200 × (20/60) × (15/60) = 100 rpm। ट्रेन मान = 1/12 = 1 ÷ गति अनुपात। 400 rpm पहले युग्म पर ही रुक गया।",
+  "adv": 1
+ },
+ {
+  "t": "Gearbox",
+  "e": "In a gearbox, the shaft that runs parallel to the main shaft and carries the pinions is the:",
+  "h": "गियरबॉक्स में मुख्य शाफ्ट के समानांतर चलने वाला और पिनियन ले जाने वाला शाफ्ट है:",
+  "o": [
+   [
+    "Propeller shaft",
+    "प्रोपेलर शाफ्ट"
+   ],
+   [
+    "Spindle",
+    "स्पिंडल"
+   ],
+   [
+    "Axle",
+    "धुरा"
+   ],
+   [
+    "Counter shaft",
+    "काउंटर शाफ्ट"
+   ]
+  ],
+  "a": 3,
+  "xe": "The counter (lay) shaft runs parallel to the main shaft and carries the pinions (UP-Dec'21). A propeller shaft carries drive from the gearbox to the rear axle; an axle carries only bending, no torque.",
+  "xh": "काउंटर (ले) शाफ्ट मुख्य शाफ्ट के समानांतर चलता है और पिनियन ले जाता है। प्रोपेलर शाफ्ट गियरबॉक्स से पिछले धुरे तक ड्राइव ले जाता है; धुरा केवल बंकन सहता है, बल-आघूर्ण नहीं।",
+  "up": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – gears are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the TOM & MD notes (gears and gear trains first), then retry. / पहले नोट्स (गियर और गियर ट्रेन) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
