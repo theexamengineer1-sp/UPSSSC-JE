@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOM & Machine Design Smart MCQ Set 5 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">05</div>
+    <h1>TOM &amp; Machine Design<br>Smart MCQ Set 5</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">मशीन सिद्धांत एवं मशीन डिज़ाइन – स्मार्ट MCQ सेट 5 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Watt governor · Numerical",
+  "e": "A Watt governor runs at 60 rpm. Its height is about:",
+  "h": "एक वॉट गवर्नर 60 rpm पर चलता है। इसकी ऊँचाई लगभग है:",
+  "o": [
+   [
+    "14.9 m",
+    "14.9 m"
+   ],
+   [
+    "0.50 m",
+    "0.50 m"
+   ],
+   [
+    "0.25 m",
+    "0.25 m"
+   ],
+   [
+    "4.00 m",
+    "4.00 m"
+   ]
+  ],
+  "a": 2,
+  "xe": "h = 895/N<sup>2</sup> m = 895/3600 ≈ 0.25 m (UP-Jul'16, SSC'10, '18). 14.9 divides by N, not N<sup>2</sup>. This is why Watt governors suit only slow speeds – at high rpm h becomes tiny.",
+  "xh": "h = 895/N<sup>2</sup> m = 895/3600 ≈ 0.25 m। 14.9 में N<sup>2</sup> की जगह N से भाग दिया। इसीलिए वॉट गवर्नर केवल कम गति पर उपयुक्त – अधिक rpm पर h बहुत छोटी हो जाती है।",
+  "up": 1
+ },
+ {
+  "t": "Watt governor",
+  "e": "If the speed of a Watt governor is doubled, its height becomes:",
+  "h": "यदि वॉट गवर्नर की गति दोगुनी कर दी जाए, तो उसकी ऊँचाई हो जाती है:",
+  "o": [
+   [
+    "Half",
+    "आधी"
+   ],
+   [
+    "One-fourth",
+    "एक-चौथाई"
+   ],
+   [
+    "Double",
+    "दोगुनी"
+   ],
+   [
+    "Four times",
+    "चार गुनी"
+   ]
+  ],
+  "a": 1,
+  "xe": "h ∝ 1/N<sup>2</sup> (UP-Jul'16) → N × 2 gives h ÷ 4. Rising speed lowers the height – the balls fly out and the sleeve rises.",
+  "xh": "h ∝ 1/N<sup>2</sup> → N × 2 से h ÷ 4। गति बढ़ने पर ऊँचाई घटती है – गेंदें बाहर जाती हैं और स्लीव ऊपर उठती है।",
+  "up": 1
+ },
+ {
+  "t": "Porter governor · Numerical",
+  "e": "A Porter governor has balls of 2 kg each and a central load of 10 kg, with equal arms. At a height of 1 m, the square of its speed (N<sup>2</sup>) is about:",
+  "h": "एक पोर्टर गवर्नर में प्रत्येक गेंद 2 kg और केंद्रीय भार 10 kg है, भुजाएँ बराबर। 1 m ऊँचाई पर उसकी गति का वर्ग (N<sup>2</sup>) लगभग है:",
+  "o": [
+   [
+    "895",
+    "895"
+   ],
+   [
+    "5370",
+    "5370"
+   ],
+   [
+    "2685",
+    "2685"
+   ],
+   [
+    "10740",
+    "10740"
+   ]
+  ],
+  "a": 1,
+  "xe": "h = (895/N<sup>2</sup>) × (m + M)/m → N<sup>2</sup> = 895 × (2 + 10)/2 / 1 = 5370 (UP-Apr'22). 895 is the plain Watt value – it ignores the central load.",
+  "xh": "h = (895/N<sup>2</sup>) × (m + M)/m → N<sup>2</sup> = 895 × 12/2 = 5370। 895 केवल वॉट मान है – केंद्रीय भार छोड़ दिया।",
+  "up": 1
+ },
+ {
+  "t": "Porter vs Watt",
+  "e": "A Porter governor has 5 kg balls and a 20 kg sleeve load, with equal arms. At the same speed, its height ÷ that of a Watt governor is:",
+  "h": "एक पोर्टर गवर्नर में 5 kg की गेंदें और 20 kg स्लीव भार है, भुजाएँ बराबर। समान गति पर उसकी ऊँचाई ÷ वॉट गवर्नर की ऊँचाई है:",
+  "o": [
+   [
+    "4",
+    "4"
+   ],
+   [
+    "1/5",
+    "1/5"
+   ],
+   [
+    "25",
+    "25"
+   ],
+   [
+    "5",
+    "5"
+   ]
+  ],
+  "a": 3,
+  "xe": "h_Porter/h_Watt = (m + M)/m = (5 + 20)/5 = 5 (SSC'18). 4 is M/m – it forgets the ball's own weight. The heavy sleeve load is the main controlling force (SSC'18, '22, '24).",
+  "xh": "h_पोर्टर/h_वॉट = (m + M)/m = 25/5 = 5। 4, M/m है – गेंद का अपना भार भूल गए। भारी स्लीव भार ही मुख्य नियंत्रक बल है।",
+  "adv": 1
+ },
+ {
+  "t": "Governor action",
+  "e": "As the speed of a centrifugal governor rises, the radius of rotation of the balls and the governor height change as:",
+  "h": "अपकेंद्री गवर्नर की गति बढ़ने पर गेंदों की घूर्णन त्रिज्या और गवर्नर की ऊँचाई कैसे बदलती हैं?",
+  "o": [
+   [
+    "Radius down and height up",
+    "त्रिज्या घटती है और ऊँचाई बढ़ती है"
+   ],
+   [
+    "Both radius and height up",
+    "त्रिज्या और ऊँचाई दोनों बढ़ती हैं"
+   ],
+   [
+    "Radius up and height down",
+    "त्रिज्या बढ़ती है और ऊँचाई घटती है"
+   ],
+   [
+    "Both radius and height down",
+    "त्रिज्या और ऊँचाई दोनों घटती हैं"
+   ]
+  ],
+  "a": 2,
+  "xe": "Higher speed → larger centrifugal force → balls fly out: radius increases, height decreases and the sleeve rises to cut the fuel (UP-Dec'15, SSC'14, '15).",
+  "xh": "अधिक गति → अधिक अपकेंद्री बल → गेंदें बाहर: त्रिज्या बढ़ती है, ऊँचाई घटती है और स्लीव ईंधन घटाने के लिए ऊपर उठती है।",
+  "up": 1
+ },
+ {
+  "t": "Governor types",
+  "e": "The Hartnell governor is a:",
+  "h": "हार्टनेल गवर्नर है:",
+  "o": [
+   [
+    "Pure inertia type governor",
+    "शुद्ध जड़त्व प्रकार गवर्नर"
+   ],
+   [
+    "Simple pendulum type",
+    "सरल पेंडुलम प्रकार"
+   ],
+   [
+    "Dead-weight loaded type",
+    "मृत-भार भारित प्रकार"
+   ],
+   [
+    "Spring-loaded centrifugal",
+    "स्प्रिंग-भारित अपकेंद्री"
+   ]
+  ],
+  "a": 3,
+  "xe": "Hartnell = spring-controlled centrifugal governor (UP-Dec'15, SSC'09, '18). Watt is the pendulum type; Porter and Proell are dead-weight (gravity-loaded) types.",
+  "xh": "हार्टनेल = स्प्रिंग-नियंत्रित अपकेंद्री गवर्नर। वॉट पेंडुलम प्रकार; पोर्टर और प्रोएल मृत-भार (गुरुत्व-भारित) प्रकार।",
+  "up": 1
+ },
+ {
+  "t": "Hartnell governor",
+  "e": "Fitting a stiffer spring in a Hartnell governor makes it:",
+  "h": "हार्टनेल गवर्नर में अधिक कठोर स्प्रिंग लगाने पर वह हो जाता है:",
+  "o": [
+   [
+    "Less sensitive",
+    "कम संवेदनशील"
+   ],
+   [
+    "More sensitive",
+    "अधिक संवेदनशील"
+   ],
+   [
+    "Isochronous",
+    "समकालिक"
+   ],
+   [
+    "Unstable",
+    "अस्थिर"
+   ]
+  ],
+  "a": 0,
+  "xe": "A stiffer spring needs a larger speed change for the same sleeve lift → less sensitive (UP-Jul'16, SSC'17, '24). Sensitivity and stability pull in opposite directions (SSC'18).",
+  "xh": "कठोर स्प्रिंग को समान स्लीव उठान के लिए अधिक गति परिवर्तन चाहिए → कम संवेदनशील। संवेदनशीलता और स्थिरता परस्पर विरोधी हैं।",
+  "up": 1
+ },
+ {
+  "t": "Sensitiveness · Numerical",
+  "e": "A governor works between 300 rpm and 320 rpm. Its sensitiveness is about:",
+  "h": "एक गवर्नर 300 rpm और 320 rpm के बीच काम करता है। इसकी संवेदनशीलता लगभग है:",
+  "o": [
+   [
+    "0.063",
+    "0.063"
+   ],
+   [
+    "15.5",
+    "15.5"
+   ],
+   [
+    "0.065",
+    "0.065"
+   ],
+   [
+    "0.031",
+    "0.031"
+   ]
+  ],
+  "a": 2,
+  "xe": "Sensitiveness = (N₂ − N₁)/N_mean = 20/310 ≈ 0.065 (UP-Dec'15, SSC'18, '22). 0.063 divides by the maximum speed instead of the mean. A smaller value means a more sensitive governor.",
+  "xh": "संवेदनशीलता = (N₂ − N₁)/N_औसत = 20/310 ≈ 0.065। 0.063 में औसत की जगह अधिकतम गति से भाग दिया। कम मान = अधिक संवेदनशील।",
+  "adv": 1
+ },
+ {
+  "t": "Stability",
+  "e": "A governor is unstable if, as its equilibrium speed increases, the radius of rotation of the balls:",
+  "h": "एक गवर्नर अस्थिर होता है यदि संतुलन गति बढ़ने पर गेंदों की घूर्णन त्रिज्या:",
+  "o": [
+   [
+    "Increases",
+    "बढ़ती है"
+   ],
+   [
+    "Stays constant",
+    "स्थिर रहती है"
+   ],
+   [
+    "Becomes zero",
+    "शून्य हो जाती है"
+   ],
+   [
+    "Decreases",
+    "घटती है"
+   ]
+  ],
+  "a": 3,
+  "xe": "Stable: radius increases with speed. Unstable: radius decreases as speed increases (UP-Jul'16). If radius stays the same at one speed for all radii, it is isochronous.",
+  "xh": "स्थिर: गति के साथ त्रिज्या बढ़ती है। अस्थिर: गति बढ़ने पर त्रिज्या घटती है। यदि सभी त्रिज्याओं पर एक ही गति हो, तो समकालिक।",
+  "up": 1
+ },
+ {
+  "t": "Isochronism",
+  "e": "An isochronous governor is:",
+  "h": "समकालिक गवर्नर होता है:",
+  "o": [
+   [
+    "Perfectly stable",
+    "पूर्णतः स्थिर"
+   ],
+   [
+    "Insensitive to speed",
+    "गति के प्रति असंवेदनशील"
+   ],
+   [
+    "A pendulum type only",
+    "केवल पेंडुलम प्रकार"
+   ],
+   [
+    "Infinitely sensitive",
+    "अनंत संवेदनशील"
+   ]
+  ],
+  "a": 3,
+  "xe": "Isochronous = the same equilibrium speed at all radii, so the range of speed is zero → infinite sensitivity (SSC'18, '25). In practice it hunts – the speed keeps oscillating – so it is not stable.",
+  "xh": "समकालिक = सभी त्रिज्याओं पर एक ही संतुलन गति, इसलिए गति परिसर शून्य → अनंत संवेदनशीलता। व्यवहार में यह हंटिंग करता है – गति दोलन करती रहती है – इसलिए स्थिर नहीं।",
+  "adv": 1
+ },
+ {
+  "t": "Spring governor",
+  "e": "For a spring-controlled governor with controlling force Fc = ar ± b, it is stable when:",
+  "h": "नियंत्रक बल Fc = ar ± b वाला स्प्रिंग-नियंत्रित गवर्नर कब स्थिर होता है?",
+  "o": [
+   [
+    "Fc = ar − b",
+    "Fc = ar − b"
+   ],
+   [
+    "Fc = ar + b",
+    "Fc = ar + b"
+   ],
+   [
+    "Fc = ar",
+    "Fc = ar"
+   ],
+   [
+    "Fc = b − ar",
+    "Fc = b − ar"
+   ]
+  ],
+  "a": 0,
+  "xe": "Fc = ar − b → stable; Fc = ar + b → unstable (SSC'18); Fc = ar (line through the origin) → isochronous.",
+  "xh": "Fc = ar − b → स्थिर; Fc = ar + b → अस्थिर; Fc = ar (मूलबिंदु से गुज़रती रेखा) → समकालिक।",
+  "adv": 1
+ },
+ {
+  "t": "Governor types",
+  "e": "The governor traditionally used in gramophones is the:",
+  "h": "ग्रामोफोन में परंपरागत रूप से प्रयुक्त गवर्नर है:",
+  "o": [
+   [
+    "Hartnell",
+    "हार्टनेल"
+   ],
+   [
+    "Pickering",
+    "पिकरिंग"
+   ],
+   [
+    "Porter",
+    "पोर्टर"
+   ],
+   [
+    "Wilson-Hartnell",
+    "विल्सन-हार्टनेल"
+   ]
+  ],
+  "a": 1,
+  "xe": "The Pickering governor uses balls on leaf springs and suits small, light drives such as gramophones (SSC'25). Porter and Proell are dead-weight types for engines.",
+  "xh": "पिकरिंग गवर्नर पत्ती स्प्रिंग पर लगी गेंदों से काम करता है और ग्रामोफोन जैसे छोटे हल्के ड्राइव के लिए उपयुक्त है। पोर्टर और प्रोएल इंजनों के मृत-भार प्रकार हैं।"
+ },
+ {
+  "t": "Cams",
+  "e": "A cam is normally driven at:",
+  "h": "कैम सामान्यतः किस गति से चलाया जाता है?",
+  "o": [
+   [
+    "Uniform angular velocity",
+    "एकसमान कोणीय वेग"
+   ],
+   [
+    "Uniform angular acceleration",
+    "एकसमान कोणीय त्वरण"
+   ],
+   [
+    "Simple harmonic speed",
+    "सरल आवर्ती गति"
+   ],
+   [
+    "Variable angular speed",
+    "परिवर्ती कोणीय गति"
+   ]
+  ],
+  "a": 0,
+  "xe": "The cam normally rotates at a uniform (constant) angular velocity (UP-Dec'15); the cam profile then decides how the follower moves. That is why time ∝ cam angle in displacement diagrams.",
+  "xh": "कैम सामान्यतः एकसमान (स्थिर) कोणीय वेग से घूमता है; फिर कैम प्रोफ़ाइल तय करती है कि फॉलोअर कैसे चले। इसीलिए विस्थापन आरेख में समय ∝ कैम कोण।",
+  "up": 1
+ },
+ {
+  "t": "Cam terminology",
+  "e": "The pitch point of a cam is the point on the pitch curve having the:",
+  "h": "कैम का पिच बिंदु पिच वक्र पर वह बिंदु है जहाँ:",
+  "o": [
+   [
+    "Minimum pressure angle",
+    "दाब कोण न्यूनतम हो"
+   ],
+   [
+    "Zero follower velocity",
+    "फॉलोअर वेग शून्य हो"
+   ],
+   [
+    "Maximum pressure angle",
+    "दाब कोण अधिकतम हो"
+   ],
+   [
+    "Maximum follower lift",
+    "फॉलोअर उठान अधिकतम हो"
+   ]
+  ],
+  "a": 2,
+  "xe": "Cam pitch point = point of maximum pressure angle on the pitch curve (UP-Dec'15). Trap: in gears, the pitch point is where the pitch circles touch.",
+  "xh": "कैम पिच बिंदु = पिच वक्र पर अधिकतम दाब कोण का बिंदु। जाल: गियर में पिच बिंदु वह है जहाँ पिच वृत्त स्पर्श करते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Follower motion",
+  "e": "When a follower moves with simple harmonic motion, the cosine curve represents its:",
+  "h": "जब फॉलोअर सरल आवर्त गति करता है, तो कोज्या वक्र उसका कौन-सा आरेख दर्शाता है?",
+  "o": [
+   [
+    "Displacement diagram",
+    "विस्थापन आरेख"
+   ],
+   [
+    "Velocity diagram",
+    "वेग आरेख"
+   ],
+   [
+    "Jerk diagram",
+    "झटका आरेख"
+   ],
+   [
+    "Acceleration diagram",
+    "त्वरण आरेख"
+   ]
+  ],
+  "a": 3,
+  "xe": "For SHM, s = (h/2)(1 − cos θ'), v ∝ sin, a ∝ cos – the acceleration diagram is a cosine curve, finite but non-zero at the ends (UP-Dec'15).",
+  "xh": "सरल आवर्त गति में s = (h/2)(1 − cos θ'), v ∝ sin, a ∝ cos – त्वरण आरेख कोज्या वक्र है, सिरों पर सीमित पर शून्य नहीं।",
+  "up": 1
+ },
+ {
+  "t": "Follower motion",
+  "e": "The follower motion preferred for high-speed engine cams is:",
+  "h": "उच्च गति इंजन कैम के लिए पसंदीदा फॉलोअर गति है:",
+  "o": [
+   [
+    "Uniform velocity",
+    "एकसमान वेग"
+   ],
+   [
+    "Simple harmonic",
+    "सरल आवर्त"
+   ],
+   [
+    "Cycloidal",
+    "साइक्लॉइडल"
+   ],
+   [
+    "Uniform acceleration",
+    "एकसमान त्वरण"
+   ]
+  ],
+  "a": 2,
+  "xe": "Cycloidal motion has zero acceleration at the start and end of the rise – no jerk and least vibration (UP-Jul'16, SSC'15). SHM and uniform acceleration have finite jumps at the ends.",
+  "xh": "साइक्लॉइडल गति में उठान के आरंभ और अंत में त्वरण शून्य – कोई झटका नहीं, न्यूनतम कंपन। सरल आवर्त और एकसमान त्वरण में सिरों पर सीमित उछाल होता है।",
+  "up": 1
+ },
+ {
+  "t": "Follower motion",
+  "e": "A follower moving with uniform velocity is suitable only for low speeds because:",
+  "h": "एकसमान वेग से चलने वाला फॉलोअर केवल कम गति के लिए उपयुक्त क्यों है?",
+  "o": [
+   [
+    "Acceleration is infinite at ends",
+    "सिरों पर त्वरण अनंत होता है"
+   ],
+   [
+    "Velocity is zero throughout",
+    "पूरे में वेग शून्य होता है"
+   ],
+   [
+    "The lift is limited to a few mm",
+    "उठान कुछ mm तक सीमित है"
+   ],
+   [
+    "It needs a very large base circle",
+    "इसे बहुत बड़ा आधार वृत्त चाहिए"
+   ]
+  ],
+  "a": 0,
+  "xe": "The velocity jumps suddenly from zero at the start and end, so acceleration is theoretically infinite there – shock loading. In practice the ends are rounded off with a modified profile.",
+  "xh": "आरंभ और अंत में वेग अचानक शून्य से उछलता है, इसलिए वहाँ त्वरण सैद्धांतिक रूप से अनंत – आघात भार। व्यवहार में सिरों को संशोधित प्रोफ़ाइल से गोल किया जाता है।",
+  "adv": 1
+ },
+ {
+  "t": "Cam terminology",
+  "e": "The throw (lift) of a cam is the maximum distance of the follower from the:",
+  "h": "कैम का थ्रो (उठान) फॉलोअर की किससे अधिकतम दूरी है?",
+  "o": [
+   [
+    "Pitch circle",
+    "पिच वृत्त"
+   ],
+   [
+    "Base circle",
+    "आधार वृत्त"
+   ],
+   [
+    "Prime circle",
+    "प्राइम वृत्त"
+   ],
+   [
+    "Cam axis",
+    "कैम अक्ष"
+   ]
+  ],
+  "a": 1,
+  "xe": "Lift/stroke/throw = maximum displacement of the follower measured from the base circle (UP-Jul'16, SSC'17). The base circle, the smallest circle on the profile, also decides cam size (SSC'09, '18).",
+  "xh": "उठान/स्ट्रोक/थ्रो = आधार वृत्त से मापा गया फॉलोअर का अधिकतम विस्थापन। आधार वृत्त, प्रोफ़ाइल का सबसे छोटा वृत्त, कैम का आकार भी तय करता है।",
+  "up": 1
+ },
+ {
+  "t": "Followers",
+  "e": "The follower that suffers the highest wear is the:",
+  "h": "सबसे अधिक घिसाव वाला फॉलोअर है:",
+  "o": [
+   [
+    "Roller",
+    "रोलर"
+   ],
+   [
+    "Knife-edge",
+    "छुरी-धार"
+   ],
+   [
+    "Flat-faced",
+    "सपाट-मुख"
+   ],
+   [
+    "Spherical",
+    "गोलीय"
+   ]
+  ],
+  "a": 1,
+  "xe": "A knife-edge follower touches at a sharp point with pure sliding – very high contact stress and wear (SSC'18). A roller converts sliding into rolling and wears least.",
+  "xh": "छुरी-धार फॉलोअर तीखे बिंदु पर शुद्ध फिसलन से छूता है – बहुत अधिक संपर्क प्रतिबल और घिसाव। रोलर फिसलन को लोटन में बदलता है और सबसे कम घिसता है।"
+ },
+ {
+  "t": "Jump",
+  "e": "Jump of a cam follower, where it loses contact with the cam, is caused mainly by:",
+  "h": "कैम फॉलोअर का जंप, जब वह कैम से संपर्क खो देता है, मुख्यतः किसके कारण होता है?",
+  "o": [
+   [
+    "Too stiff a return spring",
+    "बहुत कठोर वापसी स्प्रिंग"
+   ],
+   [
+    "Inertia at high speed",
+    "उच्च गति पर जड़त्व"
+   ],
+   [
+    "Low cam speed",
+    "कम कैम गति"
+   ],
+   [
+    "Large base circle",
+    "बड़ा आधार वृत्त"
+   ]
+  ],
+  "a": 1,
+  "xe": "At high speed the follower's inertia force during retardation exceeds the spring force and it leaves the cam surface (SSC'18). A stiffer return spring is actually the cure, not the cause.",
+  "xh": "उच्च गति पर मंदन के समय फॉलोअर का जड़त्व बल स्प्रिंग बल से अधिक हो जाता है और वह कैम सतह छोड़ देता है। कठोर वापसी स्प्रिंग तो उपाय है, कारण नहीं।",
+  "adv": 1
+ },
+ {
+  "t": "Followers",
+  "e": "An offset is given to a radial cam follower mainly to:",
+  "h": "अरीय कैम फॉलोअर को ऑफसेट मुख्यतः किसलिए दिया जाता है?",
+  "o": [
+   [
+    "Reduce side thrust",
+    "पार्श्व थ्रस्ट घटाने"
+   ],
+   [
+    "Increase the lift",
+    "उठान बढ़ाने"
+   ],
+   [
+    "Reduce cam size",
+    "कैम का आकार घटाने"
+   ],
+   [
+    "Avoid undercutting",
+    "अंडरकटिंग से बचने"
+   ]
+  ],
+  "a": 0,
+  "xe": "Offsetting the follower axis reduces the pressure angle during the rise and so the side thrust on the guide (SSC'18). The lift is fixed by the profile, not by the offset.",
+  "xh": "फॉलोअर अक्ष को ऑफसेट करने से उठान के समय दाब कोण और इसलिए गाइड पर पार्श्व थ्रस्ट घटता है। उठान प्रोफ़ाइल से तय होता है, ऑफसेट से नहीं।"
+ },
+ {
+  "t": "Balancing",
+  "e": "In a locomotive, the reciprocating masses are:",
+  "h": "लोकोमोटिव में प्रत्यागामी द्रव्यमान होते हैं:",
+  "o": [
+   [
+    "Only partially balanced",
+    "केवल आंशिक रूप से संतुलित"
+   ],
+   [
+    "Fully balanced",
+    "पूर्णतः संतुलित"
+   ],
+   [
+    "Never balanced",
+    "कभी संतुलित नहीं"
+   ],
+   [
+    "Balanced by the flywheel only",
+    "केवल फ्लाईव्हील से संतुलित"
+   ]
+  ],
+  "a": 0,
+  "xe": "Rotating masses can be balanced completely; reciprocating masses only partially (SSC'17), because balancing the horizontal force fully would create an equal vertical unbalance. Counter-masses, multi-cylinder layout and firing order all help (UP-Dec'15).",
+  "xh": "घूर्णी द्रव्यमान पूर्णतः संतुलित हो सकते हैं; प्रत्यागामी केवल आंशिक रूप से, क्योंकि क्षैतिज बल पूरा संतुलित करने से उतना ही ऊर्ध्वाधर असंतुलन बन जाता है। प्रति-द्रव्यमान, बहु-सिलिंडर व्यवस्था और फायरिंग क्रम सब मदद करते हैं।",
+  "up": 1
+ },
+ {
+  "t": "Balancing",
+  "e": "Partial balancing of reciprocating masses in a locomotive results in:",
+  "h": "लोकोमोटिव में प्रत्यागामी द्रव्यमानों के आंशिक संतुलन का परिणाम है:",
+  "o": [
+   [
+    "Full balance at all speeds",
+    "सभी गतियों पर पूर्ण संतुलन"
+   ],
+   [
+    "Zero tractive effort variation",
+    "कर्षण प्रयास में शून्य परिवर्तन"
+   ],
+   [
+    "Gyroscopic couple only",
+    "केवल घूर्णाक्षी युग्म"
+   ],
+   [
+    "Hammer blow and swaying couple",
+    "हैमर ब्लो और स्वेइंग युग्म"
+   ]
+  ],
+  "a": 3,
+  "xe": "The unbalanced parts cause hammer blow on the rails, variation of tractive effort and a swaying couple (SSC'17). The swaying couple comes from the unbalanced primary force (SSC'17).",
+  "xh": "असंतुलित भाग पटरियों पर हैमर ब्लो, कर्षण प्रयास में परिवर्तन और स्वेइंग युग्म उत्पन्न करते हैं। स्वेइंग युग्म असंतुलित प्राथमिक बल से आता है।"
+ },
+ {
+  "t": "Vibration",
+  "e": "If the length of a simple pendulum is made 4 times, its time period becomes:",
+  "h": "यदि सरल लोलक की लंबाई 4 गुनी कर दी जाए, तो उसका आवर्त काल हो जाता है:",
+  "o": [
+   [
+    "4 times",
+    "4 गुना"
+   ],
+   [
+    "16 times",
+    "16 गुना"
+   ],
+   [
+    "2 times",
+    "2 गुना"
+   ],
+   [
+    "Half",
+    "आधा"
+   ]
+  ],
+  "a": 2,
+  "xe": "T = 2π√(L/g) – it depends on length only (UP-Jul'16), not on the bob's mass. L × 4 → T × 2. For a compound pendulum the equivalent length is (kG<sup>2</sup> + h<sup>2</sup>)/h (UP-Jul'16).",
+  "xh": "T = 2π√(L/g) – केवल लंबाई पर निर्भर, बॉब के द्रव्यमान पर नहीं। L × 4 → T × 2। संयुक्त लोलक की तुल्य लंबाई (kG<sup>2</sup> + h<sup>2</sup>)/h।",
+  "up": 1
+ },
+ {
+  "t": "Vibration · Numerical",
+  "e": "The static deflection of a spring-mass system is 1 mm. Its natural frequency is about:",
+  "h": "एक स्प्रिंग-द्रव्यमान निकाय का स्थैतिक विक्षेप 1 mm है। इसकी प्राकृतिक आवृत्ति लगभग है:",
+  "o": [
+   [
+    "15.8 Hz",
+    "15.8 Hz"
+   ],
+   [
+    "0.50 Hz",
+    "0.50 Hz"
+   ],
+   [
+    "1.58 Hz",
+    "1.58 Hz"
+   ],
+   [
+    "158 Hz",
+    "158 Hz"
+   ]
+  ],
+  "a": 0,
+  "xe": "fn = 0.4985/√δ with δ in metres = 0.4985/√0.001 ≈ 15.8 Hz. 0.50 Hz puts δ = 1 (treats mm as m). Critical (whirling) speed equals the natural frequency of transverse vibration (SSC'17).",
+  "xh": "fn = 0.4985/√δ, δ मीटर में = 0.4985/√0.001 ≈ 15.8 Hz। 0.50 Hz में δ = 1 रख दिया (mm को m मान लिया)। क्रांतिक (भ्रमण) गति = अनुप्रस्थ कंपन की प्राकृतिक आवृत्ति।",
+  "adv": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – governors and cams are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the TOM & MD notes (governors and cams first), then retry. / पहले नोट्स (गवर्नर और कैम) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
