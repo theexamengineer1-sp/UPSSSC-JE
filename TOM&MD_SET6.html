@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOM & Machine Design Smart MCQ Set 6 | UPSSSC JE Mains 2026 | THE EXAM ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a5c; --ink:#14213d; --muted:#5b6478; --bg:#f3f5f9; --card:#ffffff;
+  --line:#dde2ec; --orange:#e8740c; --orange-soft:#fff3e6;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b42318; --bad-soft:#fdecea;
+  --sel:#1d4ed8; --sel-soft:#e8efff; --hi:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#0a1730; --ink:#e7ecf5; --muted:#9aa5bb; --bg:#0d1424; --card:#152038;
+    --line:#26324d; --orange:#f39233; --orange-soft:#2a1f12;
+    --ok:#4ade80; --ok-soft:#10301d; --bad:#f87171; --bad-soft:#3a1616;
+    --sel:#7aa2ff; --sel-soft:#1a2a50; --hi:#fff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif;color:var(--muted)}
+header{background:var(--navy);color:var(--hi);padding:28px 18px 34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.75rem;letter-spacing:.08em}
+h1{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:22px 0 6px}
+.sub{opacity:.85;margin:0}
+.set-no{font-family:Poppins,sans-serif;font-weight:800;font-size:4.5rem;color:var(--orange);float:right;line-height:1;margin-top:-6px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.rules b{display:block;font-size:1.15rem;font-family:Poppins,sans-serif}
+@media(max-width:560px){.rules{grid-template-columns:repeat(2,1fr)}.set-no{font-size:3.2rem}}
+main{padding:20px 0 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
+.qno{font-family:Poppins,sans-serif;font-weight:700;color:var(--orange);font-size:.95rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.up{border-color:var(--ok);color:var(--ok)}
+.tag.adv{border-color:var(--orange);color:var(--orange)}
+.stem{font-weight:600;margin:0}
+.stem-hi{margin:4px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;color:var(--ink);font:inherit}
+.opt:hover{border-color:var(--sel)}
+.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opt .l{font-family:Poppins,sans-serif;font-weight:700;min-width:22px}
+.opt .t span{display:block}
+.opt.selected{border-color:var(--sel);background:var(--sel-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.clear{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.exp{display:none;margin-top:12px;background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.exp p{margin:4px 0}
+.done .exp{display:block}
+.status{font-weight:700;font-size:.8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:600 .95rem Poppins,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#result{display:none;background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin-top:18px}
+#result h2{font-family:Poppins,sans-serif;margin:0 0 4px}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.2rem;color:var(--ink)}
+.tip{font-size:.9rem;margin:8px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 100px}
+footer a{color:var(--orange);font-weight:600}
+.hide{display:none}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo">TE</div><div>THE EXAM ENGINEER<small>LEARN | PREPARE | ACHIEVE</small></div></div>
+    <div class="set-no">06</div>
+    <h1>TOM &amp; Machine Design<br>Smart MCQ Set 6</h1>
+    <p class="sub">UPSSSC JE Mains 2026 (Mechanical)</p>
+    <p class="sub hi" style="color:#c9d3e6">मशीन सिद्धांत एवं मशीन डिज़ाइन – स्मार्ट MCQ सेट 6 (हिंदी + English)</p>
+    <div class="rules">
+      <div><b>25</b>Questions</div>
+      <div><b>30 min</b>Time</div>
+      <div><b>+1</b>Correct</div>
+      <div><b>−0.25</b>Wrong</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="result">
+    <h2>Your score <span class="hi" style="font-size:.9rem">/ आपका स्कोर</span></h2>
+    <div class="score" id="sc"></div>
+    <div class="stats">
+      <div><b id="sCor"></b>Correct</div>
+      <div><b id="sWr"></b>Wrong</div>
+      <div><b id="sSk"></b>Skipped</div>
+      <div><b id="sAcc"></b>Accuracy</div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="actions">
+      <button class="btn ghost" id="onlyWrong">Show only wrong & skipped</button>
+      <button class="btn" id="retry">Retry set</button>
+    </div>
+  </div>
+  <div id="qs"></div>
+</main>
+
+<footer>
+  More free notes, MCQ sets & PYQ banks: <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a><br>
+  SSC JE AIR 14 · RRB JE 2025 (DMS) · Doubts & corrections: theexamengineer1@gmail.com<br>
+  © THE EXAM ENGINEER. All rights reserved.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="timer" id="timer">30:00</div><div style="font-size:.78rem;color:var(--muted)" id="cnt">0 / 25 answered</div></div>
+  <button class="btn" id="submit">Submit test</button>
+</div></div>
+
+<script>
+const Q=[
+ {
+  "t": "Factor of safety",
+  "e": "For a ductile material under static load, the factor of safety is based on the:",
+  "h": "स्थैतिक भार में तन्य पदार्थ के लिए सुरक्षा गुणांक किस पर आधारित होता है?",
+  "o": [
+   [
+    "Ultimate stress",
+    "चरम प्रतिबल"
+   ],
+   [
+    "Endurance limit",
+    "सहनशीलता सीमा"
+   ],
+   [
+    "Yield stress",
+    "पराभव प्रतिबल"
+   ],
+   [
+    "Proof resilience",
+    "प्रूफ प्रत्यास्थता"
+   ]
+  ],
+  "a": 2,
+  "xe": "Ductile: FOS = yield ÷ working stress; brittle: ultimate ÷ working; fatigue loading: endurance limit ÷ working. A ductile part is said to fail once it yields.",
+  "xh": "तन्य: FOS = पराभव ÷ कार्यकारी प्रतिबल; भंगुर: चरम ÷ कार्यकारी; श्रांति भार: सहनशीलता सीमा ÷ कार्यकारी। तन्य भाग पराभव होते ही विफल माना जाता है।",
+  "up": 1
+ },
+ {
+  "t": "Stress concentration",
+  "e": "A small circular hole in a wide plate under uniaxial tension gives a theoretical stress concentration factor of about:",
+  "h": "एकअक्षीय तनन में चौड़ी प्लेट में छोटे वृत्ताकार छिद्र का सैद्धांतिक प्रतिबल सांद्रण गुणांक लगभग है:",
+  "o": [
+   [
+    "2",
+    "2"
+   ],
+   [
+    "1.5",
+    "1.5"
+   ],
+   [
+    "4",
+    "4"
+   ],
+   [
+    "3",
+    "3"
+   ]
+  ],
+  "a": 3,
+  "xe": "Kt = σmax/σnom ≈ 3 for a small circular hole in a wide plate. An elliptical hole with its major axis across the load gives more than 3.",
+  "xh": "चौड़ी प्लेट में छोटे वृत्ताकार छिद्र के लिए Kt = σmax/σnom ≈ 3। भार के आर-पार दीर्घ अक्ष वाले दीर्घवृत्तीय छिद्र से 3 से अधिक।",
+  "up": 1
+ },
+ {
+  "t": "Stress concentration",
+  "e": "Under static loading, stress concentration is more serious in:",
+  "h": "स्थैतिक भार में प्रतिबल सांद्रण किसमें अधिक गंभीर होता है?",
+  "o": [
+   [
+    "Brittle materials",
+    "भंगुर पदार्थ"
+   ],
+   [
+    "Ductile materials",
+    "तन्य पदार्थ"
+   ],
+   [
+    "Both equally",
+    "दोनों में बराबर"
+   ],
+   [
+    "Neither of these",
+    "इनमें से कोई नहीं"
+   ]
+  ],
+  "a": 0,
+  "xe": "Ductile materials yield locally at the notch and redistribute the stress; brittle materials cannot, so the peak stress starts a crack. Under fatigue loading it matters for both.",
+  "xh": "तन्य पदार्थ खाँचे पर स्थानीय पराभव से प्रतिबल पुनर्वितरित कर लेते हैं; भंगुर नहीं कर पाते, इसलिए शिखर प्रतिबल दरार शुरू कर देता है। श्रांति भार में यह दोनों के लिए महत्वपूर्ण है।"
+ },
+ {
+  "t": "Notch sensitivity · Numerical",
+  "e": "A notched part has a theoretical stress concentration factor of 2.0 and a fatigue stress concentration factor of 1.8. Its notch sensitivity is:",
+  "h": "खाँचेदार भाग का सैद्धांतिक प्रतिबल सांद्रण गुणांक 2.0 और श्रांति प्रतिबल सांद्रण गुणांक 1.8 है। इसकी खाँच संवेदनशीलता है:",
+  "o": [
+   [
+    "0.90",
+    "0.90"
+   ],
+   [
+    "1.25",
+    "1.25"
+   ],
+   [
+    "0.80",
+    "0.80"
+   ],
+   [
+    "0.20",
+    "0.20"
+   ]
+  ],
+  "a": 2,
+  "xe": "q = (Kf − 1)/(Kt − 1) = 0.8/1.0 = 0.8. 0.90 is Kf/Kt – the trap. q always lies between 0 (no effect) and 1 (fully sensitive).",
+  "xh": "q = (Kf − 1)/(Kt − 1) = 0.8/1.0 = 0.8। 0.90, Kf/Kt है – जाल। q सदैव 0 (कोई प्रभाव नहीं) और 1 (पूर्ण संवेदनशील) के बीच।",
+  "adv": 1
+ },
+ {
+  "t": "Fatigue",
+  "e": "A steel has an ultimate tensile strength of 600 MPa. Its endurance limit for a polished specimen is roughly:",
+  "h": "एक इस्पात की चरम तनन सामर्थ्य 600 MPa है। चिकने नमूने के लिए उसकी सहनशीलता सीमा लगभग है:",
+  "o": [
+   [
+    "600 MPa",
+    "600 MPa"
+   ],
+   [
+    "150 MPa",
+    "150 MPa"
+   ],
+   [
+    "300 MPa",
+    "300 MPa"
+   ],
+   [
+    "450 MPa",
+    "450 MPa"
+   ]
+  ],
+  "a": 2,
+  "xe": "For steels, endurance limit ≈ 0.5 σu = 300 MPa. A larger size or a rougher surface lowers it further; shot peening raises fatigue strength.",
+  "xh": "इस्पात के लिए सहनशीलता सीमा ≈ 0.5 σu = 300 MPa। बड़ा आकार या खुरदरी सतह इसे और घटाते हैं; शॉट पीनिंग श्रांति सामर्थ्य बढ़ाती है।",
+  "up": 1
+ },
+ {
+  "t": "Fatigue",
+  "e": "The S–N curve of steel becomes nearly horizontal at about:",
+  "h": "इस्पात का S–N वक्र लगभग कितने चक्रों पर क्षैतिज हो जाता है?",
+  "o": [
+   [
+    "10<sup>3</sup> cycles",
+    "10<sup>3</sup> चक्र"
+   ],
+   [
+    "10<sup>6</sup> cycles",
+    "10<sup>6</sup> चक्र"
+   ],
+   [
+    "10<sup>9</sup> cycles",
+    "10<sup>9</sup> चक्र"
+   ],
+   [
+    "10<sup>4</sup> cycles",
+    "10<sup>4</sup> चक्र"
+   ]
+  ],
+  "a": 1,
+  "xe": "For steel the S–N curve levels off at about 10<sup>6</sup> cycles – that stress is the endurance limit. Non-ferrous metals show no clear knee and are rated at about 10<sup>7</sup>–10<sup>8</sup> cycles.",
+  "xh": "इस्पात का S–N वक्र लगभग 10<sup>6</sup> चक्रों पर सपाट हो जाता है – वह प्रतिबल सहनशीलता सीमा है। अलौह धातुओं में स्पष्ट मोड़ नहीं होता, उन्हें लगभग 10<sup>7</sup>–10<sup>8</sup> चक्रों पर आँका जाता है।",
+  "up": 1
+ },
+ {
+  "t": "Fluctuating stress",
+  "e": "The most conservative criterion for designing against combined mean and alternating stresses is the:",
+  "h": "माध्य और प्रत्यावर्ती प्रतिबलों के संयुक्त डिज़ाइन के लिए सबसे रूढ़िवादी (सुरक्षित) मापदंड है:",
+  "o": [
+   [
+    "Soderberg line",
+    "सोडरबर्ग रेखा"
+   ],
+   [
+    "Goodman line",
+    "गुडमैन रेखा"
+   ],
+   [
+    "Gerber parabola",
+    "गर्बर परवलय"
+   ],
+   [
+    "ASME ellipse",
+    "ASME दीर्घवृत्त"
+   ]
+  ],
+  "a": 0,
+  "xe": "Soderberg joins the endurance limit to the yield strength – the smallest safe zone, so the most conservative. Goodman uses the ultimate strength (straight line); Gerber is a parabola through the ultimate strength.",
+  "xh": "सोडरबर्ग सहनशीलता सीमा को पराभव सामर्थ्य से जोड़ती है – सबसे छोटा सुरक्षित क्षेत्र, इसलिए सबसे रूढ़िवादी। गुडमैन चरम सामर्थ्य लेती है (सीधी रेखा); गर्बर चरम सामर्थ्य से गुज़रता परवलय है।",
+  "up": 1
+ },
+ {
+  "t": "Failure theories",
+  "e": "The theory of failure best suited to brittle materials such as cast iron is the:",
+  "h": "ढलवाँ लोहे जैसे भंगुर पदार्थों के लिए सबसे उपयुक्त विफलता सिद्धांत है:",
+  "o": [
+   [
+    "Maximum shear stress",
+    "अधिकतम अपरूपण प्रतिबल"
+   ],
+   [
+    "Maximum principal stress",
+    "अधिकतम मुख्य प्रतिबल"
+   ],
+   [
+    "Maximum distortion energy",
+    "अधिकतम विरूपण ऊर्जा"
+   ],
+   [
+    "Maximum strain energy",
+    "अधिकतम विकृति ऊर्जा"
+   ]
+  ],
+  "a": 1,
+  "xe": "Rankine's maximum principal stress theory suits brittle materials (SSC'17, '18, '20). For ductile ones: Tresca (maximum shear) is conservative and von Mises (distortion energy) the most accurate.",
+  "xh": "रैंकिन का अधिकतम मुख्य प्रतिबल सिद्धांत भंगुर पदार्थों के लिए उपयुक्त है। तन्य के लिए: ट्रेस्का (अधिकतम अपरूपण) रूढ़िवादी और वॉन माइसेस (विरूपण ऊर्जा) सबसे सटीक।",
+  "up": 1
+ },
+ {
+  "t": "Failure theories · Numerical",
+  "e": "A steel yields at 250 MPa in simple tension. By the distortion energy (von Mises) theory, its yield stress in pure shear is about:",
+  "h": "एक इस्पात सरल तनन में 250 MPa पर पराभव करता है। विरूपण ऊर्जा (वॉन माइसेस) सिद्धांत से शुद्ध अपरूपण में इसका पराभव प्रतिबल लगभग है:",
+  "o": [
+   [
+    "144 MPa",
+    "144 MPa"
+   ],
+   [
+    "125 MPa",
+    "125 MPa"
+   ],
+   [
+    "250 MPa",
+    "250 MPa"
+   ],
+   [
+    "200 MPa",
+    "200 MPa"
+   ]
+  ],
+  "a": 0,
+  "xe": "von Mises: τy = σy/√3 = 0.577 × 250 ≈ 144 MPa. Tresca gives 0.5σy = 125 MPa – the two theories differ most in pure shear (UP-Jul'16).",
+  "xh": "वॉन माइसेस: τy = σy/√3 = 0.577 × 250 ≈ 144 MPa। ट्रेस्का 0.5σy = 125 MPa देता है – दोनों सिद्धांत शुद्ध अपरूपण में सबसे अधिक भिन्न होते हैं।",
+  "adv": 1
+ },
+ {
+  "t": "Shaft design",
+  "e": "Two shafts of the same material each transmit 100 kW, shaft A at 250 rpm and shaft B at 300 rpm. Which needs the larger diameter?",
+  "h": "समान पदार्थ के दो शाफ्ट प्रत्येक 100 kW संचारित करते हैं, शाफ्ट A 250 rpm पर और शाफ्ट B 300 rpm पर। किसे बड़ा व्यास चाहिए?",
+  "o": [
+   [
+    "Shaft B",
+    "शाफ्ट B"
+   ],
+   [
+    "Both the same",
+    "दोनों समान"
+   ],
+   [
+    "Cannot be said",
+    "कहा नहीं जा सकता"
+   ],
+   [
+    "Shaft A",
+    "शाफ्ट A"
+   ]
+  ],
+  "a": 3,
+  "xe": "T = 60P/2πN: TA = 3820 N·m, TB = 3183 N·m. d ∝ T<sup>1/3</sup>, so the slower shaft A needs the larger diameter (UP-Dec'15).",
+  "xh": "T = 60P/2πN: TA = 3820 N·m, TB = 3183 N·m। d ∝ T की घनमूल, इसलिए धीमे शाफ्ट A को बड़ा व्यास चाहिए।",
+  "up": 1
+ },
+ {
+  "t": "Shaft design",
+  "e": "An axle, as distinct from a shaft, is designed mainly for:",
+  "h": "शाफ्ट से भिन्न, धुरा (एक्सल) मुख्यतः किसके लिए डिज़ाइन किया जाता है?",
+  "o": [
+   [
+    "Torsion only",
+    "केवल मरोड़"
+   ],
+   [
+    "Bending and torsion",
+    "बंकन और मरोड़"
+   ],
+   [
+    "Bending only",
+    "केवल बंकन"
+   ],
+   [
+    "Axial load only",
+    "केवल अक्षीय भार"
+   ]
+  ],
+  "a": 2,
+  "xe": "An axle supports rotating parts but transmits no torque → bending only. A shaft transmits power, so it carries torsion and usually bending too; combined loading uses Te = √(M<sup>2</sup> + T<sup>2</sup>).",
+  "xh": "धुरा घूमने वाले भागों को सहारा देता है पर बल-आघूर्ण संचारित नहीं करता → केवल बंकन। शाफ्ट शक्ति संचारित करता है, इसलिए मरोड़ और प्रायः बंकन भी; संयुक्त भार में Te = √(M<sup>2</sup> + T<sup>2</sup>)।",
+  "up": 1
+ },
+ {
+  "t": "Keys",
+  "e": "In a shaft, key and pulley assembly, the component deliberately made the weakest is the:",
+  "h": "शाफ्ट, कुंजी और घिरनी समूह में जानबूझकर सबसे कमज़ोर कौन-सा भाग बनाया जाता है?",
+  "o": [
+   [
+    "Shaft",
+    "शाफ्ट"
+   ],
+   [
+    "Key",
+    "कुंजी"
+   ],
+   [
+    "Pulley hub",
+    "घिरनी हब"
+   ],
+   [
+    "All equally",
+    "सभी बराबर"
+   ]
+  ],
+  "a": 1,
+  "xe": "The key is made the weakest so that on overload it shears first – it is cheap and easy to replace, protecting the costly shaft and hub (UP-Dec'15).",
+  "xh": "कुंजी सबसे कमज़ोर बनाई जाती है ताकि अधिभार पर वही पहले कटे – वह सस्ती और आसानी से बदली जा सकती है, जिससे महँगा शाफ्ट और हब बचे।",
+  "up": 1
+ },
+ {
+  "t": "Keys",
+  "e": "A square sunk key is equally strong in shear and crushing when its crushing stress is twice its shear stress. This happens when the key's:",
+  "h": "चौकोर धँसी कुंजी अपरूपण और कुचलन में बराबर मज़बूत तब होती है जब कुचलन प्रतिबल अपरूपण प्रतिबल का दोगुना हो। ऐसा तब होता है जब कुंजी की:",
+  "o": [
+   [
+    "Width is twice thickness",
+    "चौड़ाई = 2 × मोटाई"
+   ],
+   [
+    "Thickness is twice width",
+    "मोटाई = 2 × चौड़ाई"
+   ],
+   [
+    "Width equals thickness",
+    "चौड़ाई = मोटाई"
+   ],
+   [
+    "Length equals diameter",
+    "लंबाई = व्यास"
+   ]
+  ],
+  "a": 2,
+  "xe": "Shear area = l × b; crushing area = l × t/2. Equal strength: l·b·τ = l·(t/2)·σc. With σc = 2τ this gives b = t – a square key (SSC'13).",
+  "xh": "अपरूपण क्षेत्र = l × b; कुचलन क्षेत्र = l × t/2। समान सामर्थ्य: l·b·τ = l·(t/2)·σc। σc = 2τ पर b = t – चौकोर कुंजी।",
+  "adv": 1
+ },
+ {
+  "t": "Keys",
+  "e": "The key best suited to a tapered shaft end, as in machine tools and automobiles, is the:",
+  "h": "मशीन टूल और ऑटोमोबाइल की तरह शंक्वाकार शाफ्ट सिरे के लिए सबसे उपयुक्त कुंजी है:",
+  "o": [
+   [
+    "Woodruff key",
+    "वुडरफ कुंजी"
+   ],
+   [
+    "Saddle key",
+    "सैडल कुंजी"
+   ],
+   [
+    "Tangent key",
+    "टैन्जेंट कुंजी"
+   ],
+   [
+    "Gib-head key",
+    "गिब-हेड कुंजी"
+   ]
+  ],
+  "a": 0,
+  "xe": "A Woodruff key is a segment of a disc sitting in a curved seat; it tilts to align with a tapered hub. Tangent keys suit heavy reversing torque; splines allow axial sliding.",
+  "xh": "वुडरफ कुंजी डिस्क का खंड है जो वक्र खाँचे में बैठती है; यह झुककर शंक्वाकार हब से संरेखित हो जाती है। टैन्जेंट कुंजी भारी उत्क्रमी बल-आघूर्ण हेतु; स्प्लाइन अक्षीय सरकन देते हैं।"
+ },
+ {
+  "t": "Keys",
+  "e": "A key that transmits torque only by friction, with no keyway cut in the shaft, is a:",
+  "h": "वह कुंजी जो केवल घर्षण से बल-आघूर्ण संचारित करती है और शाफ्ट में कोई खाँचा नहीं काटा जाता:",
+  "o": [
+   [
+    "Sunk key",
+    "धँसी कुंजी"
+   ],
+   [
+    "Woodruff key",
+    "वुडरफ कुंजी"
+   ],
+   [
+    "Spline",
+    "स्प्लाइन"
+   ],
+   [
+    "Saddle key",
+    "सैडल कुंजी"
+   ]
+  ],
+  "a": 3,
+  "xe": "A saddle key sits in the hub keyway only and grips the shaft by friction – suitable for light loads only. Sunk and Woodruff keys need a keyway in the shaft.",
+  "xh": "सैडल कुंजी केवल हब के खाँचे में बैठती है और घर्षण से शाफ्ट को पकड़ती है – केवल हल्के भार हेतु। धँसी और वुडरफ कुंजी के लिए शाफ्ट में खाँचा चाहिए।"
+ },
+ {
+  "t": "Couplings",
+  "e": "Two shafts with slight misalignment, where shocks must also be absorbed, are best joined by a:",
+  "h": "थोड़े असंरेखित दो शाफ्ट, जहाँ झटके भी सोखने हों, सबसे अच्छे किससे जोड़े जाते हैं?",
+  "o": [
+   [
+    "Solid sleeve muff coupling",
+    "ठोस स्लीव मफ कपलिंग"
+   ],
+   [
+    "Bushed-pin flexible coupling",
+    "बुश्ड-पिन लचीली कपलिंग"
+   ],
+   [
+    "Rigid protected flange coupling",
+    "दृढ़ संरक्षित फ्लैंज कपलिंग"
+   ],
+   [
+    "Split clamp coupling",
+    "स्प्लिट क्लैंप कपलिंग"
+   ]
+  ],
+  "a": 1,
+  "xe": "Rubber bushes in a bushed-pin flexible coupling tolerate slight misalignment and absorb shocks. Muff, clamp and flange couplings are rigid – they need exact alignment.",
+  "xh": "बुश्ड-पिन लचीली कपलिंग की रबर बुश थोड़ा असंरेखण सह लेती हैं और झटके सोखती हैं। मफ, क्लैंप और फ्लैंज कपलिंग दृढ़ हैं – इन्हें सटीक संरेखण चाहिए।"
+ },
+ {
+  "t": "Cotter joint",
+  "e": "The piston rod and crosshead of a steam engine are usually joined by a:",
+  "h": "भाप इंजन की पिस्टन रॉड और क्रॉसहेड प्रायः किससे जोड़े जाते हैं?",
+  "o": [
+   [
+    "Knuckle joint",
+    "नकल जोड़"
+   ],
+   [
+    "Universal joint",
+    "सार्वत्रिक जोड़"
+   ],
+   [
+    "Riveted joint",
+    "रिवेटित जोड़"
+   ],
+   [
+    "Cotter joint",
+    "कॉटर जोड़"
+   ]
+  ],
+  "a": 3,
+  "xe": "A cotter joint rigidly connects two rods under axial tension or compression (SSC'15) – piston rod to crosshead. A knuckle joint carries tension only and allows some angular movement.",
+  "xh": "कॉटर जोड़ अक्षीय तनन या संपीडन वाली दो छड़ों को दृढ़ता से जोड़ता है – पिस्टन रॉड से क्रॉसहेड। नकल जोड़ केवल तनन लेता है और कुछ कोणीय गति देता है।"
+ },
+ {
+  "t": "Knuckle joint",
+  "e": "The pin of a knuckle joint mainly fails in:",
+  "h": "नकल जोड़ का पिन मुख्यतः किसमें विफल होता है?",
+  "o": [
+   [
+    "Double shear",
+    "द्वि-अपरूपण"
+   ],
+   [
+    "Single shear",
+    "एकल अपरूपण"
+   ],
+   [
+    "Pure tension",
+    "शुद्ध तनन"
+   ],
+   [
+    "Torsion",
+    "मरोड़"
+   ]
+  ],
+  "a": 0,
+  "xe": "The pin passes through the eye and both fork arms, so it is sheared across two planes – double shear, plus crushing. Knuckle joints carry tension only: valve rod to eccentric rod, cycle chain, tie rods.",
+  "xh": "पिन आँख और कांटे की दोनों भुजाओं से गुज़रता है, इसलिए दो तलों पर कटता है – द्वि-अपरूपण, साथ में कुचलन। नकल जोड़ केवल तनन लेता है: वाल्व रॉड–एक्सेंट्रिक रॉड, साइकिल चेन, टाई रॉड।"
+ },
+ {
+  "t": "Cotter joint",
+  "e": "The taper usually given on one side of a cotter is:",
+  "h": "कॉटर की एक ओर प्रायः दिया गया टेपर है:",
+  "o": [
+   [
+    "1 in 5 to 1 in 10",
+    "5 में 1 से 10 में 1"
+   ],
+   [
+    "1 in 100 to 1 in 200",
+    "100 में 1 से 200 में 1"
+   ],
+   [
+    "1 in 2 to 1 in 4",
+    "2 में 1 से 4 में 1"
+   ],
+   [
+    "1 in 48 to 1 in 24",
+    "48 में 1 से 24 में 1"
+   ]
+  ],
+  "a": 3,
+  "xe": "A cotter is tapered on one side only, 1 in 48 to 1 in 24 – enough to tighten by wedge action yet small enough to stay self-locking under load.",
+  "xh": "कॉटर पर केवल एक ओर 48 में 1 से 24 में 1 का टेपर – फान क्रिया से कसने के लिए पर्याप्त, और भार में स्व-बंधक रहने लायक छोटा।"
+ },
+ {
+  "t": "Threads",
+  "e": "The thread angle of a British Standard Whitworth (BSW) thread is:",
+  "h": "ब्रिटिश स्टैंडर्ड व्हिटवर्थ (BSW) थ्रेड का थ्रेड कोण है:",
+  "o": [
+   [
+    "60°",
+    "60°"
+   ],
+   [
+    "55°",
+    "55°"
+   ],
+   [
+    "29°",
+    "29°"
+   ],
+   [
+    "47.5°",
+    "47.5°"
+   ]
+  ],
+  "a": 1,
+  "xe": "BSW = 55°; ISO metric = 60°; Acme = 29° (UP-Jul'16) and trapezoidal = 30°. BA threads use 47.5°.",
+  "xh": "BSW = 55°; ISO मीट्रिक = 60°; एक्मे = 29° और ट्रेपेज़ॉइडल = 30°। BA थ्रेड 47.5° का होता है।",
+  "up": 1
+ },
+ {
+  "t": "Threads",
+  "e": "A thread meant to transmit power in one direction only, as in a bench vice, is the:",
+  "h": "बेंच वाइस की तरह केवल एक दिशा में शक्ति संचारित करने वाला थ्रेड है:",
+  "o": [
+   [
+    "Square thread",
+    "वर्गाकार थ्रेड"
+   ],
+   [
+    "Buttress thread",
+    "बट्रेस थ्रेड"
+   ],
+   [
+    "Trapezoidal thread",
+    "ट्रेपेज़ॉइडल थ्रेड"
+   ],
+   [
+    "Knuckle thread",
+    "नकल थ्रेड"
+   ]
+  ],
+  "a": 1,
+  "xe": "Buttress threads have one flank nearly square (high efficiency) and the other inclined (strength) – power in one direction only. Square threads suit screw jacks; knuckle threads suit rough work like railway couplings.",
+  "xh": "बट्रेस थ्रेड का एक फ्लैंक लगभग वर्गाकार (अधिक दक्षता) और दूसरा झुका (सामर्थ्य) होता है – केवल एक दिशा में शक्ति। वर्गाकार थ्रेड स्क्रू जैक हेतु; नकल थ्रेड रेलवे कपलिंग जैसे खुरदरे काम हेतु।"
+ },
+ {
+  "t": "Threads",
+  "e": "A triple-start screw is marked M24 × 2. In one full turn it advances by:",
+  "h": "एक त्रि-प्रारंभ स्क्रू पर M24 × 2 अंकित है। एक पूरे चक्कर में यह आगे बढ़ता है:",
+  "o": [
+   [
+    "2 mm",
+    "2 mm"
+   ],
+   [
+    "24 mm",
+    "24 mm"
+   ],
+   [
+    "6 mm",
+    "6 mm"
+   ],
+   [
+    "72 mm",
+    "72 mm"
+   ]
+  ],
+  "a": 2,
+  "xe": "M24 × 2 = nominal (major) diameter 24 mm, pitch 2 mm. Lead = number of starts × pitch = 3 × 2 = 6 mm. 2 mm is the pitch – true only for a single-start thread.",
+  "xh": "M24 × 2 = नाममात्र (मुख्य) व्यास 24 mm, पिच 2 mm। लीड = प्रारंभों की संख्या × पिच = 3 × 2 = 6 mm। 2 mm पिच है – केवल एकल-प्रारंभ पर सही।",
+  "adv": 1
+ },
+ {
+  "t": "Bolts",
+  "e": "The shock-absorbing capacity (resilience) of a bolt can be increased by:",
+  "h": "बोल्ट की झटका सोखने की क्षमता (प्रत्यास्थता) किससे बढ़ाई जा सकती है?",
+  "o": [
+   [
+    "Reducing shank to core diameter",
+    "शैंक को कोर व्यास तक घटाकर"
+   ],
+   [
+    "Increasing shank diameter",
+    "शैंक व्यास बढ़ाकर"
+   ],
+   [
+    "Using a much shorter bolt length",
+    "बहुत छोटी लंबाई का बोल्ट लेकर"
+   ],
+   [
+    "Using a thicker nut",
+    "मोटा नट लेकर"
+   ]
+  ],
+  "a": 0,
+  "xe": "Turning the shank down to the core diameter (or increasing the bolt length) lets the whole bolt stretch evenly, so it stores more strain energy (SSC'17). A thicker shank actually lowers resilience.",
+  "xh": "शैंक को कोर व्यास तक घटाने (या बोल्ट की लंबाई बढ़ाने) से पूरा बोल्ट समान रूप से खिंचता है, इसलिए अधिक विकृति ऊर्जा संचित करता है। मोटा शैंक प्रत्यास्थता घटाता है।"
+ },
+ {
+  "t": "Riveted joints",
+  "e": "Diamond riveting is preferred in:",
+  "h": "डायमंड रिवेटिंग किसमें पसंद की जाती है?",
+  "o": [
+   [
+    "Lap joints",
+    "लैप जोड़"
+   ],
+   [
+    "Tack welds",
+    "टैक वेल्ड"
+   ],
+   [
+    "Bolted flanges",
+    "बोल्टेड फ्लैंज"
+   ],
+   [
+    "Butt joints",
+    "बट जोड़"
+   ]
+  ],
+  "a": 3,
+  "xe": "In diamond riveting the outer row has a single rivet, so the plate loses the least area at the critical section – high efficiency in butt joints of structures (UP-Jul'16). Double-riveted double-strap butt joints reach about 70–83 % (IBR, UP-Jul'16).",
+  "xh": "डायमंड रिवेटिंग में बाहरी पंक्ति में एक ही रिवेट होता है, इसलिए निर्णायक काट पर प्लेट का क्षेत्रफल सबसे कम घटता है – संरचनाओं के बट जोड़ों में अधिक दक्षता। दोहरे रिवेट वाले दोहरे स्ट्रैप बट जोड़ लगभग 70–83 % (IBR)।",
+  "up": 1
+ },
+ {
+  "t": "Welded joints · Numerical",
+  "e": "A single transverse fillet weld has a leg size of 10 mm and a length of 100 mm. With an allowable tensile stress of 100 MPa, it can carry:",
+  "h": "एक एकल अनुप्रस्थ फिलेट वेल्ड का लेग आकार 10 mm और लंबाई 100 mm है। अनुमेय तनन प्रतिबल 100 MPa पर यह उठा सकता है:",
+  "o": [
+   [
+    "70.7 kN",
+    "70.7 kN"
+   ],
+   [
+    "100 kN",
+    "100 kN"
+   ],
+   [
+    "141.4 kN",
+    "141.4 kN"
+   ],
+   [
+    "50.0 kN",
+    "50.0 kN"
+   ]
+  ],
+  "a": 0,
+  "xe": "Throat t = s cos 45° = 0.707 × 10 = 7.07 mm – the weakest section. P = t × l × σt = 7.07 × 100 × 100 = 70.7 kN. 100 kN uses the leg instead of the throat; 141.4 kN is the double-fillet value.",
+  "xh": "गला t = s cos 45° = 7.07 mm – सबसे कमज़ोर काट। P = t × l × σt = 7.07 × 100 × 100 = 70.7 kN। 100 kN में गले की जगह लेग लिया; 141.4 kN दोहरे फिलेट का मान है।",
+  "adv": 1
+ }
+];
+const L="ABCD", ans=new Array(Q.length).fill(null);
+let submitted=false, left=30*60, tick;
+const qs=document.getElementById('qs');
+
+function render(){
+  qs.innerHTML=Q.map((q,i)=>`
+  <section class="q" id="q${i}">
+    <div class="qhead"><span class="qno">Q${i+1}</span>
+      <span>${q.up?'<span class="tag up">PYQ concept</span> ':''}${q.adv?'<span class="tag adv">Level-up</span> ':''}<span class="tag">${q.t}</span></span></div>
+    <p class="stem">${q.e}</p>
+    <p class="stem-hi hi">${q.h}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span class="t"><span>${o[0]}</span>${o[1]===o[0]?'':`<span class="hi">${o[1]}</span>`}</span></button>`).join('')}
+    <button class="clear" data-c="${i}">Clear response</button>
+    <span class="status" id="st${i}"></span>
+    <div class="exp"><p><b>Correct: ${L[q.a]}</b> – ${q.xe}</p><p class="hi">${q.xh}</p></div>
+  </section>`).join('');
+}
+render();
+
+qs.addEventListener('click',e=>{
+  if(submitted)return;
+  const b=e.target.closest('.opt'), c=e.target.closest('.clear');
+  if(b){const i=+b.dataset.q; ans[i]=+b.dataset.o; paint(i);}
+  if(c){const i=+c.dataset.c; ans[i]=null; paint(i);}
+  document.getElementById('cnt').textContent=ans.filter(x=>x!==null).length+' / '+Q.length+' answered';
+});
+function paint(i){
+  document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>b.classList.toggle('selected',ans[i]===j));
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+tick=setInterval(()=>{left--;const t=document.getElementById('timer');t.textContent=fmt(Math.max(left,0));
+  if(left<=300)t.classList.add('low'); if(left<=0)finish();},1000);
+
+document.getElementById('submit').onclick=()=>{
+  const un=ans.filter(x=>x===null).length;
+  if(!submitted && un && !confirm(un+' question(s) unanswered. Submit anyway?'))return;
+  finish();
+};
+
+function finish(){
+  if(submitted)return; submitted=true; clearInterval(tick);
+  let c=0,w=0,s=0;
+  Q.forEach((q,i)=>{
+    const sec=document.getElementById('q'+i), st=document.getElementById('st'+i);
+    sec.classList.add('done');
+    sec.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('selected');
+      if(j===q.a)b.classList.add('correct'); else if(ans[i]===j)b.classList.add('wrong');});
+    sec.querySelector('.clear').classList.add('hide');
+    if(ans[i]===null){s++;st.textContent='Skipped';st.style.color='var(--muted)';sec.dataset.r='s';}
+    else if(ans[i]===q.a){c++;st.textContent='✓ Correct (+1)';st.style.color='var(--ok)';sec.dataset.r='c';}
+    else{w++;st.textContent='✗ Wrong (−0.25)';st.style.color='var(--bad)';sec.dataset.r='w';}
+  });
+  const score=c-0.25*w;
+  document.getElementById('sc').textContent=score.toFixed(2)+' / '+Q.length;
+  document.getElementById('sCor').textContent=c;
+  document.getElementById('sWr').textContent=w;
+  document.getElementById('sSk').textContent=s;
+  document.getElementById('sAcc').textContent=(c+w?Math.round(100*c/(c+w)):0)+'%';
+  const tip = score>=20 ? 'Excellent – design and joints are exam-ready. Revise the trap options once more. / शानदार – अब बस जाल विकल्प एक बार दोहराएँ।'
+    : score>=14 ? 'Good. Re-read the Confusion Killers and Formula Wall for the questions you missed. / अच्छा। छूटे प्रश्नों के लिए Formula Wall और Confusion Killers दोबारा पढ़ें।'
+    : 'Revise the TOM & MD notes (design and joints first), then retry. / पहले नोट्स (डिज़ाइन और जोड़) दोहराएँ, फिर दोबारा प्रयास करें।';
+  document.getElementById('tip').textContent=tip+' With −0.25 negative marking, attempt a question when you can eliminate two options.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submit').textContent='Submitted';
+  document.getElementById('submit').disabled=true;
+  window.scrollTo({top:document.getElementById('result').offsetTop-10,behavior:'smooth'});
+}
+
+let onlyW=false;
+document.getElementById('onlyWrong').onclick=function(){
+  onlyW=!onlyW;
+  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',onlyW && q.dataset.r==='c'));
+  this.textContent=onlyW?'Show all questions':'Show only wrong & skipped';
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script>
+</body>
+</html>
